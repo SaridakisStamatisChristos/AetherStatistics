@@ -51,7 +51,37 @@ class Registry:
         except ValidationError as e:
             err = e.errors(include_url=False, include_context=False)[0]
             raise AetherStatsError("INVALID_PARAMETER", err["msg"], field=".".join(map(str, err["loc"]))) from e
+        validate_combinations(method.id,params)
         return method, params
+
+
+def validate_combinations(method_id,p):
+    """Cheap cross-field domain checks before a worker or scientific allocation."""
+    if method_id.startswith('distribution.') and method_id!='distribution.fit':
+        family=method_id.split('.',1)[1]
+        distributions.provider(family,p)
+        require(p.interval is None or p.interval[0]<=p.interval[1],'Interval bounds reversed',field='interval')
+    if method_id in {'inference.binomial','bayes.beta_binomial'}:
+        require(p.k<=p.n,'Success count exceeds trials',field='k')
+    if method_id=='bayes.gamma_poisson':
+        require(len(p.counts)==len(p.exposures),'Count/exposure lengths differ',field='exposures')
+    if method_id=='inference.multiplicity':
+        require(len(p.p_values)==len(p.hypothesis_ids)==len(set(p.hypothesis_ids)),
+                'Declare one unique hypothesis ID per p-value',field='hypothesis_ids')
+    if method_id in {'inference.fisher','inference.chi_square'}:
+        width=len(p.counts[0])
+        require(2<=width<=128 and all(len(row)==width for row in p.counts),'Contingency shape',field='counts')
+        require(all(sum(row)>0 for row in p.counts) and all(sum(row[j] for row in p.counts)>0 for j in range(width)),
+                'Zero contingency marginal',field='counts')
+        require(sum(sum(row) for row in p.counts)<=1_000_000_000,'Count budget','RESOURCE_LIMIT')
+        require(method_id!='inference.fisher' or (len(p.counts)==width==2),'Fisher requires 2 x 2')
+        require(method_id!='inference.chi_square' or p.alternative=='two-sided','Chi-square is not directional')
+    if method_id=='experiment.monte_carlo':
+        require(p.observations*p.repetitions<=100_000_000,'Experiment work budget','RESOURCE_LIMIT')
+        require(p.estimator!='variance' or p.observations>=2,'Variance requires n>=2')
+        require(p.estimator!='u_squared' or p.generator=='uniform','U squared requires Uniform(0,1)')
+    if method_id=='distribution.fit' and p.bins is not None:
+        require(all(a<b for a,b in zip(p.bins,p.bins[1:])),'Bins must increase',field='bins')
 
 
 def build_registry():

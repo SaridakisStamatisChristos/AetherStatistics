@@ -29,6 +29,9 @@ def test_real_process_http_sdk_parity(tmp_path):
         assert client.get('/api/v1/projects', headers={'X-Aether-Token': ''}).status_code == 403
         assert client.get('/api/v1/health', headers={'Origin': 'http://evil.example'}).status_code == 403
         assert client.get('/api/v1/health', headers={'Host': 'evil.example'}).status_code == 403
+        bad={'method':'distribution.uniform','parameters':{'a':2.,'b':1.}}
+        assert client.post('/api/v1/analyses/validate',json=bad).status_code==422
+        assert client.post('/api/v1/analyses/run',json={'project_id':pid,'spec':bad}).status_code==422
 
 
 def test_cancel_before_publication(tmp_path):

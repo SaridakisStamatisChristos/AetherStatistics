@@ -72,6 +72,8 @@ def scientific_data(project, spec, method, params):
         allowed = {"response", "group", "key"}
     if spec.method == "resampling.bootstrap":
         allowed |= {"y", "key"}
+        require(params.statistic=='mean' or 'y' in roles,'Bootstrap statistic requires y role')
+        require(not(params.paired or params.statistic=='pearson') or 'key' in roles,'Joint bootstrap requires explicit key')
     require(set(roles) <= allowed and (paired_long or all(role in roles for role in method.roles)), "Unknown or missing input role")
     selected: list[str] = []
     for value in roles.values():

@@ -40,5 +40,5 @@ Processing c:\users\scsar\desktop\aetherstatistics\dist\aetherstatistics-0.1.0-p
 Installing collected packages: aetherstatistics
 Successfully installed aetherstatistics-0.1.0
 Offline SDK, renderer, bundle and replay: PASS (sockets denied)
-C:\Users\scsar\AppData\Local\Temp\aether clean wheel Ω r95bh659\env\Lib\site-packages\aetherstats\__init__.py
+C:\Users\scsar\AppData\Local\Temp\aether clean wheel Ω yfpkf114\env\Lib\site-packages\aetherstats\__init__.py
 {"wheel_install": "PASS", "python": "3.12.8", "offline_smoke": "PASS", "outside_checkout": true, "optional_backends_absent": true}
