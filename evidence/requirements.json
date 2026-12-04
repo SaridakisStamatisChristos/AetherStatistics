@@ -21,27 +21,30 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -64,27 +67,30 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -106,27 +112,30 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -148,27 +157,30 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -192,27 +204,30 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -234,27 +249,30 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -276,27 +294,30 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -319,27 +340,30 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -361,27 +385,30 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -404,27 +431,30 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -447,27 +477,30 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -489,27 +522,30 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -531,27 +567,30 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -573,27 +612,30 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -615,27 +657,30 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -657,27 +702,30 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -700,27 +748,30 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -742,27 +793,30 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -784,27 +838,30 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -827,27 +884,30 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -869,27 +929,30 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -911,27 +974,30 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -953,27 +1019,30 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -997,27 +1066,30 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -1041,28 +1113,31 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed.",
       "Automated keyboard/palette checks are not an independent assistive-technology audit. Neutral fixtures do not establish native sibling compatibility (L4 deferred)."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -1086,28 +1161,31 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed.",
       "R oracle execution unobserved: local installer command rejected by automatic approval review (blocked by policy); dedicated hosted reference lane prepared."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -1130,27 +1208,30 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -1175,27 +1256,30 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -1219,28 +1303,31 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed.",
       "Three soft performance target misses disclosed in evidence/benchmark.json. Per-platform bundled license inventory requires Ubuntu evidence. Process RSS is global harness peak, not per-workload incremental measurement."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   },
   {
@@ -1263,27 +1350,30 @@
       "tests/integration"
     ],
     "evidence": [
-      "evidence/runs/full-windows-311.xml",
-      "evidence/runs/full-windows-312.xml",
       "evidence/runs/mutations.json",
       "evidence/runs/wheel-windows-311.log",
       "evidence/runs/wheel-windows-312.log",
       "evidence/runs/resource-closure.xml",
       "evidence/runs/plot-policy-closure.xml",
-      "evidence/runs/provenance-closure.xml"
+      "evidence/runs/provenance-closure.xml",
+      "evidence/runs/final-head-windows-311.xml",
+      "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
       "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
     ],
-    "revision": "73c38461ac9b02bbe1b544c9b3079bfa0c102a2b (base; follow-up resource/plot/provenance hardening in working tree)",
+    "revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
     "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py",
     "artifact_hashes": {
-      "evidence/runs/full-windows-311.xml": "49381a5190332485b8944b17e687853f5ae82af791b784f3b8a2eda8dbd07d00",
-      "evidence/runs/full-windows-312.xml": "35905e1a662a3cbeee1d66c12fb0d97011523fb25193431fce0900613b033b04",
-      "evidence/runs/mutations.json": "8520299bfa3d0b0a21c88353694887931cd5200e808e0d700b9c6d967106f7b2",
+      "evidence/runs/mutations.json": "d13e90df42dafad190c4be90322ceef4470f7090cd9b9604bcc57a7443efb953",
       "evidence/runs/wheel-windows-311.log": "de3d43066f30df6704b014eb66b86e6d5e84fbc665789e84c42ea9d4b1d17ba7",
-      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9"
+      "evidence/runs/wheel-windows-312.log": "9de5a5ea122fe59afdce08e887384c917f725569b0fb60ee00d1f29e3e72d9d9",
+      "evidence/runs/resource-closure.xml": "7ab7804935343ece0c2f974a7655ae009ba6e3d98940bf72bdb3a6ace1e7ff75",
+      "evidence/runs/plot-policy-closure.xml": "a643cd1390397784d63c7d6ac283789692abd90c931c5c7141446d583d77bcab",
+      "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
+      "evidence/runs/final-head-windows-311.xml": "2bdb6881281bdeb42cb2e29bbd504fd2acfc28c5d12ee5fab9786ce6e78a9742",
+      "evidence/runs/final-head-windows-312.xml": "273aadc25635ba0a7e6faa9ed587e355a0e980319f423ffe50c69ca9c0d79a9e"
     }
   }
 ]

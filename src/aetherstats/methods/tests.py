@@ -14,6 +14,7 @@ from .common import (
     TestOptions,
     array,
     outcome,
+    probability_value,
     t_interval,
     t_pvalue,
     unavailable,
@@ -37,6 +38,8 @@ class PairOptions(MeanOptions):
 def one_sample(data, p, seed):
     x = array(data, minimum=2)
     mean, sd = float(x.mean()), float(x.std(ddof=1))
+    require(math.isfinite(mean) and math.isfinite(sd),'Sample moments exceed float64 range','NUMERICAL_FAILURE')
+    require(sd>0 or np.ptp(x)==0,'Variance underflow; explicitly rescale observations','NUMERICAL_FAILURE')
     if sd == 0:
         return unavailable("ZERO_VARIANCE", mean=mean, count=len(x))
     se, df = sd / np.sqrt(len(x)), len(x) - 1
@@ -60,6 +63,8 @@ def independent(pooled=False):
         n1, n2 = len(a), len(b)
         s1, s2 = float(a.var(ddof=1)), float(b.var(ddof=1))
         difference = float(a.mean() - b.mean())
+        require(all(math.isfinite(v) for v in [s1,s2,difference]),'Sample moments exceed float64 range','NUMERICAL_FAILURE')
+        require((s1>0 or np.ptp(a)==0) and (s2>0 or np.ptp(b)==0),'Variance underflow; rescale observations','NUMERICAL_FAILURE')
         sp2 = ((n1-1)*s1 + (n2-1)*s2)/(n1+n2-2)
         if s1 + s2 == 0:
             return unavailable("ZERO_VARIANCE", difference=difference)
@@ -92,7 +97,7 @@ def binomial(data, p, seed):
     require(p.k <= p.n, "Success count exceeds trials", field="k")
     test = stats.binomtest(p.k, p.n, p.p0, alternative=p.alternative)
     interval = test.proportion_ci(p.confidence, method="exact" if p.interval_method == "clopper_pearson" else "wilson")
-    return outcome({"estimate": p.k/p.n, "p": test.pvalue, "alternative": p.alternative,
+    return outcome({"estimate": p.k/p.n, "p": probability_value(test.pvalue,positive=0<p.p0<1), "alternative": p.alternative,
                     "null": p.p0, "successes": p.k, "trials": p.n,
                     "interval": {"kind": "confidence", "method": p.interval_method,
                                  "level": p.confidence, "bounds": [interval.low, interval.high]},
@@ -114,13 +119,13 @@ def contingency(fisher=False):
         if fisher:
             require(x.shape == (2, 2), "Fisher requires 2 x 2")
             test = stats.fisher_exact(x, alternative=p.alternative)
-            return outcome({"estimate": float(test.statistic), "p": float(test.pvalue),
+            return outcome({"estimate": float(test.statistic), "p": probability_value(test.pvalue,positive=True),
                             "odds_ratio_convention": "sample (unconditional cross-product), not conditional estimate",
                             "test_convention": "fixed margins; exact probability ordering", "alternative": p.alternative})
         require(p.alternative == "two-sided", "Chi-square does not support directional alternative")
         test = stats.chi2_contingency(x, correction=p.correction)
         diags = [warning("LOW_EXPECTED_COUNT", "Asymptotic approximation may be poor; consider Fisher for 2x2.")]
-        return outcome({"statistic": test.statistic, "p": test.pvalue, "df": test.dof,
+        return outcome({"statistic": test.statistic, "p": probability_value(test.pvalue,positive=True), "df": test.dof,
                         "expected": test.expected_freq, "correction": p.correction,
                         "test_convention": "asymptotic Pearson chi-square"}, diags if (test.expected_freq < 5).any() else [])
     return run
@@ -137,11 +142,12 @@ def anova(data, p, seed):
     grand = sum(float(g.sum()) for g in groups)/n
     ssb = sum(len(g)*(float(g.mean())-grand)**2 for g in groups)
     ssw = sum(float(np.dot(g-g.mean(), g-g.mean())) for g in groups)
+    require(math.isfinite(ssb) and math.isfinite(ssw),'ANOVA sums exceed float64 range','NUMERICAL_FAILURE')
     if ssw == 0:
         return unavailable("ZERO_WITHIN_VARIANCE", ssb=ssb, ssw=ssw)
     df1, df2 = len(groups)-1, n-len(groups)
     f = (ssb/df1)/(ssw/df2)
-    return outcome({"statistic": f, "df": [df1, df2], "p": float(stats.f.sf(f, df1, df2)),
+    return outcome({"statistic": f, "df": [df1, df2], "p": probability_value(stats.f.sf(f, df1, df2),positive=True),
                     "ssb": ssb, "ssw": ssw, "eta_squared": ssb/(ssb+ssw), "group_order": p.order,
                     "effect_scale": "proportion of total sample variation"})
 

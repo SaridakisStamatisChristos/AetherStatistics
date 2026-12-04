@@ -613,7 +613,7 @@ running install_egg_info
 Copying src\aetherstatistics.egg-info to build\bdist.win-amd64\wheel\.\aetherstatistics-0.1.0-py3.11.egg-info
 running install_scripts
 creating build\bdist.win-amd64\wheel\aetherstatistics-0.1.0.dist-info\WHEEL
-creating 'C:\\Users\\scsar\\Desktop\\aetherstatistics\\dist\\.tmp-13ayktj7\\aetherstatistics-0.1.0-py3-none-any.whl' and adding 'build\\bdist.win-amd64\\wheel' to it
+creating 'C:\\Users\\scsar\\Desktop\\aetherstatistics\\dist\\.tmp-nc9_dafl\\aetherstatistics-0.1.0-py3-none-any.whl' and adding 'build\\bdist.win-amd64\\wheel' to it
 adding 'aetherstatistics-0.1.0.dist-info/licenses/LICENSE'
 adding 'aetherstats/__init__.py'
 adding 'aetherstats/__main__.py'

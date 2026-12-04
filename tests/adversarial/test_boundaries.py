@@ -32,6 +32,8 @@ def test_registry_duplicate():
         r.register(next(iter(r.methods.values())))
     assert bounded_combinations(4,2,100000)==6
     assert bounded_combinations(1_000_000,500000,100000)==100001
+    extreme=analyze(None,{'method':'inference.chi_square','parameters':{'counts':[[500000000,0],[0,500000000]]}},publish=False)
+    assert extreme.values['p']['state']=='underflow' and extreme.status=='warning'
 
 
 def test_constant_and_missing(table, project):

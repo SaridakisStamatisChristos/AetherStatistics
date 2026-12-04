@@ -97,6 +97,9 @@ def test_R11(table, project):
     r = run(project, "regression.ols", {"predictions": [{"x": 1.5}]}, tid, {"response": "y", "predictors": ["x"]})
     assert [c["estimate"] for c in r["coefficients"]] == pytest.approx([1.3, .8], abs=1e-12)
     assert r["sse"] == pytest.approx(1.8) and r["df"] == 2
+    assert r['f_test']['statistic']==pytest.approx(32/9)
+    assert r['f_test']['p']==pytest.approx(.2,abs=1e-14)
+    assert r['coefficients'][1]['standard_error']==pytest.approx(sqrt(.18))
     pred = r["predictions"][0]
     assert pred["mean"] == pytest.approx(2.5)
     assert np.diff(pred["observation_interval"]["bounds"])[0] > np.diff(pred["mean_interval"]["bounds"])[0]

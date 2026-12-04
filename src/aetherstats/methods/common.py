@@ -40,6 +40,14 @@ def warning(code, message, **context):
 
 def outcome(values, diagnostics=None, status="ok"):
     diags = diagnostics or []
+    def underflow(value):
+        if isinstance(value,dict):
+            return value.get('state')=='underflow' or any(underflow(v) for v in value.values())
+        if isinstance(value,(list,tuple)):
+            return any(underflow(v) for v in value)
+        return isinstance(value,str) and value=='underflow'
+    if underflow(values):
+        diags=[*diags,warning('TAIL_UNDERFLOW','A positive tail is unrepresentable by the provider; it is not reported as exact zero.')]
     return {"values": values, "diagnostics": diags,
             "status": "warning" if diags and status == "ok" else status}
 
@@ -66,5 +74,13 @@ def t_interval(estimate, se, df, p):
 def t_pvalue(statistic, df, alternative):
     from scipy.stats import t
     if alternative == "two-sided":
-        return float(2 * t.sf(abs(statistic), df))
-    return float(t.sf(statistic, df) if alternative == "greater" else t.cdf(statistic, df))
+        value=float(2 * t.sf(abs(statistic), df))
+    else:
+        value=float(t.sf(statistic, df) if alternative == "greater" else t.cdf(statistic, df))
+    return probability_value(value,positive=True)
+
+
+def probability_value(value,positive=False):
+    if value==0 and positive:
+        return {'value':None,'state':'underflow','reason':'PROVIDER_TAIL_UNREPRESENTABLE'}
+    return float(value)

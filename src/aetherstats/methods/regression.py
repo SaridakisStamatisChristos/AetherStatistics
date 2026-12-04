@@ -6,7 +6,7 @@ from scipy import stats
 from statsmodels.regression.linear_model import OLS
 
 from ..errors import require
-from .common import Confidence, outcome, warning
+from .common import Confidence, outcome, probability_value, warning
 
 
 class OLSOptions(Confidence):
@@ -125,6 +125,13 @@ def ols(data, p, seed):
               "qq_theoretical": qq, "qq_observed": np.sort(model.resid), "predictions": predictions,
               "prediction_assumptions": "Independent homoscedastic normal errors; new observations on response scale."}
     values["response"] = y
+    for i,coefficient in enumerate(values['coefficients']):
+        coefficient['standard_error']=float(model.bse[i]) if not perfect else None
+        coefficient['statistic']=float(model.tvalues[i]) if not perfect else None
+        coefficient['p']=probability_value(model.pvalues[i],positive=True) if not perfect else None
+    values['f_test']=({'statistic':float(model.fvalue),'p':probability_value(model.f_pvalue,positive=True),
+                       'df':[int(model.df_model),int(model.df_resid)]} if not constant and not perfect and model.df_model>0
+                      else {'state':'undefined','reason':'CONSTANT_OR_PERFECT_FIT_OR_NO_MODEL_DF'})
     values["numeric_predictors"] = {col.id:[row[j] for row in data["predictor_rows"]]
                                     for j,col in enumerate(columns) if col.type in {"float64","int64"}}
     if len(columns)==1 and columns[0].type in {"float64","int64"}:
