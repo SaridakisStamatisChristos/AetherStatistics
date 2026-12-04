@@ -39,6 +39,7 @@ def scheduled_frames(project, specs, output, fps=24, *, width=1920, height=1080,
     """Explicit scheduled specs, recomputed through core. No p-value interpolation."""
     from ..sdk import analyze
     require(0 < len(specs) <= 2000 and 1 <= fps <= 120, "Timeline budget")
+    require(len(specs)*width*height*4<=512*1024**2,'Estimated frame staging budget','RESOURCE_LIMIT')
     output = Path(output)
     require(not output.exists(), "Frame destination exists", "CONFLICT")
     output.mkdir(parents=True)
@@ -67,6 +68,7 @@ def export_animation(result, output, *, duration=2., fps=24, width=1920, height=
     n = math.ceil(duration*fps)
     require(n <= 2000 and 320 <= width <= 3840 and 240 <= height <= 2160 and width % 2 == height % 2 == 0,
             "Timeline frame/dimension budget", "RESOURCE_LIMIT")
+    require(n*width*height*4<=512*1024**2,'Estimated frame staging budget','RESOURCE_LIMIT')
     output = Path(output)
     video = output.suffix.lower() == ".mp4"
     if video:

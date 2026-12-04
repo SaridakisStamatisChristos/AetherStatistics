@@ -4,6 +4,7 @@ from typing import Any, Literal
 from pydantic import Field, model_validator
 
 from ..contracts import Contract
+from ..errors import require
 from ..methods.common import Finite
 
 
@@ -70,6 +71,31 @@ def build_plot(result, kind="default", **settings):
     r = result.to_dict() if hasattr(result, "to_dict") else result
     v, method = r["values"], r["method"]
     series, notes = [], [d["message"] for d in r["diagnostics"]]
+    if r['status']=='not_estimable':
+        empty={'result_id':r['semantic_id'],'title':method,'series':[],
+               'annotations':notes+['No estimable chart; inspect the explicit scientific state.']}
+        empty.update(settings)
+        return PlotSpec(**empty)
+    allowed={'default'}
+    if method.startswith('distribution.'):
+        allowed|={'ecdf','qq'} if method=='distribution.fit' else {'cdf'}
+        if v.get('samples'):
+            allowed.add('sample')
+    elif method=='regression.ols':
+        allowed|={'qq','coefficients','leverage'}
+        if 'fit_grid' in v:
+            allowed.add('fit')
+    elif method.startswith('bayes.'):
+        allowed.add('predictive')
+    elif method=='descriptive.summary':
+        allowed|={'ecdf','box','points'}
+        if 'violin' in v:
+            allowed.add('violin')
+    elif method=='descriptive.covariance':
+        allowed.add('spearman')
+    elif 'scatter' in v:
+        allowed.add('scatter')
+    require(kind in allowed,'This chart view does not apply to the saved result',field='kind')
     x_label, y_label = "x", "value"
     defaults: dict[str,Any]={}
     def add(label, x, y, style="line", **kw):

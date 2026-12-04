@@ -20,6 +20,11 @@ def test_R01(table, project):
     assert r["variance_sample"] == float(Q(5, 3))
     assert r["variance_population"] == 1.25
     assert r["quantiles"] == {"0.25": 1.75, "0.5": 2.5, "0.75": 3.25}
+    fitted=run(project,'distribution.fit',{},tid,{'x':'x'})
+    assert fitted['parameters']['mu']==2.5
+    assert fitted['parameters']['sigma']==pytest.approx(sqrt(1.25),rel=1e-14)
+    exponential=run(project,'distribution.fit',{'family':'exponential'},tid,{'x':'x'})
+    assert exponential['parameters']['rate']==.4
 
 
 def test_R02_R03_R04(project):
@@ -56,6 +61,8 @@ def test_R06(table, project):
     assert r["estimate"] == 2 and r["df"] == 2
     assert r["statistic"] == pytest.approx(2*sqrt(3))
     assert r["p"] == pytest.approx(1-sqrt(6/7), rel=1e-12)
+    one=run(project,'inference.one_sample_t',{},tid,{'x':'a'})
+    assert one['estimate']==5 and one['statistic']==pytest.approx(5*sqrt(3)/2)
 
 
 def test_R07_R08(project):
@@ -77,6 +84,12 @@ def test_R09_R10(table, project):
         r = run(project, "inference.multiplicity", {"p_values": [.01, .04, .03, .20],
                 "hypothesis_ids": ["a", "b", "c", "d"], "procedure": proc})
         assert [x["adjusted_p"] for x in r["hypotheses"]] == pytest.approx(expected, abs=1e-12)
+    pooled=run(project,'inference.pooled_t',{'order':['A','B']},tid,{'response':'v','group':'g'})
+    assert pooled['df']==4 and pooled['statistic']==pytest.approx(-sqrt(6))
+    corr_tid=table(['x','y'],[[1,3],[1,2],[2,2],[3,1]])
+    spearman=run(project,'inference.spearman',{},corr_tid,{'x':'x','y':'y'})
+    assert spearman['estimate']==pytest.approx(-5/6,abs=1e-14)
+    assert spearman['p']==pytest.approx(1/6,abs=1e-14)
 
 
 def test_R11(table, project):
@@ -112,9 +125,17 @@ def test_R13_R14_R15(table, project):
     r = run(project, "bayes.normal_mean", {}, tid, {"x": "x"})
     assert r["posterior_mean"] == pytest.approx(24/13) and r["posterior_variance"] == pytest.approx(4/13)
     assert r["predictive_variance"] == pytest.approx(17/13)
+    first=run(project,'bayes.gamma_poisson',{'counts':[2],'exposures':[1.]})
+    second=run(project,'bayes.gamma_poisson',{**first['posterior_parameters'],'counts':[4],'exposures':[2.]})
+    assert second['posterior_parameters']=={'shape':8.,'rate':6.}
+    prior_only=run(project,'bayes.beta_binomial',{'k':0,'n':0})
+    assert prior_only['posterior_mean']==prior_only['prior_mean']
 
 
 def test_R16(table, project):
     tid = table(["v", "g"], [[1, "A"], [2, "A"], [3, "B"], [4, "B"]], ["float64", "string"])
     r = run(project, "resampling.permutation", {"order": ["A", "B"]}, tid, {"response": "v", "group": "g"})
     assert r["p"] == 1/3 and r["completed_replicates"] == 6 and r["exceedances"] == 2
+    paired_tid=table(['a','b','key'],[[1,11,'a'],[2,12,'b'],[3,13,'c']],['float64','float64','string'])
+    boot=run(project,'resampling.bootstrap',{'statistic':'mean_difference','paired':True,'repetitions':100},paired_tid,{'x':'a','y':'b','key':'key'})
+    assert boot['interval']['bounds']==pytest.approx([-10.,-10.],abs=1e-14)

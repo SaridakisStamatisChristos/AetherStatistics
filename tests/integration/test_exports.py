@@ -61,3 +61,6 @@ def test_heatmap_box_and_fit_views(table,project,tmp_path):
             plot=build_plot(result,kind=kind)
             assert plot.series
             export_figure(plot,tmp_path/(method+kind+'.svg'))
+    constant=table(['x'],[[2.],[2.],[2.]])
+    result=analyze(project,{'method':'distribution.fit','table_id':constant,'roles':{'x':'x'}})
+    assert result.status=='not_estimable' and not build_plot(result).series

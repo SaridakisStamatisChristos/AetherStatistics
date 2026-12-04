@@ -135,11 +135,19 @@ class Project:
                     r = AnalysisResult.model_validate(obj)
                     require(r.spec_hash in m["specs"], "Result spec missing", "INVALID_PROJECT")
                     require(all(x in m["tables"] for x in r.input_hashes), "Result input missing")
+                    spec=self.get(r.spec_hash)
+                    require(r.method==spec['method'] and r.method_version==spec.get('method_version','1.0'),
+                            'Result method does not match its specification','INVALID_PROJECT')
+                    require(r.input_hashes==([spec['table_id']] if spec.get('table_id') else []),
+                            'Result inputs do not match specification','INVALID_PROJECT')
                     core = {k: v for k, v in obj.items() if k not in {"semantic_id", "provenance"}}
                     require(digest(core) == r.semantic_id, "Result semantic hash mismatch", "HASH_MISMATCH")
                 else:
                     from ..contracts import AnalysisSpec
-                    AnalysisSpec.model_validate(obj)
+                    from ..registry import build_registry
+                    spec=AnalysisSpec.model_validate(obj)
+                    build_registry().validate(spec)
+                    require(spec.table_id is None or spec.table_id in m['tables'],'Analysis input snapshot missing','INVALID_PROJECT')
         for p in (self.path / "objects").glob("*") if (self.path / "objects").exists() else []:
             self.get_bytes(p.name)
         return {"status": "verified", "revision": m["revision"],

@@ -1,0 +1,44 @@
+Looking in links: c:\Users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\annotated_doc-0.0.7-py3-none-any.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 2))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\annotated_types-0.8.0-py3-none-any.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 4))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\anyio-4.16.0-py3-none-any.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 6))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\click-8.5.1-py3-none-any.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 8))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\contourpy-1.3.3-cp311-cp311-win_amd64.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 10))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\cycler-0.12.1-py3-none-any.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 82))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\fastapi-0.165.1-py3-none-any.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 84))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\fonttools-4.69.1-cp311-cp311-win_amd64.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 86))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\formulaic-1.2.2-py3-none-any.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 151))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\h11-0.16.0-py3-none-any.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 153))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\idna-3.21-py3-none-any.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 155))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\interface_meta-2.0.1-py3-none-any.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 157))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\kiwisolver-1.5.1-cp311-cp311-win_amd64.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 159))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\matplotlib-3.11.2-cp311-cp311-win_amd64.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 300))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\narwhals-2.30.0-py3-none-any.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 353))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\numpy-2.4.6-cp311-cp311-win_amd64.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 355))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\opentelemetry_api-1.46.0-py3-none-any.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 427))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\packaging-26.4-py3-none-any.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 429))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\pandas-3.1.2-cp311-cp311-win_amd64.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 431))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\patsy-1.0.3-py2.py3-none-any.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 489))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\pillow-13.0.0-cp311-cp311-win_amd64.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 491))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\pydantic-2.14.4-py3-none-any.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 574))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\pydantic_core-2.50.5-cp311-cp311-win_amd64.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 576))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\pyparsing-3.3.3-py3-none-any.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 716))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\python_dateutil-4.0.0-py3-none-any.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 718))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\python_multipart-0.0.34-py3-none-any.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 720))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\scipy-1.17.1-cp311-cp311-win_amd64.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 722))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\starlette-1.10.0-py3-none-any.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 783))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\statsmodels-0.15.0-cp311-cp311-win_amd64.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 785))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\threadpoolctl-3.8.0-py3-none-any.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 840))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\typing_extensions-4.16.0-py3-none-any.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 842))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\typing_inspection-0.4.5-py3-none-any.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 844))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\tzdata-2026.6-py2.py3-none-any.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 846))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\uvicorn-0.55.0-py3-none-any.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 848))
+Processing c:\users\scsar\.codex\environments\aetherstatistics-wheelhouse\windows-311\wrapt-2.5.2-cp311-cp311-win_amd64.whl (from -r C:\Users\scsar\Desktop\aetherstatistics\requirements.lock (line 850))
+Installing collected packages: wrapt, tzdata, typing-extensions, threadpoolctl, python-multipart, pyparsing, pillow, packaging, numpy, narwhals, kiwisolver, interface-meta, idna, h11, fonttools, cycler, click, annotated-types, annotated-doc, uvicorn, typing-inspection, scipy, python-dateutil, pydantic-core, patsy, opentelemetry-api, contourpy, anyio, starlette, pydantic, pandas, matplotlib, formulaic, fastapi, statsmodels
+Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 contourpy-1.3.3 cycler-0.12.1 fastapi-0.165.1 fonttools-4.69.1 formulaic-1.2.2 h11-0.16.0 idna-3.21 interface-meta-2.0.1 kiwisolver-1.5.1 matplotlib-3.11.2 narwhals-2.30.0 numpy-2.4.6 opentelemetry-api-1.46.0 packaging-26.4 pandas-3.1.2 patsy-1.0.3 pillow-13.0.0 pydantic-2.14.4 pydantic-core-2.50.5 pyparsing-3.3.3 python-dateutil-4.0.0 python-multipart-0.0.34 scipy-1.17.1 starlette-1.10.0 statsmodels-0.15.0 threadpoolctl-3.8.0 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 uvicorn-0.55.0 wrapt-2.5.2
+Processing c:\users\scsar\desktop\aetherstatistics\dist\aetherstatistics-0.1.0-py3-none-any.whl
+Installing collected packages: aetherstatistics
+Successfully installed aetherstatistics-0.1.0
+Offline SDK, renderer, bundle and replay: PASS (sockets denied)
+C:\Users\scsar\AppData\Local\Temp\aether clean wheel Ω p40wxjme\env\Lib\site-packages\aetherstats\__init__.py
+{"wheel_install": "PASS", "python": "3.11.9", "offline_smoke": "PASS", "outside_checkout": true, "optional_backends_absent": true}

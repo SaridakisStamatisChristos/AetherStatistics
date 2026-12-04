@@ -2,6 +2,7 @@ include README.md LICENSE THIRD_PARTY_NOTICES.md AGENTS.md CLAUDE.md requirement
 include install.ps1 install.sh aetherstats.ps1 aetherstats.sh
 recursive-include docs *.md *.txt LICENSE* COPYING* NOTICE* *.png
 recursive-include tests *.py *.R *.json
+recursive-include tests/fixtures/demo-project *
 recursive-include scripts *.py
 recursive-include src/aetherstats/web *.html *.js *.css *.svg
 recursive-include src/aetherstats/examples *.json

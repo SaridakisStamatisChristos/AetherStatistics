@@ -48,6 +48,16 @@ def test_archive_roundtrip(tmp_path, project, table):
     assert new.verify()["status"] == "verified"
 
 
+def test_committed_demo_fixture(tmp_path):
+    import shutil
+    from pathlib import Path
+
+    from aetherstats.project.store import Project
+    source=Path(__file__).parents[1]/'fixtures/demo-project'
+    shutil.copytree(source,tmp_path/'demo')
+    assert Project(tmp_path/'demo').verify()['status']=='verified'
+
+
 @pytest.mark.parametrize("name", ["../escape", "C:/escape", "objects/CON", "objects/x.zip", "objects/x.", "objects\\x"])
 def test_archive_rejects_unsafe(tmp_path, name):
     archive = tmp_path / "bad.zip"

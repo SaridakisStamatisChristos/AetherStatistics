@@ -101,6 +101,8 @@ class Jobs:
         require(type(settings['width']) is int and type(settings['height']) is int and
                 320<=settings['width']<=3840 and 240<=settings['height']<=2160 and
                 settings['width']%2==settings['height']%2==0,'Animation dimensions')
+        require(math.ceil(duration*fps)*settings['width']*settings['height']*4<=512*1024**2,
+                'Estimated frame staging budget','RESOURCE_LIMIT')
         if 'specs' in settings:
             from ..sdk import validate_spec
             require(settings['format']=='png' and len(settings['specs'])==math.ceil(duration*fps),'Scheduled plan must be a complete PNG frame schedule')

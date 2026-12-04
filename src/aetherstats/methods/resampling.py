@@ -1,5 +1,4 @@
 import itertools
-import math
 from typing import Literal
 
 import numpy as np
@@ -41,6 +40,8 @@ def check_cancel(data, completed, planned):
 def bootstrap(data, p, seed):
     x = array(data, minimum=2)
     y = array(data, "y", 2) if p.statistic != "mean" else None
+    require((len(x)+(len(y) if y is not None else 0))*p.repetitions<=100_000_000,
+            'Bootstrap work budget exceeded','RESOURCE_LIMIT')
     require(len(x)*8*(p.batch_size+4) <= 512*1024**2, "Resampling memory budget", "RESOURCE_LIMIT")
     if p.paired or p.statistic == "pearson":
         require(y is not None and len(x) == len(y), "Joint resampling requires aligned pairs")
@@ -86,9 +87,10 @@ def permutation(data, p, seed):
     a, b = array(data, "x", 1), array(data, "y", 1)
     x, n = np.concatenate([a, b]), len(a)
     observed = float(a.mean()-b.mean())
-    total = math.comb(len(x), n)
+    total = bounded_combinations(len(x),n,100000) if p.exact else p.repetitions
     require(not p.exact or total <= 100000, "Exact permutation assignment budget exceeded", "RESOURCE_LIMIT")
     count = total if p.exact else p.repetitions
+    require(len(x)*count<=100_000_000,'Permutation work budget exceeded','RESOURCE_LIMIT')
     values, exceed = [], 0
     assignments = itertools.combinations(range(len(x)), n) if p.exact else range(count)
     tolerance = 100*np.finfo(float).eps*max(1.0, abs(observed))
@@ -107,3 +109,14 @@ def permutation(data, p, seed):
                     "test_convention": "exact all assignments" if p.exact else "random plus-one correction",
                     "alternative": "two-sided absolute mean difference, ties included",
                     "resolution": 1/count if p.exact else 1/(count+1)})
+
+
+def bounded_combinations(n,k,limit):
+    """Stop as soon as the exact monotonically increasing count exceeds budget."""
+    k=min(k,n-k)
+    result=1
+    for i in range(1,k+1):
+        result=result*(n-k+i)//i
+        if result>limit:
+            return limit+1
+    return result

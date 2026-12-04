@@ -1,8 +1,8 @@
 {
   "v1_qualified": false,
   "platforms": {
-    "windows-py311": "VERIFIED LOCAL TESTS (141)",
-    "windows-py312": "VERIFIED LOCAL TESTS (141)",
+    "windows-py311": "VERIFIED LOCAL TESTS (142; follow-up scoped gates recorded)",
+    "windows-py312": "VERIFIED LOCAL TESTS (142; follow-up gates pending installed-wheel rerun)",
     "ubuntu-py311": "UNVERIFIED",
     "ubuntu-py312": "UNVERIFIED"
   },

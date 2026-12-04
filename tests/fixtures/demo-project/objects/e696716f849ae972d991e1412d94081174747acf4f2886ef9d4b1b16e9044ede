@@ -1,0 +1,1 @@
+{"method":"inference.welch_t","method_version":"1.0","missing_policy":"error","observation_unit":"independent observation","parameters":{"order":["A","B"]},"roles":{"group":"g","response":"v"},"row_ids":null,"schema_version":"1.0","seed":2026,"table_id":"2e168372ab3893485f472de920ae275ffd43959d49a741564300049705740e72"}

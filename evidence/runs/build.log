@@ -104,6 +104,9 @@ creating aetherstatistics-0.1.0\src\aetherstats\web
 creating aetherstatistics-0.1.0\tests
 creating aetherstatistics-0.1.0\tests\adversarial
 creating aetherstatistics-0.1.0\tests\e2e
+creating aetherstatistics-0.1.0\tests\fixtures\demo-project
+creating aetherstatistics-0.1.0\tests\fixtures\demo-project\history
+creating aetherstatistics-0.1.0\tests\fixtures\demo-project\objects
 creating aetherstatistics-0.1.0\tests\integration
 creating aetherstatistics-0.1.0\tests\properties
 creating aetherstatistics-0.1.0\tests\reference
@@ -324,6 +327,15 @@ copying tests\adversarial\test_immutability.py -> aetherstatistics-0.1.0\tests\a
 copying tests\adversarial\test_operational.py -> aetherstatistics-0.1.0\tests\adversarial
 copying tests\adversarial\test_scientific_invariants.py -> aetherstatistics-0.1.0\tests\adversarial
 copying tests\e2e\test_browser.py -> aetherstatistics-0.1.0\tests\e2e
+copying tests\fixtures\demo-project\project.json -> aetherstatistics-0.1.0\tests\fixtures\demo-project
+copying tests\fixtures\demo-project\history\00000000-f479c335b1ff050468d815d543495b0df83a98f4c0ea0813c8a51181ca0a3c5e.json -> aetherstatistics-0.1.0\tests\fixtures\demo-project\history
+copying tests\fixtures\demo-project\history\00000001-0ef4e70440dcb409730cbd8c0372b2e5e5f619132fec4591192289071617c45e.json -> aetherstatistics-0.1.0\tests\fixtures\demo-project\history
+copying tests\fixtures\demo-project\history\00000002-0dfb0a2ebf78f4b086120b57defd527913ad1db47945f7be6a63e60e84b0d23f.json -> aetherstatistics-0.1.0\tests\fixtures\demo-project\history
+copying tests\fixtures\demo-project\objects\2e168372ab3893485f472de920ae275ffd43959d49a741564300049705740e72 -> aetherstatistics-0.1.0\tests\fixtures\demo-project\objects
+copying tests\fixtures\demo-project\objects\328bcfeff1721644ecb9e3ff5d06d86dfa1cface1ce91ba85a10999cc496557f -> aetherstatistics-0.1.0\tests\fixtures\demo-project\objects
+copying tests\fixtures\demo-project\objects\e3542869de820c16eede27ef14879507fbdc246ed95c9eada8886e5c562586a5 -> aetherstatistics-0.1.0\tests\fixtures\demo-project\objects
+copying tests\fixtures\demo-project\objects\e696716f849ae972d991e1412d94081174747acf4f2886ef9d4b1b16e9044ede -> aetherstatistics-0.1.0\tests\fixtures\demo-project\objects
+copying tests\fixtures\demo-project\objects\e91c69e92d4ea365cd0c2d506af550b8743c519c129abf6298b5c4b77353f3b9 -> aetherstatistics-0.1.0\tests\fixtures\demo-project\objects
 copying tests\integration\test_accessibility_palette.py -> aetherstatistics-0.1.0\tests\integration
 copying tests\integration\test_api.py -> aetherstatistics-0.1.0\tests\integration
 copying tests\integration\test_data_recovery.py -> aetherstatistics-0.1.0\tests\integration
@@ -601,7 +613,7 @@ running install_egg_info
 Copying src\aetherstatistics.egg-info to build\bdist.win-amd64\wheel\.\aetherstatistics-0.1.0-py3.11.egg-info
 running install_scripts
 creating build\bdist.win-amd64\wheel\aetherstatistics-0.1.0.dist-info\WHEEL
-creating 'C:\\Users\\scsar\\Desktop\\aetherstatistics\\dist\\.tmp-wfy41b_k\\aetherstatistics-0.1.0-py3-none-any.whl' and adding 'build\\bdist.win-amd64\\wheel' to it
+creating 'C:\\Users\\scsar\\Desktop\\aetherstatistics\\dist\\.tmp-ixo3goh9\\aetherstatistics-0.1.0-py3-none-any.whl' and adding 'build\\bdist.win-amd64\\wheel' to it
 adding 'aetherstatistics-0.1.0.dist-info/licenses/LICENSE'
 adding 'aetherstats/__init__.py'
 adding 'aetherstats/__main__.py'

@@ -1,6 +1,7 @@
 import pytest
 
 from aetherstats.errors import AetherStatsError
+from aetherstats.methods.resampling import bounded_combinations
 from aetherstats.registry import build_registry
 from aetherstats.sdk import analyze
 
@@ -29,6 +30,8 @@ def test_registry_duplicate():
     r = build_registry()
     with pytest.raises(AetherStatsError):
         r.register(next(iter(r.methods.values())))
+    assert bounded_combinations(4,2,100000)==6
+    assert bounded_combinations(1_000_000,500000,100000)==100001
 
 
 def test_constant_and_missing(table, project):
