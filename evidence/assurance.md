@@ -1,6 +1,6 @@
 # Candidate assurance disposition
 
-Scope: initial A–F workstation, scientific implementation at 4b59c191c53e94c3605c9daa26fc47fb038299d0 on implementation/initial-af, with fixture/evidence closure. No independent human or agent audit is asserted. R7, OmO native fallback and assurance/adversarial roles used separate implementation, falsification and acceptance passes in this session.
+Scope: initial A–F workstation, scientific implementation at 82513f8b25e449f1dab017df498e02d8b4dc31fe on implementation/initial-af, with fixture/evidence closure. No independent human or agent audit is asserted. R7, OmO native fallback and assurance/adversarial roles used separate implementation, falsification and acceptance passes in this session.
 
 The initial repository was empty. The candidate has a functional scientific registry/SDK/CLI, immutable data/projects/results, loopback process service, offline browser UI, real gallery/figures/animations and neutral exchange. The hard source invariants were challenged with production-facing rational/combinatorial/mathematical references, generated properties, targeted mutants, malicious archives/JSON, strict missing/pair policies, rank/category failures, worker death/cancellation/restart and actual browser/export/replay workflows. Counterexamples and repairs are recorded in decisions.md, with original failing outputs retained.
 

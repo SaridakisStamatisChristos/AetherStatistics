@@ -1,15 +1,15 @@
 {
   "v1_qualified": false,
   "platforms": {
-    "windows-py311": "VERIFIED LOCAL TESTS (142; follow-up scoped gates recorded)",
-    "windows-py312": "VERIFIED LOCAL TESTS (142; final installed-wheel rerun in progress)",
+    "windows-py311": "VERIFIED LOCAL TESTS: 142 passed, no skips",
+    "windows-py312": "VERIFIED INSTALLED-WHEEL LOCAL TESTS: 142 passed, no skips",
     "ubuntu-py311": "UNVERIFIED",
     "ubuntu-py312": "UNVERIFIED"
   },
-  "hosted_ci": "UNVERIFIED: no remote push/run yet",
+  "hosted_ci": "UNVERIFIED: public branch push awaits user approval",
   "independent_R": "UNVERIFIED: local acquisition rejected; CI lane pending",
   "mutation_tests": "5/5 killed",
   "software_version": "0.1.0",
   "branch": "implementation/initial-af",
-  "scientific_revision": "4b59c191c53e94c3605c9daa26fc47fb038299d0"
+  "scientific_revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe"
 }
