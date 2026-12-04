@@ -1,0 +1,17 @@
+{
+  "id": "EX13",
+  "schema_version": "1.0",
+  "title": "Monte Carlo integral",
+  "source": "Synthetic demonstration; no measured observations",
+  "instructions": "Edit the specification, then run to create an immutable result revision. Inspect assumptions and diagnostics before export.",
+  "question": "How do data, parameters and assumptions change the estimate and its uncertainty?",
+  "reference_fixture": "R12",
+  "spec": {
+    "method": "experiment.monte_carlo",
+    "parameters": {
+      "repetitions": 10000
+    },
+    "roles": {},
+    "seed": 2026
+  }
+}

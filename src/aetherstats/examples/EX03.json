@@ -1,0 +1,18 @@
+{
+  "id": "EX03",
+  "schema_version": "1.0",
+  "title": "Exponential waiting time",
+  "source": "Synthetic demonstration; no measured observations",
+  "instructions": "Edit the specification, then run to create an immutable result revision. Inspect assumptions and diagnostics before export.",
+  "question": "How do data, parameters and assumptions change the estimate and its uncertainty?",
+  "reference_fixture": "R03",
+  "spec": {
+    "method": "distribution.exponential",
+    "parameters": {
+      "rate": 2.0,
+      "sample_size": 1000
+    },
+    "roles": {},
+    "seed": 2026
+  }
+}

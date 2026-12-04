@@ -1,0 +1,989 @@
+[
+  {
+    "id": "A1",
+    "title": "Bootstrap contracts, packaging and method registry",
+    "dependencies": "none.",
+    "requirements": "Establish pyproject, editable and wheel installs, Python 3.11/3.12 compatibility, typed result/error model, explicit registry constructor with no arbitrary plugin execution. Method descriptors include semantic version, input roles, parameter JSON schema, finite/domain limits, assumption list, method reference and output types. Distinguish invalid requests from not-estimable results. Create requirement/decision ledger and lockfiles with reproducible resolution. No server dependency for scientific function execution even if installed in core bundle.",
+    "acceptance": "wheel imports from outside checkout; method IDs unique and schemas validate; unknown method/version and NaN rejected with stable code; duplicate registration test fails; core import does not initialize server or GUI; doctor returns capability and version JSON on both supported OS families. Registry lists only implemented methods.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "pyproject.toml",
+      "src/aetherstats/contracts.py",
+      "src/aetherstats/registry.py",
+      "requirements.lock"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "A2",
+    "title": "Project schemas, snapshot storage and recovery",
+    "dependencies": "A1.",
+    "requirements": "Implement canonical serialization, hash-addressed data/analysis/result references, immutable revision creation, expected-revision save, strict schema validation and migration policy. Use same-filesystem staging, recoverable manifest history, bounded paths. Store original input optionally, no pickle. Archive format verifies contents before publication; extraction into new directory only. Document same-user trust boundary and non-guarantees around power loss.",
+    "acceptance": "identical content produces same semantic ID; one-cell change produces different ID; save/load retains types, missing mask, row IDs; stale writer rejected; interrupted save leaves last valid manifest readable; corrupt hash, duplicate JSON key, symlink, traversal, case collision and unsupported major version rejected without overwriting user data. Pack/unpack equality checked by hashes.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "src/aetherstats/project/store.py",
+      "src/aetherstats/project/bundle.py"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "A3",
+    "title": "Typed ingestion, profiling and data preparation",
+    "dependencies": "A2.",
+    "requirements": "Strict CSV import with preview and explicit typed schema, delimiter/decimal handling, bounded file and dimensions. Provide deterministic select/filter/sort, group assignment and explicit complete-case selection; retain lineage and stable row keys. Use restricted structured comparisons and typed literal values rather than code expressions. Support finite float/int, categorical, bool, string and UTC datetime as specified. Record actual parse errors, not guessed corrections.",
+    "acceptance": "canonical round trip distinguishes empty string/missing/zero; Unicode and paths with spaces work; missing inference never silently substitutes; row IDs survive sort/filter; invalid float/infinity and out-of-range conversion rejected; a 10k-row fixture yields exact included/excluded counts. Resource rejection before excessive allocation is tested with declared shape and oversized file.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "src/aetherstats/data/tables.py"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "A4",
+    "title": "Descriptive and categorical statistics",
+    "dependencies": "A3.",
+    "requirements": "Implement count, missing, mean, median, sample/pop variance and SD, SE where justified, min/max, named quantiles, IQR, raw/scaled MAD, skew and excess kurtosis with conventions, grouped summaries and frequency tables. Use stable centered variance and explicit denominator. Provide covariance matrix and Pearson/Spearman descriptive associations on common eligible rows; preserve declared category order. No automatic outlier deletion.",
+    "acceptance": "[1,2,3,4] matches R01 and median/IQR; shifted data at 1e12 retains expected sample variance; n=0/1, all missing, constant, ties and empty groups yield declared values/states; covariance symmetric and PSD within norm tolerance for complete-case input; Pearson undefined for constant, exact ±1 for nonconstant affine inputs. No nonfinite JSON output.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "src/aetherstats/methods/descriptive.py"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "A5",
+    "title": "Shared RNG, experiment primitives and initial SDK",
+    "dependencies": "A1, A2.",
+    "requirements": "Central PCG64/SeedSequence implementation with numeric stream IDs, stable per-replicate generation, seed metadata and bounded chunk scheduling. Define experiment/result contracts and running mean/variance via stable reductions. Implement public SDK and basic CLI method listing, project validation and analyze path; avoid duplicated scientific code. Preserve sample count and error state when cancelled.",
+    "acceptance": "same seed/spec/environment yields identical draws; different replicate IDs yield different test sequences (not proof of independence); batch sizes 1/7/64 and reordered tasks produce identical per-replicate draws; no global RNG state changes; unknown stream and out-of-range seed or replicate rejected; exact analytic running summary matches batch tolerance. CLI and SDK result semantic hashes match with timing/provenance differences excluded.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "src/aetherstats/rng.py",
+      "src/aetherstats/sdk.py",
+      "src/aetherstats/experiments/runner.py"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "B1",
+    "title": "Continuous distribution adapters",
+    "dependencies": "A1, A5.",
+    "requirements": "Register Normal, Uniform, Exponential, Student t, Chi-square, F, Beta and Gamma with support, typed parameters, units, moments, PDF, CDF, SF, log probabilities, PPF and sampling. Public rates mapped explicitly to scale, no hidden location for fixed-support models. Expose bounded numerical series and exact endpoint state. Delegate special functions to SciPy.",
+    "acceptance": "analytic R02 and R03; Normal sf(8)>0 and relative match to erfc; CDF monotonic for 101 ordered interior points, CDF/PPF round trips for probabilities 1e-6 to 1−1e-6 across representative parameters; integrate bounded density or account tails to 1e-7; Beta singular endpoints and t undefined moments not finite placeholders; invalid scale/shape raises domain error.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "src/aetherstats/methods/distributions.py"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "B2",
+    "title": "Discrete distribution adapters and tail semantics",
+    "dependencies": "B1.",
+    "requirements": "Implement Bernoulli, Binomial and Poisson with integer counts, support, PMF, CDF, SF, quantile and seeded samples. Public discrete quantile endpoint convention documented; plotted support bounded with omitted tail annotation. Avoid integer overflow in n and support generation; cap sample and plot request before computing. Return impossible outcomes exactly zero where representable and log state as specified.",
+    "acceptance": "R04 exact Binomial masses and Poisson(0); noninteger PMF zero, CDF floor equivalence, all p=0/1 and n=0 cases; total mass exact small support to 1e-12; q interior satisfies quantile inequality away from ties; sampling dtype and range correct; no misleading density line for discrete series. Invalid noninteger n and p outside [0,1] rejected.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "src/aetherstats/methods/distributions.py"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "B3",
+    "title": "Probability areas, sample views and fitting",
+    "dependencies": "B1, B2, A4.",
+    "requirements": "Implement interval probability with explicit inclusivity (continuous endpoints irrelevant, discrete crucial), stable upper/lower-tail computations, density and count histograms, ECDF and Q–Q coordinates. Add Normal MLE and Exponential zero-location MLE with parameter uncertainty not claimed unless implemented; flag invalid/degenerate data. Separate known-parameter GOF from fitted-parameter testing; defer fitted GOF to H. Store plot arrays and labels in result.",
+    "acceptance": "P(1≤X≤2) for discrete Binomial equals sum of two masses, empty interval zero, reversed bounds reject; far-tail probability matches stable oracle; density histogram area equals 1 within 1e-12 for unequal bins and valid total count; ECDF right-continuous and sorted; fitted normal mean/SD equals hand formulas, exponential rate n/sum for valid positive total. Degenerate MLE returns warning/not-estimable.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "src/aetherstats/methods/distributions.py",
+      "src/aetherstats/render/spec.py"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "B4",
+    "title": "Monte Carlo estimator and running convergence",
+    "dependencies": "A5, B1, B2.",
+    "requirements": "Support bounded declarative estimators for sample mean, event probability, U² integral and sample variance. Fixed planned N, batch updates, checkpoint summary, SE and Wilson event uncertainty, analytic target for known examples, actual completed count. Distinguish replicate count from observations per replicate. Stable accumulation with reproducible stream ownership; no arbitrary Python code in an experiment file.",
+    "acceptance": "exact reduction fixture R12 for supplied values; U² integral on fixed independent draws within 5 theoretical SE for a predeclared seed/budget; analytic variance target 4/45, not falsely inferred from observed tolerance; event zero successes yields nonzero Wilson upper bound; results from alternate batch size match draws and summary tolerance. Budget overrun refused and cancellation observed between bounded chunks.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "src/aetherstats/experiments/runner.py"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "B5",
+    "title": "Probability and convergence experiment gallery",
+    "dependencies": "B3, B4.",
+    "requirements": "Package editable EX01–03 and EX15 with probability query, seeded sample, histogram, CDF, CLT checkpoints and analytic labels. Define structured timeline data independent of renderer. Changing parameters creates new result revision, previous saved result preserved. Include unit-aware labels, valid parameter ranges and clear learning text on tail probability, sampling variation and finite variance.",
+    "acceptance": "every example computes without optional dependencies; two different seeds change sample outputs while analytic curve remains unchanged; normal and exponential sample-mean target variance matches analytic formula; stepwise sample sizes are exact integers; timeline seek does not resample; invalid edited parameter fails visibly without corrupting original. Full rendering exercised later in E/F, not required before numerical gate.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "src/aetherstats/examples",
+      "src/aetherstats/gallery.py"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "C1",
+    "title": "One-sample and paired mean procedures",
+    "dependencies": "A3, A4, B1.",
+    "requirements": "One-sample and paired t procedures, typed alternative/confidence, explicit paired keys and signed difference, sample mean and SE, df, interval and assumptions. Paired alignment by key, not incidental order; explicit inner-match option reports unmatched units. Zero-variance and insufficient n handled via stated contract; use stable tail APIs. No normality test gate that chooses the analysis automatically.",
+    "acceptance": "R06 mean=2 and t=2sqrt(3); reverse pair sign changes t and interval, two-sided p invariant; shuffled rows do not alter aligned result; duplicated key, unpaired rows and missing policy tested; constant differences yield not-estimable; one-sided bounds correctly open and match compatible test. Verify against independent formula plus t-tail reference.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "src/aetherstats/methods/tests.py",
+      "src/aetherstats/sdk.py"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "C2",
+    "title": "Independent group comparison and standardized effects",
+    "dependencies": "C1.",
+    "requirements": "Welch default with explicit equal-variance alternative; stable group order, df calculation, raw difference with CI, pooled Cohen d and Hedges g with denominator and correction named. Report group counts and variance warnings. Standardized estimate and raw difference not mixed in interval; if standardized CI not implemented, explicitly omit, never reuse raw interval. Reject groups with <2 eligible observations.",
+    "acceptance": "R05 values including df and p; swap groups reverses estimate and interval; common translation invariance and positive rescaling of t; unequal n/variances against independent fixture; one zero variance and nonzero other warns but computes; both zero not-estimable. Effect signs and CI labels preserved in CLI and JSON.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "src/aetherstats/methods/tests.py"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "C3",
+    "title": "Proportions and contingency analyses",
+    "dependencies": "B2, A4.",
+    "requirements": "Exact binomial test, Wilson and Clopper–Pearson intervals, chi-square independence with expected counts and explicit correction setting (default no Yates), Fisher exact 2×2 fixed margins. Label two-sided probability ordering, odds ratio convention and zero-cell state. Count inputs integral and nonnegative; denominator/population defined. Never label chi-square asymptotic approximation as exact.",
+    "acceptance": "R07 binomial p=0.109375 for k=8,n=10,p=.5; R08 chi-square=6.666... for specified table; Fisher p agrees with hypergeometric enumeration; k=0/n interval endpoints and zero marginals handled; invalid fractional or negative counts rejected; expected-count warning triggers at declared heuristic. Exact and asymptotic p values distinguished in output.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "src/aetherstats/methods/tests.py"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "C4",
+    "title": "ANOVA, correlation inference and multiplicity",
+    "dependencies": "C2, C3, A4.",
+    "requirements": "One-way independent-group ANOVA and eta²; Pearson and Spearman tests with tie/small-sample caveats; Holm and BH family corrections via SciPy/statsmodels or independently verified implementation. Require declared group ordering and complete hypothesis family; no automatic post hoc claims. Document equal-variance and independence assumptions. Return both raw and adjusted p with hypothesis IDs.",
+    "acceptance": "R09 ANOVA F=6, df=(1,4), eta²=3/5 for declared groups; R10 correction vectors exact to 1e-12; adjusted values within [0,1], monotone in sorted p, unchanged under input permutation modulo identities; symmetric nonlinearity Pearson=0; constant response/zero within variance handled. BH dependence limitation visible in metadata.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "src/aetherstats/methods/tests.py"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "C5",
+    "title": "Inference review, evidence tables and assumptions",
+    "dependencies": "C1, C2, C3, C4.",
+    "requirements": "Unify result narratives using deterministic method-specific text, not an LLM. Render exact population, estimate, confidence level, interval type, statistic, df where applicable, p, alternative, effect and diagnostics; state “reject” or “do not reject” only relative to selected alpha, without truth or importance claims. Preserve analysis history and missing/exclusion audit. Provide explicit comparison of prior results without mixing inputs.",
+    "acceptance": "snapshot and group direction trace to every displayed inference; test that p=.051 does not produce “no effect” and p=.001 does not produce “caused”; undefined intervals cannot render as zero; p formatting never renders tiny positive values as exact 0; family adjustment and unadjusted p clearly distinct. Golden semantic report checks and cross-method invalid inputs all pass.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "src/aetherstats/reports.py"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "D1",
+    "title": "Linear design matrix and OLS",
+    "dependencies": "A3, A4, C1.",
+    "requirements": "Numeric predictors, categorical treatment coding with explicit reference, optional structured interactions, intercept control, rank and condition diagnostics. Fit statsmodels OLS, retain design metadata and coefficient covariance, residual df, SSE, R², coefficient intervals, fitted values and residuals. Respect complete-case policy across response and all predictors; no silent automatic dummy dropping. No arbitrary formulas.",
+    "acceptance": "R11 coefficients [1.3,.8], SSE 1.8, df=2; independent rational normal-equation solution for small full-rank fixture; row permutation invariant within tolerance; prediction column order stable; duplicated predictor and dummy trap reject; n≤p rejected; high condition warning and constant-response state visible. Validate full result schema and no NaN JSON.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "src/aetherstats/methods/regression.py"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "D2",
+    "title": "Regression diagnostics and predictions",
+    "dependencies": "D1.",
+    "requirements": "Residual-vs-fit, Q–Q, leverage, Cook distance, coefficient table, prediction grid and mean/new-observation intervals. Use influence provider with explicit definitions, preserve row IDs and predictor coding. Extrapolation warning and unseen category rejection. Do not drop high-leverage points automatically. Prediction interval assumptions and scale visible.",
+    "acceptance": "leverage sums to rank p and lies [0,1] within tolerance; R11 prediction at x=1.5 equals 2.5 and new-observation interval wider than mean CI for positive residual variance; residuals orthogonal to design within norm-scaled tolerance; unknown categories rejected; outside range flagged. Perfect fit interval policy tested. Influence maps to stable row IDs even after sort.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "src/aetherstats/methods/regression.py",
+      "src/aetherstats/render/spec.py"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "D3",
+    "title": "Conjugate Bayesian inference",
+    "dependencies": "B1, B2, A4.",
+    "requirements": "Beta–Binomial, Gamma–Poisson with exposures, Normal-known-variance conjugate models; prior/posterior/predictive moments and equal-tail credible intervals, explicit n=0 prior case, likelihood display and prior sensitivity. Compute in stable log or precision form, validate sufficient statistics and exposure. Keep posterior parameters distinct from generic distribution labels; no MCMC or Bayes-factor promise.",
+    "acceptance": "R13–15 analytic parameters and predictive means; posterior update sequential versus aggregated sufficient statistics equal within tolerance; predictive discrete probabilities sum with omitted tail accounted; invalid prior, count, exposure and variance rejected; prior-only exact match; credible and confidence interval labels never interchangeable in report.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "src/aetherstats/methods/conjugate.py"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "D4",
+    "title": "Bootstrap and permutation experiments",
+    "dependencies": "A5, C2, B4.",
+    "requirements": "Seeded percentile/basic bootstrap for mean, mean difference and Pearson where estimable; resample independent units or paired jointly. Exact enumeration or random independent-label permutations with explicit design and statistic. Guard combination counts and memory, ties and nonfinite statistics; report invalid replicate count and reject inference if any invalid replicate under default strict policy. User cannot silently drop problematic resamples.",
+    "acceptance": "R16 four-element exact p=1/3, all six assignments counted; random permutation p≥1/(B+1), ties counted; constant bootstrap mean interval degenerate with clear warning, Pearson constant draws trigger invalid policy; paired resampling retains pair indices; seed replay and chunk parity tested. Nonexchangeable declared designs rejected for label permutation.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "src/aetherstats/methods/resampling.py"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "D5",
+    "title": "Experiment orchestration and comparison notebook",
+    "dependencies": "D2, D3, D4, B5, C5.",
+    "requirements": "Unified run records and comparison view data for classical/Bayesian/Monte Carlo workflows, bounded parameter sweep with explicit grid, deterministic per-cell stream policy, immutable input references and result revisions. Provide cancellation and fixed-plan checkpoints; no adaptive optional stopping in A–F. Export machine-readable summaries for every completed result. Enforce caps on Cartesian grid size before generation.",
+    "acceptance": "one project executes import→profile→Welch→OLS→conjugate→bootstrap→export through same SDK; rerun matches semantic results under locked environment; two cells differ only by selected parameter; cancellation leaves last completed result intact and incomplete job not mislabeled successful; grid oversize rejection. Comparison labels interval type and model assumptions correctly.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "src/aetherstats/sdk.py",
+      "src/aetherstats/api/jobs.py"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "E1",
+    "title": "Local service, job lifecycle and workspace safety",
+    "dependencies": "A2, A5, D5.",
+    "requirements": "FastAPI loopback routes, typed request/response, process-based jobs with spawn, monotonic progress and parent-serialized publication, bounded queue, cancellation and restart recovery. Restrict workspace, host/origin/session token and upload limits; return stable errors, no raw tracebacks. Serve static local assets, no CDN. Distinguish readiness from liveness and optional backend status.",
+    "acceptance": "real HTTP run equals SDK semantic result; invalid origin/host/token rejected, traversal and oversized upload fail; worker exception terminal failed, no result published; cancel before publication yields cancelled, after publication yields conflict; restart detects interrupted job; Windows spawn tests, occupied-port error and loopback bind confirmed. No external network required.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "src/aetherstats/api"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "E2",
+    "title": "Data and analysis workspace interaction",
+    "dependencies": "E1, C5, D2.",
+    "requirements": "Build offline accessible UI with real project navigation, import/preview, data table, schema editor, profile, method selector, dynamic validated input forms, run/cancel, result and diagnostics drawers. Expose group ordering, missing policy and model assumptions. Preserve unsaved edits and stale-result indication; browser reload reads saved state. Display counts and row selection without automatically filtering analysis.",
+    "acceptance": "user can import fixture, edit schema, run Welch and OLS, inspect included counts and export via real browser; invalid parameters show field errors, no stale result marked current; keyboard navigation reaches all primary controls; 1366×768 and 1024×768 no clipped essential controls; no console errors or external requests. Screenshots are actual workbench, not illustrations.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "src/aetherstats/web"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "E3",
+    "title": "Scientific figures and static export",
+    "dependencies": "E1, B5, C5, D5.",
+    "requirements": "Implement initial chart families from section 6 with typed PlotSpec, local interactivity and Matplotlib SVG/PNG. Link brushing to row IDs; display decimation count and exact source result. Use deterministic palette and explicit axes/units/interval semantics, legends and annotation. Export data CSV/JSON alongside chart and manifest with result hash; no chart-generated inference.",
+    "acceptance": "EX01–16 render applicable charts headlessly; SVG parses and contains labels, PNG dimensions match requested size; histogram density and discrete stick semantics checked numerically; interval type and omitted points visible; export data reproduces plot series; grayscale and dark theme reviewed, no NaN geometry. Compare semantic geometry rather than brittle cross-platform pixel hash.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "src/aetherstats/render"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "E4",
+    "title": "Experiment timeline and scientific animation",
+    "dependencies": "E2, E3, D5.",
+    "requirements": "Implement editable timeline for probability parameter sweep, convergence, posterior updates, permutation reveal and regression synthetic experiment. Timeline seeks stored checkpoints or recomputes deterministic scheduled frames. Fixed time/fps contract, discrete step controls, annotations and progress. CPU PNG sequence and optional FFmpeg MP4, with cancellation and clean temporary directories.",
+    "acceptance": "2 s × 24 fps yields 48 numbered frames and matching manifest; frame 0/final scheduled state match core computation; seeking same time twice identical numerical plot spec; ffprobe verifies 1080p or requested even dimensions and duration tolerance on available encoder; absent FFmpeg returns capability error and PNG fallback. No fake motion interpolating p-values. No orphan subprocess after cancellation test.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "src/aetherstats/render/frames.py",
+      "src/aetherstats/render/plans.py",
+      "src/aetherstats/api/jobs.py"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "E5",
+    "title": "Project portability, accessible UX and scientific reports",
+    "dependencies": "E2, E3, E4, A2.",
+    "requirements": "UI save/open/pack/unpack and report export with method references, assumptions, counts, effect/intervals, diagnostics and data provenance. Include light/dark theme, keyboard and reduced motion, meaningful loading/empty/error states, local fonts and accessible tables. Implement neutral table/result exchange envelope validation as standalone fixture-based feature; native sibling adapters deferred to L.",
+    "acceptance": "open exported bundle in clean workspace and regenerate figures from saved results; corrupted bundle rejected; report retains warnings and snapshot hashes; screen-reader labels and keyboard smoke for primary paths, contrast ≥4.5:1 for normal text; neutral exchange round-trip with units, row IDs and missing mask. Absence of Grid/Scholar/MathStudio does not prevent launch.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "src/aetherstats/exchange/envelope.py",
+      "src/aetherstats/reports.py",
+      "src/aetherstats/web"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed.",
+      "Automated keyboard/palette checks are not an independent assistive-technology audit. Neutral fixtures do not establish native sibling compatibility (L4 deferred)."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "F1",
+    "title": "Analytic fixtures and independent reference suite",
+    "dependencies": "A4, B3, B4, C5, D5.",
+    "requirements": "Transcribe section 10 fixtures into executable production-facing tests with independent formulas and exact arithmetic where possible; use external R/NIST frozen references only with source version, license and data hash. Separate exact results, deterministic tolerance comparisons and stochastic calibration. Avoid same-provider circular validation; verify adapter parameterization independently.",
+    "acceptance": "all applicable R01–R16 fixtures pass via actual registry, independent oracle coverage documented for each initial method family; mutation tests change rate/scale, df, group sign, ddof and paired alignment and each mutant is killed; stochastic thresholds and seeds fixed before run. If optional R unavailable, label cross-tool verification unexecuted, not pass.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "tests/reference",
+      "tests/properties",
+      "scripts/mutation.py"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed.",
+      "R oracle execution unobserved: local installer command rejected by automatic approval review (blocked by policy); dedicated hosted reference lane prepared."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "F2",
+    "title": "Adversarial, reliability and UI verification",
+    "dependencies": "E1, E5, F1.",
+    "requirements": "Falsify scientific and operational claims using section 11 matrix, malformed project, type confusion, numerical boundaries, resource exhaustion, cancellation race, external request attempt, CSV injection, stale cache and migration failure. Separate test generation from production code. Add browser e2e covering real import to export and replay. Capture minimal counterexamples for defects and rerun affected gates.",
+    "acceptance": "no uncaught exception for validated malformed fixture corpus; no successful export of corrupt/incomplete run; all high-severity failures fixed or release blocked; exact CI fixture path uses real backend; no skipped hard gate; 20+ deterministic boundary cases plus generated properties with reproducible seeds and shrinking. Test scientific assertions independently from visual snapshots.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "tests/adversarial",
+      "tests/e2e"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "F3",
+    "title": "Installers, packaging and offline operation",
+    "dependencies": "E5, A1.",
+    "requirements": "Windows `install.ps1` and Ubuntu `install.sh`, wrapper commands, environment detection, pinned locks, wheelhouse instructions, idempotent install, optional FFmpeg capability detection. Build wheel/sdist with included schemas/assets/examples, no hidden runtime download. Provide uninstall instructions limited to local environment, never remove user data. Test install from wheel outside source tree and path with spaces.",
+    "acceptance": "clean Windows and Ubuntu runners install and launch actual wheel; no network during offline smoke with prebuilt wheelhouse; rerunning installer preserves projects and does not reinstall unnecessarily; `doctor` accurately reports missing FFmpeg; CLI examples work under documented wrappers; package contents include all required assets. Installation failure returns nonzero and actionable message.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "install.ps1",
+      "install.sh",
+      "scripts/wheel_smoke.py",
+      "requirements.lock"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "F4",
+    "title": "Benchmarks, provenance and release documentation",
+    "dependencies": "F1, F3, E3.",
+    "requirements": "Implement workload harness per section 12; compare direct SciPy/statsmodels on identical eligible inputs and parameters, measure overhead separately, no speedup claim without observed data. Record CPU, memory, OS, Python, BLAS, threads, versions, seeds, dataset sizes, warm/cold timing, repetitions and peak RSS. Produce dependency SBOM, notices, actual license texts and source provenance. README includes real screenshot and accurate features, limits and commands.",
+    "acceptance": "repeatable benchmark command generates machine-readable raw samples and summaries; accuracy gate checked before timing; target misses disclosed, not trimmed; optional dependencies tracked separately; no unknown or unapproved redistributed license; README claims map to evidence and screenshots actual app. No benchmark fabricated from target values.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "PARTIAL",
+    "code": [
+      "benchmarks/run.py",
+      "evidence/sbom.json",
+      "THIRD_PARTY_NOTICES.md"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed.",
+      "Three soft performance target misses disclosed in evidence/benchmark.json. Per-platform bundled license inventory requires Ubuntu evidence. Process RSS is global harness peak, not per-workload incremental measurement."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  },
+  {
+    "id": "F5",
+    "title": "Consolidated A–F release and evidence closure",
+    "dependencies": "F2, F3, F4.",
+    "requirements": "Consolidate only validated work, run final Windows/Ubuntu × Python 3.11/3.12 full matrix with numerical, packaging, offline, API and browser checks, FFmpeg lane and optional-dependency absence lane. Record exact head revision and gate evidence. Verify every A–F requirement maps to code/test/result, audit no advanced method advertised as available. Produce release candidate artifacts and expansion readiness notes, not an unauthorized merge or tag.",
+    "acceptance": "30/30 initial subcampaigns have observed acceptance evidence; all required CI jobs successful for exact consolidated SHA, no cancelled/skipped required lanes; clean-install end-to-end demo and replay on both OS; no hard requirement UNVERIFIED/FAILED. Soft benchmark targets may miss only with explicit disclosure. If evidence inaccessible, report partial and exact next action, never claim release verified.",
+    "source": "USER-adopted handoff",
+    "criticality": "HARD",
+    "status": "UNVERIFIED",
+    "code": [
+      ".github/workflows/ci.yml",
+      "evidence/requirements.json"
+    ],
+    "tests": [
+      "tests/reference",
+      "tests/properties",
+      "tests/adversarial",
+      "tests/integration"
+    ],
+    "evidence": [
+      "evidence/runs/full-windows-311.xml",
+      "evidence/runs/full-windows-312.xml",
+      "evidence/runs/mutations.json",
+      "evidence/runs/wheel-windows-311.log",
+      "evidence/runs/wheel-windows-312.log"
+    ],
+    "issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "revision": "working tree on implementation/initial-af; initial repository unborn (no commit yet)",
+    "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
+    "command": "python -m pytest -q --junitxml=evidence/runs/full-windows-{311,312}.xml; python -m ruff check src tests scripts benchmarks; python -m mypy src/aetherstats; python scripts/mutation.py"
+  }
+]

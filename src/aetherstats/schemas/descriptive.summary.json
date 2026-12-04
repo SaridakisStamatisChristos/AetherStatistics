@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"quantiles":{"items":{"type":"number"},"maxItems":1000,"title":"Quantiles","type":"array"}},"title":"SummaryOptions","type":"object"}

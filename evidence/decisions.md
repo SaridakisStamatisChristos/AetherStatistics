@@ -1,0 +1,27 @@
+# Decisions and scope
+
+2026-12-04: Remote successfully cloned; repository has no commits or files; unborn main. Work branch implementation/initial-af. No upstream CI exists.
+
+The user explicitly adopted the handoff for A–F. G–L remain unimplemented roadmap. No authority inferred for push, merge, tag or publication. User selected BSD-3-Clause on 2026-12-04; LICENSE applied.
+
+R7 manages contract/evidence; Trillion structures implementation; Algorithm Foundry governs reference/property tests; Cognitive Expansion supplies bounded alternative review; OmO native fallback applies (no omo_runtime exposed); Adversarial Reviewer and Assurance Kernel use separate falsification and acceptance passes. No standalone Aether Synthesis skill found. No independent worker/human review claimed.
+
+Topology: contracts/errors/canonical -> project/data/RNG -> numerical methods -> registry -> SDK/CLI -> render/exchange -> bounded spawn API -> static UI. Scientific modules cannot import API/UI/render.
+
+Batches: kernel and storage (A); distributions/inference (B/C); regression/Bayes/experiments (D); API/UI/render/exchange (E); references, adversarial qualification, packaging and evidence (F). Scoped checks after each batch, complete matrix only at final qualification.
+
+Float canonicalization: Python 3.11/3.12 JSON shortest round-trip float repr, sorted keys, compact UTF-8, no nonfinite tokens or duplicate keys. Exact draw promises require same NumPy/PCG64; derived floats use method-specific tolerances.
+
+Trust boundary: imported data/project are untrusted; same-user filesystem attackers out of scope. No arbitrary formulas, Python project code, pickle or network runtime dependencies.
+
+F-001: Scoped core-first run: 45 passed, 1 failed. Malformed ZIP without manifest leaked FileNotFoundError (Windows zipfile normalized backslash member). Earliest invalidated phase GENERATE, project manifest validation. Added explicit manifest presence/symlink guard and hash-only object member names. Reverify storage and dependent core paths.
+
+Development environment moved outside checkout to C:/Users/scsar/.codex/environments/aetherstatistics-py311 at user's request to remove 19,398 dependency files from editor workspace. No dependencies tracked in Git.
+
+F-002: Latest FastAPI telemetry integration raised an upstream OpenTelemetry get_logger TypeError. Inspected installed provider configuration and explicitly disabled tracing/metrics/logs/automatic exporter configuration to preserve offline behavior. HTTP/SDK and cancellation rerun passed.
+
+F-003: Browser test used a string predicate incompatible with restrictive CSP. Corrected the test to wait through an observable textarea value; did not relax CSP. Real browser workflow passed.
+
+F-004: Reporting review found ANOVA narratives used default alpha when no interval was returned. SDK now retains selected confidence/alpha and report uses that alpha; dedicated .99-confidence regression passed.
+
+F-005: Expanded benchmark exposed quadratic row-label construction in descriptive and correlation chart decimation: dict.get's default rebuilt all row strings for each plotted point. Stopped the identified benchmark processes, moved row-ID lookup outside the loop, and retained exact selected identity semantics. Re-run the 100k workload and dependent scientific/figure gates. The first expanded harness also had missing imports; that failure was a benchmark harness defect, fixed before rerun. No timings from failed/aborted runs are used as successful measurements.

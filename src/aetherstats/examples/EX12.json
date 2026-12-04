@@ -1,0 +1,25 @@
+{
+  "id": "EX12",
+  "schema_version": "1.0",
+  "title": "Gamma Poisson update",
+  "source": "Synthetic demonstration; no measured observations",
+  "instructions": "Edit the specification, then run to create an immutable result revision. Inspect assumptions and diagnostics before export.",
+  "question": "How do data, parameters and assumptions change the estimate and its uncertainty?",
+  "reference_fixture": "R14",
+  "spec": {
+    "method": "bayes.gamma_poisson",
+    "parameters": {
+      "counts": [
+        2,
+        4
+      ],
+      "exposures": [
+        1.0,
+        2.0
+      ],
+      "future_exposure": 3.0
+    },
+    "roles": {},
+    "seed": 2026
+  }
+}

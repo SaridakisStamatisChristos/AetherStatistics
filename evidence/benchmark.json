@@ -1,0 +1,424 @@
+{
+  "schema_version": "1.0",
+  "context": {
+    "python": "3.11.9",
+    "os": "Windows-10-10.0.26300-SP0",
+    "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "logical_cpus": 24,
+    "memory_total": 16334778368,
+    "blas": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 24,
+        "prefix": "libscipy_openblas",
+        "version": "0.3.31.188.0",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 24,
+        "prefix": "libscipy_openblas",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      }
+    ],
+    "seed": 2026,
+    "threads": 1,
+    "peak_rss_kind": "process peak_wset on Windows; current RSS otherwise",
+    "blas_during_timing": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "version": "0.3.31.188.0",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      }
+    ],
+    "versions": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pandas": "3.1.2",
+      "statsmodels": "0.15.0"
+    }
+  },
+  "workloads": [
+    {
+      "id": "welch-50k",
+      "input_hash": "b26be06f4eaa8a0fe5cf92097b7adc2eb73b777fd444c47d0a93c0278e4cd724",
+      "shape": [
+        50000,
+        2
+      ],
+      "accuracy": "passed before timing",
+      "adapter_compute": {
+        "raw_seconds": [
+          0.00033519999942654977,
+          0.0006897000002936693,
+          0.00032300000020768493,
+          0.0003085999996983446,
+          0.00030140000035316916,
+          0.00032219999957305845,
+          0.0003243000001020846
+        ],
+        "median_seconds": 0.00032300000020768493,
+        "max_seconds": 0.0006897000002936693,
+        "warmup_count": 1,
+        "repetitions": 7
+      },
+      "direct_scipy_compute": {
+        "raw_seconds": [
+          0.0007905999991635326,
+          0.0007655999997950858,
+          0.000730900000235124,
+          0.0007587000000057742,
+          0.000713799999175535,
+          0.0007325999995373422,
+          0.0007165999995777383
+        ],
+        "median_seconds": 0.0007325999995373422,
+        "max_seconds": 0.0007905999991635326,
+        "warmup_count": 1,
+        "repetitions": 7
+      },
+      "target_seconds": 1.0,
+      "semantics": "Both Welch; application also computes raw CI and standardized effects, so no speedup claimed."
+    },
+    {
+      "id": "ols-50kx10",
+      "shape": [
+        50000,
+        10
+      ],
+      "input_hash": "b7be180dbdb0955a161cbcb2834a50772717cfc28efa26fc9d0746eae23782a0",
+      "accuracy": "passed before timing",
+      "adapter_with_design_and_diagnostics": {
+        "raw_seconds": [
+          0.07788450000043667,
+          0.1020224000003509,
+          0.08825610000076267
+        ],
+        "median_seconds": 0.08825610000076267,
+        "max_seconds": 0.1020224000003509,
+        "warmup_count": 1,
+        "repetitions": 3
+      },
+      "direct_statsmodels_fit": {
+        "raw_seconds": [
+          0.01783369999975548,
+          0.01759530000072118,
+          0.01772400000027119
+        ],
+        "median_seconds": 0.01772400000027119,
+        "max_seconds": 0.01783369999975548,
+        "warmup_count": 1,
+        "repetitions": 3
+      },
+      "target_seconds": 3.0,
+      "semantics": "Same OLS fit; diagnostics/design overhead included only in adapter and disclosed."
+    },
+    {
+      "id": "mc-10k",
+      "shape": [
+        10000,
+        1
+      ],
+      "accuracy": "five predeclared theoretical SE",
+      "end_to_end_adapter": {
+        "raw_seconds": [
+          0.4688848000005237,
+          0.4471090999995795,
+          0.30184509999980946
+        ],
+        "median_seconds": 0.4471090999995795,
+        "max_seconds": 0.4688848000005237,
+        "warmup_count": 1,
+        "repetitions": 3
+      }
+    },
+    {
+      "id": "cold-doctor",
+      "raw_seconds": [
+        1.7585505999995803,
+        1.6453478000003088,
+        1.7744929000000411
+      ],
+      "median_seconds": 1.7585505999995803,
+      "target_seconds": 5.0
+    },
+    {
+      "id": "import-profile-100kx10",
+      "shape": [
+        100000,
+        10
+      ],
+      "input_hash": "523d1a97e19829f6bfbc5eabf960e64e37d96b21251b90f0b0188b85ef5a034e",
+      "accuracy": "all rows included, zero missing before/through timing",
+      "end_to_end": {
+        "raw_seconds": [
+          8.324937899999895,
+          6.871550100000604,
+          7.120534699999553,
+          8.023513999999523,
+          6.45218130000012,
+          6.916423100000429,
+          6.61383029999979
+        ],
+        "median_seconds": 6.916423100000429,
+        "max_seconds": 8.324937899999895,
+        "warmup_count": 1,
+        "repetitions": 7
+      },
+      "target_seconds": 5.0
+    },
+    {
+      "id": "descriptive-100kx10",
+      "shape": [
+        100000,
+        10
+      ],
+      "accuracy": "means checked against direct batch reduction",
+      "compute_with_plot_arrays": {
+        "raw_seconds": [
+          5.291212099999939,
+          5.292255699999259,
+          5.3083486000005,
+          5.3880302999996275,
+          5.298368099999607,
+          5.262008800000331,
+          5.266890000000785
+        ],
+        "median_seconds": 5.292255699999259,
+        "max_seconds": 5.3880302999996275,
+        "warmup_count": 1,
+        "repetitions": 7
+      },
+      "target_seconds": 2.0
+    },
+    {
+      "id": "mc-100k",
+      "shape": [
+        100000,
+        1
+      ],
+      "accuracy": "same estimator/stream contract validated by earlier 10k gate and reference tests",
+      "compute": {
+        "raw_seconds": [
+          4.452158500000223,
+          4.3087045000002036,
+          3.841053799999827
+        ],
+        "median_seconds": 4.3087045000002036,
+        "max_seconds": 4.452158500000223,
+        "warmup_count": 1,
+        "repetitions": 3
+      },
+      "target_seconds": 2.0
+    },
+    {
+      "id": "bootstrap-10kx100",
+      "shape": [
+        10000,
+        100
+      ],
+      "accuracy": "completed count and strict invalid-replicate policy checked before timing",
+      "compute": {
+        "raw_seconds": [
+          0.20501039999999193,
+          0.29119469999932335,
+          0.29301910000049247
+        ],
+        "median_seconds": 0.29119469999932335,
+        "max_seconds": 0.29301910000049247,
+        "warmup_count": 1,
+        "repetitions": 3
+      },
+      "target_seconds": 5.0
+    },
+    {
+      "id": "render-10k",
+      "shape": [
+        10000,
+        1
+      ],
+      "accuracy": "PlotSpec validated before timing",
+      "svg": {
+        "raw_seconds": [
+          0.1121432999998433,
+          0.08387289999973291,
+          0.13162449999981618,
+          0.10299200000008568,
+          0.10469770000054268,
+          0.0829239000004236,
+          0.0985488999995141
+        ],
+        "median_seconds": 0.10299200000008568,
+        "max_seconds": 0.13162449999981618,
+        "warmup_count": 1,
+        "repetitions": 7
+      },
+      "png": {
+        "raw_seconds": [
+          0.12930140000025858,
+          0.09845210000003135,
+          0.10524309999982506,
+          0.11876239999946847,
+          0.0973108999996839,
+          0.12018749999970169,
+          0.1412878000001001
+        ],
+        "median_seconds": 0.11876239999946847,
+        "max_seconds": 0.1412878000001001,
+        "warmup_count": 1,
+        "repetitions": 7
+      },
+      "target_seconds": 2.0
+    },
+    {
+      "id": "animation-48frames-1080p",
+      "shape": [
+        48,
+        1920,
+        1080
+      ],
+      "accuracy": "ffprobe size/duration and hashed frame manifest checked on every run",
+      "end_to_end_encoding": {
+        "raw_seconds": [
+          8.182961000000432,
+          7.761798399999861,
+          7.923749499999758
+        ],
+        "median_seconds": 7.923749499999758,
+        "max_seconds": 8.182961000000432,
+        "warmup_count": 1,
+        "repetitions": 3
+      },
+      "target_seconds": 90.0
+    },
+    {
+      "id": "ui-no-compute-tab",
+      "raw_seconds": [
+        1.6642000000001862,
+        0.0007000000001862645,
+        0.0125,
+        0.010700000000186265,
+        0.014299999999813736,
+        0.014600000000558793,
+        0.015799999999813734,
+        0.01590000000037253,
+        0.014299999999813736,
+        0.015599999999627471,
+        0.014900000000372528,
+        0.014700000000186264,
+        0.0155,
+        0.016,
+        0.014200000000186265,
+        0.015700000000186263,
+        0.015799999999813734,
+        0.014700000000186264,
+        0.015200000000186264,
+        0.016200000000186263,
+        0.014700000000186264,
+        0.015700000000186263,
+        0.015200000000186264,
+        0.01440000000037253,
+        0.01590000000037253,
+        0.02659999999962747,
+        0.0037999999998137354,
+        0.015399999999441206,
+        0.014699999999254943,
+        0.015700000000186263,
+        0.015599999999627471,
+        0.015799999999813734,
+        0.0145,
+        0.015399999999441206,
+        0.015299999999813735,
+        0.014700000000186264,
+        0.016,
+        0.015200000000186264,
+        0.014899999999441206,
+        0.015200000000186264,
+        0.015799999999813734,
+        0.0155,
+        0.015299999999813735,
+        0.014799999999813735,
+        0.0145,
+        0.01590000000037253,
+        0.015200000000186264,
+        0.015399999999441206,
+        0.015599999999627471,
+        0.016200000000186263,
+        0.01440000000037253,
+        0.015699999999254942,
+        0.015799999999813734,
+        0.014399999999441207,
+        0.015,
+        0.0165,
+        0.014900000000372528,
+        0.014300000000745059,
+        0.0165,
+        0.014599999999627472,
+        0.01580000000074506,
+        0.016200000000186263,
+        0.014200000000186265,
+        0.015400000000372529,
+        0.015299999999813735,
+        0.015400000000372529,
+        0.015799999999813734,
+        0.015,
+        0.0145,
+        0.015600000000558794,
+        0.015799999999813734,
+        0.014599999999627472,
+        0.01580000000074506,
+        0.01630000000074506,
+        0.013600000000558794,
+        0.015200000000186264,
+        0.015799999999813734,
+        0.015600000000558794,
+        0.015100000000558793,
+        0.01590000000037253,
+        0.014900000000372528,
+        0.015799999999813734,
+        0.015299999999813735,
+        0.0155,
+        0.015300000000745058,
+        0.015299999999813735,
+        0.015100000000558793,
+        0.016700000000186264,
+        0.014799999999813735,
+        0.014800000000745057,
+        0.015,
+        0.016,
+        0.0145,
+        0.0155,
+        0.015200000000186264,
+        0.015400000000372529,
+        0.015799999999813734,
+        0.01590000000037253,
+        0.013799999999813736,
+        0.015899999999441205
+      ],
+      "repetitions": 100,
+      "median_seconds": 0.015300000000279396,
+      "p95_seconds": 0.016310000000707807,
+      "target_seconds": 0.1,
+      "semantics": "Tab activation through the next requestAnimationFrame; no scientific computation triggered."
+    }
+  ],
+  "memory_bytes": 518942720
+}

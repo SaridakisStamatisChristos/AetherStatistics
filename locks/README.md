@@ -1,0 +1,5 @@
+The root `requirements.lock` and `requirements-dev.lock` pin the complete resolved runtime/development closures and SHA-256 hashes of published binary wheels. One lock supports Windows x86-64 and Ubuntu x86-64, Python 3.11/3.12; pip selects the matching wheel and validates its recorded hash. No source compilation is permitted in the installer.
+
+Regenerate deliberately with `python scripts/lock.py` from a reviewed environment. This is a network acquisition step, never a runtime action. Download each platform's wheelhouse using its actual interpreter, then use `--no-index --find-links` for installation. A successful download is not evidence that that platform executes correctly; qualification requires the corresponding CI lane.
+
+`runtime-versions.txt` records the initial resolver inventory. `published-wheel-hashes.json` retains acquisition metadata. GitHub runner OS images and Ubuntu apt media/reference tools are infrastructure dependencies whose actual versions must be captured in CI evidence; Python locks do not pin the operating system.

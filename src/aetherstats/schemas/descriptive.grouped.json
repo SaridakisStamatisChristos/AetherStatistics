@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"order":{"items":{"type":"string"},"maxItems":128,"minItems":1,"title":"Order","type":"array"},"quantiles":{"items":{"type":"number"},"maxItems":1000,"title":"Quantiles","type":"array"}},"required":["order"],"title":"GroupSummaryOptions","type":"object"}

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="6.450" timestamp="2026-12-04T23:44:03.522645+02:00" hostname="LAPTOP-7TCKL5LV"><testcase classname="tests.e2e.test_browser" name="test_import_analysis_export_replay" time="5.870"><failure message="playwright._impl._errors.Error: Page.wait_for_function: EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self'&quot;.&#10;&#10;    at eval (&lt;anonymous&gt;)&#10;    at predicate (eval at evaluate (:370:30), &lt;anonymous&gt;:4:60)&#10;    at next (eval at evaluate (:370:30), &lt;anonymous&gt;:29:33)">tmp_path = WindowsPath('C:/Users/scsar/AppData/Local/Temp/pytest-of-scsar/pytest-339/test_import_analysis_export_re0')
+
+    @pytest.mark.browser
+    def test_import_analysis_export_replay(tmp_path):
+        with socket.socket() as sock:
+            sock.bind(('127.0.0.1', 0))
+            port = sock.getsockname()[1]
+        log_path = tmp_path/'server.log'
+        with log_path.open('w') as log:
+            server = subprocess.Popen([sys.executable, '-m', 'aetherstats', 'serve', '--port', str(port),
+                                       '--workspace', str(tmp_path/'workspace')], stdout=log, stderr=log)
+            try:
+                base = f'http://127.0.0.1:{port}'
+                for _ in range(150):
+                    try:
+                        with urlopen(base+'/api/v1/health', timeout=1) as response:
+                            if response.status == 200:
+                                break
+                    except OSError:
+                        time.sleep(.1)
+                else:
+                    pytest.fail(log_path.read_text())
+                with sync_playwright() as pw:
+                    browser = pw.chromium.launch()
+                    page = browser.new_page(viewport={'width': 1366, 'height': 768})
+                    errors, external = [], []
+                    page.on('pageerror', lambda e: errors.append(str(e)))
+                    page.on('request', lambda r: external.append(r.url) if not r.url.startswith(base) else None)
+                    page.goto(base)
+                    expect(page.locator('#project option')).to_have_count(1)
+                    data = tmp_path/'observations Ω.csv'
+                    data.write_text('value,group\n1,A\n2,A\n3,A\n2,B\n4,B\n6,B\n', encoding='utf-8')
+                    page.locator('[data-tab=data]').click()
+                    page.locator('#csv').set_input_files(data)
+                    page.locator('#preview').click()
+                    expect(page.locator('#schema')).to_contain_text('')  # textarea readiness checked by value below
+&gt;                   page.wait_for_function("document.getElementById('schema').value.includes('float64')")
+
+tests\e2e\test_browser.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\.codex\environments\aetherstatistics-py311\Lib\site-packages\playwright\sync_api\_generated.py:21268: in wait_for_function
+    self._sync(
+..\..\.codex\environments\aetherstatistics-py311\Lib\site-packages\playwright\_impl\page.py:1609: in wait_for_function
+    return await self._main_frame.wait_for_function(
+..\..\.codex\environments\aetherstatistics-py311\Lib\site-packages\playwright\_impl\frame.py:1209: in wait_for_function
+    result = await self._channel.waitForFunction(
+..\..\.codex\environments\aetherstatistics-py311\Lib\site-packages\playwright\_impl\channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+..\..\.codex\environments\aetherstatistics-py311\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+..\..\.codex\environments\aetherstatistics-py311\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;playwright._impl.utils.zones.Zone object at 0x000002DAA81A9950&gt;
+func = &lt;function ChannelOwner._wrap_api_call.&lt;locals&gt;.finish.&lt;locals&gt;.&lt;lambda&gt; at 0x000002DAA8189DA0&gt;
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -&gt; R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+&gt;           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.Error: Page.wait_for_function: EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self'".
+E           
+E               at eval (&lt;anonymous&gt;)
+E               at predicate (eval at evaluate (:370:30), &lt;anonymous&gt;:4:60)
+E               at next (eval at evaluate (:370:30), &lt;anonymous&gt;:29:33)
+
+..\..\.codex\environments\aetherstatistics-py311\Lib\site-packages\playwright\_impl\utils\zones.py:58: Error</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,55 @@
+{
+  "id": "EX06",
+  "schema_version": "1.0",
+  "title": "Paired before and after",
+  "source": "Synthetic demonstration; no measured observations",
+  "instructions": "Edit the specification, then run to create an immutable result revision. Inspect assumptions and diagnostics before export.",
+  "question": "How do data, parameters and assumptions change the estimate and its uncertainty?",
+  "reference_fixture": "R06",
+  "spec": {
+    "method": "inference.paired_t",
+    "parameters": {},
+    "roles": {
+      "x": "a",
+      "y": "b",
+      "key": "key"
+    },
+    "seed": 2026
+  },
+  "table": {
+    "columns": [
+      {
+        "id": "a",
+        "label": "a",
+        "type": "float64"
+      },
+      {
+        "id": "b",
+        "label": "b",
+        "type": "float64"
+      },
+      {
+        "id": "key",
+        "label": "key",
+        "type": "string"
+      }
+    ],
+    "rows": [
+      [
+        3,
+        2,
+        "a"
+      ],
+      [
+        5,
+        3,
+        "b"
+      ],
+      [
+        7,
+        4,
+        "c"
+      ]
+    ]
+  }
+}

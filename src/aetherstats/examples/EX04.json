@@ -1,0 +1,44 @@
+{
+  "id": "EX04",
+  "schema_version": "1.0",
+  "title": "Descriptive outliers and missing values",
+  "source": "Synthetic demonstration; no measured observations",
+  "instructions": "Edit the specification, then run to create an immutable result revision. Inspect assumptions and diagnostics before export.",
+  "question": "How do data, parameters and assumptions change the estimate and its uncertainty?",
+  "reference_fixture": "R01",
+  "spec": {
+    "method": "descriptive.summary",
+    "parameters": {},
+    "roles": {
+      "x": "x"
+    },
+    "seed": 2026,
+    "missing_policy": "drop_complete_cases"
+  },
+  "table": {
+    "columns": [
+      {
+        "id": "x",
+        "label": "x",
+        "type": "float64"
+      }
+    ],
+    "rows": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ],
+      [
+        null
+      ]
+    ]
+  }
+}

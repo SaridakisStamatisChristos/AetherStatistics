@@ -1,0 +1,63 @@
+{
+  "id": "EX05",
+  "schema_version": "1.0",
+  "title": "Group mean difference",
+  "source": "Synthetic demonstration; no measured observations",
+  "instructions": "Edit the specification, then run to create an immutable result revision. Inspect assumptions and diagnostics before export.",
+  "question": "How do data, parameters and assumptions change the estimate and its uncertainty?",
+  "reference_fixture": "R05",
+  "spec": {
+    "method": "inference.welch_t",
+    "parameters": {
+      "order": [
+        "A",
+        "B"
+      ]
+    },
+    "roles": {
+      "response": "v",
+      "group": "g"
+    },
+    "seed": 2026
+  },
+  "table": {
+    "columns": [
+      {
+        "id": "v",
+        "label": "v",
+        "type": "float64"
+      },
+      {
+        "id": "g",
+        "label": "g",
+        "type": "string"
+      }
+    ],
+    "rows": [
+      [
+        1,
+        "A"
+      ],
+      [
+        2,
+        "A"
+      ],
+      [
+        3,
+        "A"
+      ],
+      [
+        2,
+        "B"
+      ],
+      [
+        4,
+        "B"
+      ],
+      [
+        6,
+        "B"
+      ]
+    ]
+  }
+}

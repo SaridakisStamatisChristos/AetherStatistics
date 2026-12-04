@@ -1,0 +1,58 @@
+{
+  "id": "EX09",
+  "schema_version": "1.0",
+  "title": "Regression laboratory",
+  "source": "Synthetic demonstration; no measured observations",
+  "instructions": "Edit the specification, then run to create an immutable result revision. Inspect assumptions and diagnostics before export.",
+  "question": "How do data, parameters and assumptions change the estimate and its uncertainty?",
+  "reference_fixture": "R11",
+  "spec": {
+    "method": "regression.ols",
+    "parameters": {
+      "predictions": [
+        {
+          "x": 1.5
+        }
+      ]
+    },
+    "roles": {
+      "response": "y",
+      "predictors": [
+        "x"
+      ]
+    },
+    "seed": 2026
+  },
+  "table": {
+    "columns": [
+      {
+        "id": "x",
+        "label": "x",
+        "type": "float64"
+      },
+      {
+        "id": "y",
+        "label": "y",
+        "type": "float64"
+      }
+    ],
+    "rows": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        4
+      ]
+    ]
+  }
+}

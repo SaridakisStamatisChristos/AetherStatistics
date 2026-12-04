@@ -1,0 +1,1 @@
+{"id":"AN05","title":"OLS under controlled synthetic noise","seed":2026,"kind":"scheduled core recomputation","editing":"The same 20 seeded noise values are multiplied by scales 0.1 to 3; no interpolation of coefficients or p-values."}

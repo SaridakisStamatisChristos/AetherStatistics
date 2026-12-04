@@ -1,0 +1,1 @@
+{"id":"AN03","title":"Posterior update by fixed observed prefix","seed":2026,"kind":"scheduled conjugate recomputation","observations":[1,0,1,1,0,1,1,1,0,1],"editing":"Edit binary observations. Each frame uses an integer prefix, Beta(2,3) prior."}

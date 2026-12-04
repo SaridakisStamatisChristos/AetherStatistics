@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.whl binary
+*.zip binary
+docs/third-party-licenses/** -text
+docs/Master-Implementation-Handoff.md -text
+evidence/runs/*.xml -text

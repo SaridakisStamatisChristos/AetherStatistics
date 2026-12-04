@@ -1,0 +1,15 @@
+{
+  "id": "EX11",
+  "schema_version": "1.0",
+  "title": "Beta Binomial update",
+  "source": "Synthetic demonstration; no measured observations",
+  "instructions": "Edit the specification, then run to create an immutable result revision. Inspect assumptions and diagnostics before export.",
+  "question": "How do data, parameters and assumptions change the estimate and its uncertainty?",
+  "reference_fixture": "R13",
+  "spec": {
+    "method": "bayes.beta_binomial",
+    "parameters": {},
+    "roles": {},
+    "seed": 2026
+  }
+}

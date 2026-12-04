@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AetherStatistics · Scientific workbench</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<a href="#main" class="skip">Skip to workbench</a>
+<header><div class="brand"><span class="mark">A</span><div><strong>AetherStatistics</strong><small>SCIENTIFIC WORKBENCH</small></div></div>
+<label class="project-label">Project <select id="project" aria-label="Current project"></select></label>
+<button id="new-project">New project</button><button id="pack">Pack project</button>
+<label class="button">Open bundle<input id="bundle" type="file" accept=".zip" hidden></label>
+<button id="theme" aria-label="Toggle light or dark theme">Light / dark</button></header>
+<div class="shell"><aside class="sidebar" aria-label="Gallery navigation"><div class="eyebrow">LOCAL · OFFLINE · CPU</div>
+<h2>Explore the evidence.</h2><p class="muted">Editable synthetic experiments. Real computation, recorded assumptions.</p>
+<h3>Experiment gallery</h3><nav id="gallery"></nav><div class="sidebar-note">A–F development build<br><strong>Release qualification open</strong><p>No statistical result establishes causation by itself.</p></div></aside>
+<main id="main"><div class="work-heading"><div><div class="eyebrow">REPRODUCIBLE ANALYSIS</div><h1 id="work-title">Your statistical workspace</h1></div><span id="revision" class="badge">No project</span></div>
+<nav class="tabs" aria-label="Workbench sections"><button data-tab="analysis" aria-selected="true">Analysis</button><button data-tab="data">Data</button><button data-tab="experiment">Experiment</button><button data-tab="figure">Figure</button></nav>
+<div id="error" role="alert" hidden></div>
+<section id="data-panel" class="panel" hidden>
+<div class="section-heading"><h2>Import observations</h2><span class="muted">Explicit schema · immutable snapshot</span></div>
+<div class="toolbar"><label>UTF-8 CSV<input type="file" id="csv" accept=".csv,text/csv"></label><label>Delimiter<input id="delimiter" value="," maxlength="1"></label><button id="preview">Preview & suggest schema</button></div>
+<label>Schema — review types, IDs, units, category levels and reference<textarea id="schema" rows="8" spellcheck="false" placeholder="Preview a CSV, then accept or edit its proposed schema."></textarea></label>
+<div class="toolbar"><label>Decimal convention<select id="decimal"><option>.</option><option>,</option></select></label><label>Missing tokens (JSON)<input id="missing-tokens" value='["NA","N/A","NULL"]'></label><label class="check"><input type="checkbox" id="accept-schema">I have reviewed this schema</label><button class="primary" id="import">Import snapshot</button></div>
+<p id="preview-notice" class="muted"></p><div id="data-table" class="table-scroll" tabindex="0" aria-label="Data preview"></div><pre id="profile"></pre>
+<details><summary>Derive a new snapshot</summary><label>Structured transformation JSON<textarea id="transform-spec" rows="4" spellcheck="false">{"kind":"sort","column":"c1","descending":false}</textarea></label><button id="transform">Apply explicit transformation</button><p class="muted">select, filter, sort, complete_cases and assign_group preserve row identity and retain ancestry. No expressions are executed.</p></details>
+<div class="toolbar"><button id="raw-table-export">Export canonical raw CSV + schema</button><button id="safe-table-export">Export spreadsheet-safe CSV + schema</button></div>
+</section>
+<section id="analysis-panel" class="panel">
+<div class="analysis-layout"><div class="configuration"><h2>Analysis specification</h2>
+<label>Method<select id="method"></select></label><label>Data snapshot<select id="table"><option value="">Declarative model (no table)</option></select></label>
+<div id="roles"></div><div id="parameters"></div>
+<div class="two"><label>Missing policy<select id="missing"><option value="error">Error on missing data</option><option value="drop_complete_cases">Explicit complete cases</option></select></label><label>Seed<input id="seed" type="number" min="0" step="1" value="2026"></label></div>
+<label>Unit of observation<input id="unit" value="independent observation"></label>
+<details><summary>Required assumptions</summary><ul id="assumptions"></ul></details>
+<div class="toolbar runbar"><button class="primary" id="run">Run analysis</button><button id="cancel" disabled>Cancel job</button><span id="run-state" role="status">Ready</span></div>
+<details><summary>Inspect / edit complete specification</summary><label>Analysis JSON<textarea id="spec-json" rows="12" spellcheck="false"></textarea></label><button id="apply-spec">Apply JSON edits</button></details>
+</div><div class="result-area"><div class="section-heading"><h2>Result & uncertainty</h2><span id="freshness" class="badge">No result yet</span></div>
+<div id="cards" class="cards"><p class="muted">Choose an experiment or import observations to begin.</p></div>
+<div id="chart" class="chart" aria-label="Scientific result chart"></div><p id="chart-notes" class="muted"></p>
+<div id="diagnostics" role="status"></div><details><summary>Counts, assumptions & full unrounded evidence</summary><pre id="result-json"></pre></details>
+<label>Saved result revisions<select id="history"><option value="">No saved results</option></select></label>
+<div class="toolbar"><label>Export format<select id="export-format"><option>svg</option><option>png</option><option>json</option><option>csv</option><option>md</option></select></label><button id="export" disabled>Export result</button><button id="evidence-download" hidden>Download figure + provenance bundle</button></div>
+</div></div></section>
+<section id="experiment-panel" class="panel" hidden><h2>Stored checkpoint timeline</h2><p>Playback reveals stored computation. Seeking never resamples or interpolates statistical results.</p>
+<div class="toolbar"><button id="play">Play / pause</button><label>Checkpoint<input id="seek" type="range" min="0" max="100" value="100"></label><output id="frame-label">No checkpoints loaded</output></div><div id="timeline-chart" class="chart"></div>
+<p class="muted">Run a Monte Carlo experiment or permutation gallery item first. Reduced motion is respected; playback starts only when requested.</p>
+<h3>Deterministic animation export</h3><div class="toolbar"><label>Source<select id="animation-source"><option value="stored">Current stored checkpoints</option><option value="AN01">Normal parameter sweep</option><option value="AN02">CLT convergence</option><option value="AN03">Posterior updates</option><option value="AN04">Permutation reveal</option><option value="AN05">Regression noise experiment</option></select></label><label>Duration (seconds)<input id="duration" type="number" value="2" min="0.01" max="60" step="0.1"></label><label>FPS<input id="fps" type="number" value="24" min="1" max="120"></label><label>Format<select id="animation-format"><option value="png">PNG sequence + provenance ZIP</option><option value="mp4">MP4 + frames ZIP (stored source)</option></select></label><button id="prepare-animation">Prepare editable schedule</button><button id="export-animation">Render animation job</button></div>
+<label>Scheduled analysis specifications (JSON, optional edits)<textarea id="animation-specs" rows="6" spellcheck="false" placeholder="Choose a scheduled source, then prepare its actual core specifications."></textarea></label><button id="download-animation" hidden>Download completed animation bundle</button></section>
+<section id="figure-panel" class="panel" hidden><h2>Publication figure</h2><p>Figure settings alter presentation. They never refit the analysis.</p>
+<div class="toolbar"><label>Chart view<select id="plot-kind"><option value="default">Default</option><option value="cdf">CDF</option><option value="sample">Seeded sample + model</option><option value="ecdf">ECDF</option><option value="qq">Q–Q</option><option value="fit">Regression fit + intervals</option><option value="points">Observed points</option><option value="violin">Violin (Scott KDE)</option><option value="box">Box and observed range</option><option value="spearman">Spearman heatmap</option><option value="coefficients">Coefficients</option><option value="leverage">Leverage</option><option value="predictive">Posterior predictive</option></select></label><label>Title<input id="plot-title" placeholder="Method name"></label><label>Width<input id="plot-width" type="number" value="1200" min="320" max="3840"></label><label>Height<input id="plot-height" type="number" value="700" min="240" max="2160"></label><label>Palette<select id="palette"><option value="color">Accessible color</option><option value="grayscale">Grayscale</option></select></label><button id="update-figure">Update figure</button></div><div id="figure-chart" class="chart"></div><p id="figure-hash" class="muted"></p></section>
+</main></div><footer><span id="status">Local workspace · no network computation</span><span>PCG64 · float64 · inspectable evidence</span></footer>
+<dialog id="new-dialog"><form method="dialog"><h2>Create a local project</h2><label>Project title<input id="project-title" required value="My statistical study"></label><div class="toolbar"><button value="cancel">Cancel</button><button id="create-project" value="create" class="primary">Create project</button></div></form></dialog>
+<script type="module" src="/app.js"></script>
+</body></html>

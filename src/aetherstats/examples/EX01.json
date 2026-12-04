@@ -1,0 +1,26 @@
+{
+  "id": "EX01",
+  "schema_version": "1.0",
+  "title": "Normal tail and quantile",
+  "source": "Synthetic demonstration; no measured observations",
+  "instructions": "Edit the specification, then run to create an immutable result revision. Inspect assumptions and diagnostics before export.",
+  "question": "How do data, parameters and assumptions change the estimate and its uncertainty?",
+  "reference_fixture": "R02",
+  "spec": {
+    "method": "distribution.normal",
+    "parameters": {
+      "x": [
+        0.0,
+        8.0
+      ],
+      "q": [
+        0.025,
+        0.5,
+        0.975
+      ],
+      "sample_size": 1000
+    },
+    "roles": {},
+    "seed": 2026
+  }
+}

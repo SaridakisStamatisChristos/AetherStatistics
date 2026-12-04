@@ -1,0 +1,54 @@
+{
+  "id": "EX10",
+  "schema_version": "1.0",
+  "title": "Nonlinear association",
+  "source": "Synthetic demonstration; no measured observations",
+  "instructions": "Edit the specification, then run to create an immutable result revision. Inspect assumptions and diagnostics before export.",
+  "question": "How do data, parameters and assumptions change the estimate and its uncertainty?",
+  "reference_fixture": "R11",
+  "spec": {
+    "method": "inference.pearson",
+    "parameters": {},
+    "roles": {
+      "x": "x",
+      "y": "y"
+    },
+    "seed": 2026
+  },
+  "table": {
+    "columns": [
+      {
+        "id": "x",
+        "label": "x",
+        "type": "float64"
+      },
+      {
+        "id": "y",
+        "label": "y",
+        "type": "float64"
+      }
+    ],
+    "rows": [
+      [
+        -2,
+        4
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        4
+      ]
+    ]
+  }
+}

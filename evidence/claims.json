@@ -1,0 +1,14 @@
+{
+  "v1_qualified": false,
+  "platforms": {
+    "windows-py311": "VERIFIED LOCAL TESTS (141)",
+    "windows-py312": "VERIFIED LOCAL TESTS (141)",
+    "ubuntu-py311": "UNVERIFIED",
+    "ubuntu-py312": "UNVERIFIED"
+  },
+  "hosted_ci": "UNVERIFIED: no remote push/run yet",
+  "independent_R": "UNVERIFIED: local acquisition rejected; CI lane pending",
+  "mutation_tests": "5/5 killed",
+  "software_version": "0.1.0",
+  "branch": "implementation/initial-af"
+}

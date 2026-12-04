@@ -1,0 +1,63 @@
+{
+  "id": "EX08",
+  "schema_version": "1.0",
+  "title": "ANOVA and multiplicity",
+  "source": "Synthetic demonstration; no measured observations",
+  "instructions": "Edit the specification, then run to create an immutable result revision. Inspect assumptions and diagnostics before export.",
+  "question": "How do data, parameters and assumptions change the estimate and its uncertainty?",
+  "reference_fixture": "R09",
+  "spec": {
+    "method": "inference.anova",
+    "parameters": {
+      "order": [
+        "A",
+        "B"
+      ]
+    },
+    "roles": {
+      "response": "v",
+      "group": "g"
+    },
+    "seed": 2026
+  },
+  "table": {
+    "columns": [
+      {
+        "id": "v",
+        "label": "v",
+        "type": "float64"
+      },
+      {
+        "id": "g",
+        "label": "g",
+        "type": "string"
+      }
+    ],
+    "rows": [
+      [
+        0,
+        "A"
+      ],
+      [
+        1,
+        "A"
+      ],
+      [
+        2,
+        "A"
+      ],
+      [
+        2,
+        "B"
+      ],
+      [
+        3,
+        "B"
+      ],
+      [
+        4,
+        "B"
+      ]
+    ]
+  }
+}

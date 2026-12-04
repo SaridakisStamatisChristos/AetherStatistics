@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"bins":{"anyOf":[{"items":{"type":"number"},"maxItems":1000,"minItems":2,"type":"array"},{"type":"null"}],"default":null,"title":"Bins"},"family":{"default":"normal","enum":["normal","exponential"],"title":"Family","type":"string"}},"title":"FitOptions","type":"object"}

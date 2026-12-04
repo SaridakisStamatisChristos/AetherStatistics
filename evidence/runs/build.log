@@ -1,0 +1,714 @@
+running egg_info
+writing src\aetherstatistics.egg-info\PKG-INFO
+writing dependency_links to src\aetherstatistics.egg-info\dependency_links.txt
+writing entry points to src\aetherstatistics.egg-info\entry_points.txt
+writing requirements to src\aetherstatistics.egg-info\requires.txt
+writing top-level names to src\aetherstatistics.egg-info\top_level.txt
+reading manifest file 'src\aetherstatistics.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE'
+writing manifest file 'src\aetherstatistics.egg-info\SOURCES.txt'
+running sdist
+running egg_info
+writing src\aetherstatistics.egg-info\PKG-INFO
+writing dependency_links to src\aetherstatistics.egg-info\dependency_links.txt
+writing entry points to src\aetherstatistics.egg-info\entry_points.txt
+writing requirements to src\aetherstatistics.egg-info\requires.txt
+writing top-level names to src\aetherstatistics.egg-info\top_level.txt
+reading manifest file 'src\aetherstatistics.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE'
+writing manifest file 'src\aetherstatistics.egg-info\SOURCES.txt'
+running check
+creating aetherstatistics-0.1.0
+creating aetherstatistics-0.1.0\docs
+creating aetherstatistics-0.1.0\docs\third-party-licenses\annotated-doc\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\annotated-types\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\anyio\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\click\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\contourpy
+creating aetherstatistics-0.1.0\docs\third-party-licenses\cycler
+creating aetherstatistics-0.1.0\docs\third-party-licenses\fastapi\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\fonttools\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\formulaic\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\h11\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\idna\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\interface-meta\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\kiwisolver\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\matplotlib
+creating aetherstatistics-0.1.0\docs\third-party-licenses\matplotlib\matplotlib\mpl-data\fonts\ttf
+creating aetherstatistics-0.1.0\docs\third-party-licenses\narwhals\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\_core\include\numpy\libdivide
+creating aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\_core\src\common\pythoncapi-compat
+creating aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\_core\src\highway
+creating aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\_core\src\multiarray
+creating aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\_core\src\npysort\x86-simd-sort
+creating aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\_core\src\umath\svml
+creating aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\fft\pocketfft
+creating aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\linalg\lapack_lite
+creating aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\ma
+creating aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\random
+creating aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\random\src\distributions
+creating aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\random\src\mt19937
+creating aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\random\src\pcg64
+creating aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\random\src\philox
+creating aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\random\src\sfc64
+creating aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\random\src\splitmix64
+creating aetherstatistics-0.1.0\docs\third-party-licenses\numpy\numpy\_core\include\numpy\random
+creating aetherstatistics-0.1.0\docs\third-party-licenses\numpy\numpy\ma
+creating aetherstatistics-0.1.0\docs\third-party-licenses\numpy\numpy\random
+creating aetherstatistics-0.1.0\docs\third-party-licenses\opentelemetry-api\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\packaging\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\pandas\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\pandas\licenses\subprojects\fast_float-8.2.10
+creating aetherstatistics-0.1.0\docs\third-party-licenses\patsy\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\pillow\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\pydantic-core\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\pydantic\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\pyparsing\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\python-dateutil\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\python-multipart\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\scipy
+creating aetherstatistics-0.1.0\docs\third-party-licenses\scipy\scipy\_lib\_uarray
+creating aetherstatistics-0.1.0\docs\third-party-licenses\scipy\scipy\fft\_pocketfft
+creating aetherstatistics-0.1.0\docs\third-party-licenses\scipy\scipy\integrate
+creating aetherstatistics-0.1.0\docs\third-party-licenses\scipy\scipy\spatial\qhull_src
+creating aetherstatistics-0.1.0\docs\third-party-licenses\starlette\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\statsmodels\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\statsmodels\statsmodels\multivariate\factor_rotation
+creating aetherstatistics-0.1.0\docs\third-party-licenses\statsmodels\statsmodels\stats\libqsturng
+creating aetherstatistics-0.1.0\docs\third-party-licenses\statsmodels\statsmodels\tsa\statespace\tests\results\frbny_nowcast\Nowcasting
+creating aetherstatistics-0.1.0\docs\third-party-licenses\threadpoolctl\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\typing-extensions\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\typing-inspection\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\tzdata\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\tzdata\licenses\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\uvicorn\licenses
+creating aetherstatistics-0.1.0\docs\third-party-licenses\wrapt\licenses
+creating aetherstatistics-0.1.0\evidence\screenshots
+creating aetherstatistics-0.1.0\scripts
+creating aetherstatistics-0.1.0\src\aetherstatistics.egg-info
+creating aetherstatistics-0.1.0\src\aetherstats
+creating aetherstatistics-0.1.0\src\aetherstats\api
+creating aetherstatistics-0.1.0\src\aetherstats\data
+creating aetherstatistics-0.1.0\src\aetherstats\examples
+creating aetherstatistics-0.1.0\src\aetherstats\examples\animations
+creating aetherstatistics-0.1.0\src\aetherstats\exchange
+creating aetherstatistics-0.1.0\src\aetherstats\experiments
+creating aetherstatistics-0.1.0\src\aetherstats\methods
+creating aetherstatistics-0.1.0\src\aetherstats\project
+creating aetherstatistics-0.1.0\src\aetherstats\render
+creating aetherstatistics-0.1.0\src\aetherstats\schemas
+creating aetherstatistics-0.1.0\src\aetherstats\web
+creating aetherstatistics-0.1.0\tests
+creating aetherstatistics-0.1.0\tests\adversarial
+creating aetherstatistics-0.1.0\tests\e2e
+creating aetherstatistics-0.1.0\tests\integration
+creating aetherstatistics-0.1.0\tests\properties
+creating aetherstatistics-0.1.0\tests\reference
+copying files to aetherstatistics-0.1.0...
+copying AGENTS.md -> aetherstatistics-0.1.0
+copying CLAUDE.md -> aetherstatistics-0.1.0
+copying LICENSE -> aetherstatistics-0.1.0
+copying MANIFEST.in -> aetherstatistics-0.1.0
+copying README.md -> aetherstatistics-0.1.0
+copying THIRD_PARTY_NOTICES.md -> aetherstatistics-0.1.0
+copying aetherstats.ps1 -> aetherstatistics-0.1.0
+copying aetherstats.sh -> aetherstatistics-0.1.0
+copying install.ps1 -> aetherstatistics-0.1.0
+copying install.sh -> aetherstatistics-0.1.0
+copying pyproject.toml -> aetherstatistics-0.1.0
+copying requirements-dev.lock -> aetherstatistics-0.1.0
+copying requirements.lock -> aetherstatistics-0.1.0
+copying docs\Master-Implementation-Handoff.md -> aetherstatistics-0.1.0\docs
+copying docs\architecture.md -> aetherstatistics-0.1.0\docs
+copying docs\installation.md -> aetherstatistics-0.1.0\docs
+copying docs\license-review.md -> aetherstatistics-0.1.0\docs
+copying docs\methods.md -> aetherstatistics-0.1.0\docs
+copying docs\ui.md -> aetherstatistics-0.1.0\docs
+copying docs\third-party-licenses\annotated-doc\licenses\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\annotated-doc\licenses
+copying docs\third-party-licenses\annotated-types\licenses\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\annotated-types\licenses
+copying docs\third-party-licenses\anyio\licenses\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\anyio\licenses
+copying docs\third-party-licenses\click\licenses\LICENSE.txt -> aetherstatistics-0.1.0\docs\third-party-licenses\click\licenses
+copying docs\third-party-licenses\contourpy\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\contourpy
+copying docs\third-party-licenses\cycler\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\cycler
+copying docs\third-party-licenses\fastapi\licenses\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\fastapi\licenses
+copying docs\third-party-licenses\fonttools\licenses\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\fonttools\licenses
+copying docs\third-party-licenses\fonttools\licenses\LICENSE.external -> aetherstatistics-0.1.0\docs\third-party-licenses\fonttools\licenses
+copying docs\third-party-licenses\formulaic\licenses\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\formulaic\licenses
+copying docs\third-party-licenses\h11\licenses\LICENSE.txt -> aetherstatistics-0.1.0\docs\third-party-licenses\h11\licenses
+copying docs\third-party-licenses\idna\licenses\LICENSE.md -> aetherstatistics-0.1.0\docs\third-party-licenses\idna\licenses
+copying docs\third-party-licenses\interface-meta\licenses\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\interface-meta\licenses
+copying docs\third-party-licenses\kiwisolver\licenses\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\kiwisolver\licenses
+copying docs\third-party-licenses\matplotlib\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\matplotlib
+copying docs\third-party-licenses\matplotlib\matplotlib\mpl-data\fonts\ttf\LICENSE_DEJAVU -> aetherstatistics-0.1.0\docs\third-party-licenses\matplotlib\matplotlib\mpl-data\fonts\ttf
+copying docs\third-party-licenses\matplotlib\matplotlib\mpl-data\fonts\ttf\LICENSE_STIX -> aetherstatistics-0.1.0\docs\third-party-licenses\matplotlib\matplotlib\mpl-data\fonts\ttf
+copying docs\third-party-licenses\narwhals\licenses\LICENSE.md -> aetherstatistics-0.1.0\docs\third-party-licenses\narwhals\licenses
+copying docs\third-party-licenses\numpy\licenses\LICENSE.txt -> aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses
+copying docs\third-party-licenses\numpy\licenses\numpy\_core\include\numpy\libdivide\LICENSE.txt -> aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\_core\include\numpy\libdivide
+copying docs\third-party-licenses\numpy\licenses\numpy\_core\src\common\pythoncapi-compat\COPYING -> aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\_core\src\common\pythoncapi-compat
+copying docs\third-party-licenses\numpy\licenses\numpy\_core\src\highway\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\_core\src\highway
+copying docs\third-party-licenses\numpy\licenses\numpy\_core\src\multiarray\dragon4_LICENSE.txt -> aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\_core\src\multiarray
+copying docs\third-party-licenses\numpy\licenses\numpy\_core\src\npysort\x86-simd-sort\LICENSE.md -> aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\_core\src\npysort\x86-simd-sort
+copying docs\third-party-licenses\numpy\licenses\numpy\_core\src\umath\svml\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\_core\src\umath\svml
+copying docs\third-party-licenses\numpy\licenses\numpy\fft\pocketfft\LICENSE.md -> aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\fft\pocketfft
+copying docs\third-party-licenses\numpy\licenses\numpy\linalg\lapack_lite\LICENSE.txt -> aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\linalg\lapack_lite
+copying docs\third-party-licenses\numpy\licenses\numpy\ma\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\ma
+copying docs\third-party-licenses\numpy\licenses\numpy\random\LICENSE.md -> aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\random
+copying docs\third-party-licenses\numpy\licenses\numpy\random\src\distributions\LICENSE.md -> aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\random\src\distributions
+copying docs\third-party-licenses\numpy\licenses\numpy\random\src\mt19937\LICENSE.md -> aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\random\src\mt19937
+copying docs\third-party-licenses\numpy\licenses\numpy\random\src\pcg64\LICENSE.md -> aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\random\src\pcg64
+copying docs\third-party-licenses\numpy\licenses\numpy\random\src\philox\LICENSE.md -> aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\random\src\philox
+copying docs\third-party-licenses\numpy\licenses\numpy\random\src\sfc64\LICENSE.md -> aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\random\src\sfc64
+copying docs\third-party-licenses\numpy\licenses\numpy\random\src\splitmix64\LICENSE.md -> aetherstatistics-0.1.0\docs\third-party-licenses\numpy\licenses\numpy\random\src\splitmix64
+copying docs\third-party-licenses\numpy\numpy\_core\include\numpy\random\LICENSE.txt -> aetherstatistics-0.1.0\docs\third-party-licenses\numpy\numpy\_core\include\numpy\random
+copying docs\third-party-licenses\numpy\numpy\ma\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\numpy\numpy\ma
+copying docs\third-party-licenses\numpy\numpy\random\LICENSE.md -> aetherstatistics-0.1.0\docs\third-party-licenses\numpy\numpy\random
+copying docs\third-party-licenses\opentelemetry-api\licenses\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\opentelemetry-api\licenses
+copying docs\third-party-licenses\packaging\licenses\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\packaging\licenses
+copying docs\third-party-licenses\packaging\licenses\LICENSE.APACHE -> aetherstatistics-0.1.0\docs\third-party-licenses\packaging\licenses
+copying docs\third-party-licenses\packaging\licenses\LICENSE.BSD -> aetherstatistics-0.1.0\docs\third-party-licenses\packaging\licenses
+copying docs\third-party-licenses\pandas\licenses\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\pandas\licenses
+copying docs\third-party-licenses\pandas\licenses\subprojects\fast_float-8.2.10\LICENSE-APACHE -> aetherstatistics-0.1.0\docs\third-party-licenses\pandas\licenses\subprojects\fast_float-8.2.10
+copying docs\third-party-licenses\pandas\licenses\subprojects\fast_float-8.2.10\LICENSE-BOOST -> aetherstatistics-0.1.0\docs\third-party-licenses\pandas\licenses\subprojects\fast_float-8.2.10
+copying docs\third-party-licenses\pandas\licenses\subprojects\fast_float-8.2.10\LICENSE-MIT -> aetherstatistics-0.1.0\docs\third-party-licenses\pandas\licenses\subprojects\fast_float-8.2.10
+copying docs\third-party-licenses\patsy\licenses\LICENSE.txt -> aetherstatistics-0.1.0\docs\third-party-licenses\patsy\licenses
+copying docs\third-party-licenses\pillow\licenses\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\pillow\licenses
+copying docs\third-party-licenses\pydantic-core\licenses\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\pydantic-core\licenses
+copying docs\third-party-licenses\pydantic\licenses\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\pydantic\licenses
+copying docs\third-party-licenses\pyparsing\licenses\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\pyparsing\licenses
+copying docs\third-party-licenses\python-dateutil\licenses\AUTHORS.md -> aetherstatistics-0.1.0\docs\third-party-licenses\python-dateutil\licenses
+copying docs\third-party-licenses\python-dateutil\licenses\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\python-dateutil\licenses
+copying docs\third-party-licenses\python-multipart\licenses\LICENSE.txt -> aetherstatistics-0.1.0\docs\third-party-licenses\python-multipart\licenses
+copying docs\third-party-licenses\scipy\LICENSE.txt -> aetherstatistics-0.1.0\docs\third-party-licenses\scipy
+copying docs\third-party-licenses\scipy\scipy\_lib\_uarray\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\scipy\scipy\_lib\_uarray
+copying docs\third-party-licenses\scipy\scipy\fft\_pocketfft\LICENSE.md -> aetherstatistics-0.1.0\docs\third-party-licenses\scipy\scipy\fft\_pocketfft
+copying docs\third-party-licenses\scipy\scipy\integrate\LICENSE_DOP -> aetherstatistics-0.1.0\docs\third-party-licenses\scipy\scipy\integrate
+copying docs\third-party-licenses\scipy\scipy\spatial\qhull_src\COPYING_QHULL.txt -> aetherstatistics-0.1.0\docs\third-party-licenses\scipy\scipy\spatial\qhull_src
+copying docs\third-party-licenses\starlette\licenses\LICENSE.md -> aetherstatistics-0.1.0\docs\third-party-licenses\starlette\licenses
+copying docs\third-party-licenses\statsmodels\licenses\LICENSE.txt -> aetherstatistics-0.1.0\docs\third-party-licenses\statsmodels\licenses
+copying docs\third-party-licenses\statsmodels\statsmodels\multivariate\factor_rotation\LICENSE.txt -> aetherstatistics-0.1.0\docs\third-party-licenses\statsmodels\statsmodels\multivariate\factor_rotation
+copying docs\third-party-licenses\statsmodels\statsmodels\stats\libqsturng\LICENSE.txt -> aetherstatistics-0.1.0\docs\third-party-licenses\statsmodels\statsmodels\stats\libqsturng
+copying docs\third-party-licenses\statsmodels\statsmodels\tsa\statespace\tests\results\frbny_nowcast\Nowcasting\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\statsmodels\statsmodels\tsa\statespace\tests\results\frbny_nowcast\Nowcasting
+copying docs\third-party-licenses\threadpoolctl\licenses\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\threadpoolctl\licenses
+copying docs\third-party-licenses\typing-extensions\licenses\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\typing-extensions\licenses
+copying docs\third-party-licenses\typing-inspection\licenses\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\typing-inspection\licenses
+copying docs\third-party-licenses\tzdata\licenses\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\tzdata\licenses
+copying docs\third-party-licenses\tzdata\licenses\licenses\LICENSE_APACHE -> aetherstatistics-0.1.0\docs\third-party-licenses\tzdata\licenses\licenses
+copying docs\third-party-licenses\uvicorn\licenses\LICENSE.md -> aetherstatistics-0.1.0\docs\third-party-licenses\uvicorn\licenses
+copying docs\third-party-licenses\wrapt\licenses\LICENSE -> aetherstatistics-0.1.0\docs\third-party-licenses\wrapt\licenses
+copying evidence\screenshots\workbench-1024.png -> aetherstatistics-0.1.0\evidence\screenshots
+copying evidence\screenshots\workbench-1366.png -> aetherstatistics-0.1.0\evidence\screenshots
+copying evidence\screenshots\workbench-dark.png -> aetherstatistics-0.1.0\evidence\screenshots
+copying scripts\check_r_oracle.py -> aetherstatistics-0.1.0\scripts
+copying scripts\evidence_manifest.py -> aetherstatistics-0.1.0\scripts
+copying scripts\licenses.py -> aetherstatistics-0.1.0\scripts
+copying scripts\lock.py -> aetherstatistics-0.1.0\scripts
+copying scripts\mutation.py -> aetherstatistics-0.1.0\scripts
+copying scripts\offline_smoke.py -> aetherstatistics-0.1.0\scripts
+copying scripts\schemas.py -> aetherstatistics-0.1.0\scripts
+copying scripts\ui_benchmark.py -> aetherstatistics-0.1.0\scripts
+copying scripts\wheel_smoke.py -> aetherstatistics-0.1.0\scripts
+copying src\aetherstatistics.egg-info\PKG-INFO -> aetherstatistics-0.1.0\src\aetherstatistics.egg-info
+copying src\aetherstatistics.egg-info\SOURCES.txt -> aetherstatistics-0.1.0\src\aetherstatistics.egg-info
+copying src\aetherstatistics.egg-info\dependency_links.txt -> aetherstatistics-0.1.0\src\aetherstatistics.egg-info
+copying src\aetherstatistics.egg-info\entry_points.txt -> aetherstatistics-0.1.0\src\aetherstatistics.egg-info
+copying src\aetherstatistics.egg-info\requires.txt -> aetherstatistics-0.1.0\src\aetherstatistics.egg-info
+copying src\aetherstatistics.egg-info\top_level.txt -> aetherstatistics-0.1.0\src\aetherstatistics.egg-info
+copying src\aetherstats\__init__.py -> aetherstatistics-0.1.0\src\aetherstats
+copying src\aetherstats\__main__.py -> aetherstatistics-0.1.0\src\aetherstats
+copying src\aetherstats\canonical.py -> aetherstatistics-0.1.0\src\aetherstats
+copying src\aetherstats\cli.py -> aetherstatistics-0.1.0\src\aetherstats
+copying src\aetherstats\contracts.py -> aetherstatistics-0.1.0\src\aetherstats
+copying src\aetherstats\errors.py -> aetherstatistics-0.1.0\src\aetherstats
+copying src\aetherstats\gallery.py -> aetherstatistics-0.1.0\src\aetherstats
+copying src\aetherstats\registry.py -> aetherstatistics-0.1.0\src\aetherstats
+copying src\aetherstats\reports.py -> aetherstatistics-0.1.0\src\aetherstats
+copying src\aetherstats\rng.py -> aetherstatistics-0.1.0\src\aetherstats
+copying src\aetherstats\sdk.py -> aetherstatistics-0.1.0\src\aetherstats
+copying src\aetherstats\api\__init__.py -> aetherstatistics-0.1.0\src\aetherstats\api
+copying src\aetherstats\api\app.py -> aetherstatistics-0.1.0\src\aetherstats\api
+copying src\aetherstats\api\jobs.py -> aetherstatistics-0.1.0\src\aetherstats\api
+copying src\aetherstats\api\models.py -> aetherstatistics-0.1.0\src\aetherstats\api
+copying src\aetherstats\data\__init__.py -> aetherstatistics-0.1.0\src\aetherstats\data
+copying src\aetherstats\data\tables.py -> aetherstatistics-0.1.0\src\aetherstats\data
+copying src\aetherstats\examples\EX01.json -> aetherstatistics-0.1.0\src\aetherstats\examples
+copying src\aetherstats\examples\EX02.json -> aetherstatistics-0.1.0\src\aetherstats\examples
+copying src\aetherstats\examples\EX03.json -> aetherstatistics-0.1.0\src\aetherstats\examples
+copying src\aetherstats\examples\EX04.json -> aetherstatistics-0.1.0\src\aetherstats\examples
+copying src\aetherstats\examples\EX05.json -> aetherstatistics-0.1.0\src\aetherstats\examples
+copying src\aetherstats\examples\EX06.json -> aetherstatistics-0.1.0\src\aetherstats\examples
+copying src\aetherstats\examples\EX07.json -> aetherstatistics-0.1.0\src\aetherstats\examples
+copying src\aetherstats\examples\EX08.json -> aetherstatistics-0.1.0\src\aetherstats\examples
+copying src\aetherstats\examples\EX09.json -> aetherstatistics-0.1.0\src\aetherstats\examples
+copying src\aetherstats\examples\EX10.json -> aetherstatistics-0.1.0\src\aetherstats\examples
+copying src\aetherstats\examples\EX11.json -> aetherstatistics-0.1.0\src\aetherstats\examples
+copying src\aetherstats\examples\EX12.json -> aetherstatistics-0.1.0\src\aetherstats\examples
+copying src\aetherstats\examples\EX13.json -> aetherstatistics-0.1.0\src\aetherstats\examples
+copying src\aetherstats\examples\EX14.json -> aetherstatistics-0.1.0\src\aetherstats\examples
+copying src\aetherstats\examples\EX15.json -> aetherstatistics-0.1.0\src\aetherstats\examples
+copying src\aetherstats\examples\EX16.json -> aetherstatistics-0.1.0\src\aetherstats\examples
+copying src\aetherstats\examples\animations\AN01.json -> aetherstatistics-0.1.0\src\aetherstats\examples\animations
+copying src\aetherstats\examples\animations\AN02.json -> aetherstatistics-0.1.0\src\aetherstats\examples\animations
+copying src\aetherstats\examples\animations\AN03.json -> aetherstatistics-0.1.0\src\aetherstats\examples\animations
+copying src\aetherstats\examples\animations\AN04.json -> aetherstatistics-0.1.0\src\aetherstats\examples\animations
+copying src\aetherstats\examples\animations\AN05.json -> aetherstatistics-0.1.0\src\aetherstats\examples\animations
+copying src\aetherstats\exchange\__init__.py -> aetherstatistics-0.1.0\src\aetherstats\exchange
+copying src\aetherstats\exchange\envelope.py -> aetherstatistics-0.1.0\src\aetherstats\exchange
+copying src\aetherstats\experiments\__init__.py -> aetherstatistics-0.1.0\src\aetherstats\experiments
+copying src\aetherstats\experiments\runner.py -> aetherstatistics-0.1.0\src\aetherstats\experiments
+copying src\aetherstats\methods\__init__.py -> aetherstatistics-0.1.0\src\aetherstats\methods
+copying src\aetherstats\methods\common.py -> aetherstatistics-0.1.0\src\aetherstats\methods
+copying src\aetherstats\methods\conjugate.py -> aetherstatistics-0.1.0\src\aetherstats\methods
+copying src\aetherstats\methods\descriptive.py -> aetherstatistics-0.1.0\src\aetherstats\methods
+copying src\aetherstats\methods\distributions.py -> aetherstatistics-0.1.0\src\aetherstats\methods
+copying src\aetherstats\methods\regression.py -> aetherstatistics-0.1.0\src\aetherstats\methods
+copying src\aetherstats\methods\resampling.py -> aetherstatistics-0.1.0\src\aetherstats\methods
+copying src\aetherstats\methods\tests.py -> aetherstatistics-0.1.0\src\aetherstats\methods
+copying src\aetherstats\project\__init__.py -> aetherstatistics-0.1.0\src\aetherstats\project
+copying src\aetherstats\project\bundle.py -> aetherstatistics-0.1.0\src\aetherstats\project
+copying src\aetherstats\project\store.py -> aetherstatistics-0.1.0\src\aetherstats\project
+copying src\aetherstats\render\__init__.py -> aetherstatistics-0.1.0\src\aetherstats\render
+copying src\aetherstats\render\frames.py -> aetherstatistics-0.1.0\src\aetherstats\render
+copying src\aetherstats\render\plans.py -> aetherstatistics-0.1.0\src\aetherstats\render
+copying src\aetherstats\render\spec.py -> aetherstatistics-0.1.0\src\aetherstats\render
+copying src\aetherstats\render\static.py -> aetherstatistics-0.1.0\src\aetherstats\render
+copying src\aetherstats\schemas\AnalysisResult.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\AnalysisSpec.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\ColumnSchema.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\OpenAPI.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\PlotSpec.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\bayes.beta_binomial.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\bayes.gamma_poisson.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\bayes.normal_mean.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\descriptive.covariance.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\descriptive.frequencies.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\descriptive.grouped.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\descriptive.summary.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\distribution.bernoulli.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\distribution.beta.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\distribution.binomial.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\distribution.chi_square.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\distribution.exponential.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\distribution.f.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\distribution.fit.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\distribution.gamma.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\distribution.normal.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\distribution.poisson.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\distribution.student_t.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\distribution.uniform.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\experiment.monte_carlo.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\inference.anova.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\inference.binomial.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\inference.chi_square.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\inference.fisher.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\inference.multiplicity.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\inference.one_sample_t.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\inference.paired_t.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\inference.pearson.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\inference.pooled_t.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\inference.spearman.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\inference.welch_t.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\regression.ols.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\resampling.bootstrap.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\schemas\resampling.permutation.json -> aetherstatistics-0.1.0\src\aetherstats\schemas
+copying src\aetherstats\web\app.js -> aetherstatistics-0.1.0\src\aetherstats\web
+copying src\aetherstats\web\charts.js -> aetherstatistics-0.1.0\src\aetherstats\web
+copying src\aetherstats\web\favicon.svg -> aetherstatistics-0.1.0\src\aetherstats\web
+copying src\aetherstats\web\index.html -> aetherstatistics-0.1.0\src\aetherstats\web
+copying src\aetherstats\web\styles.css -> aetherstatistics-0.1.0\src\aetherstats\web
+copying tests\conftest.py -> aetherstatistics-0.1.0\tests
+copying tests\adversarial\test_boundaries.py -> aetherstatistics-0.1.0\tests\adversarial
+copying tests\adversarial\test_immutability.py -> aetherstatistics-0.1.0\tests\adversarial
+copying tests\adversarial\test_operational.py -> aetherstatistics-0.1.0\tests\adversarial
+copying tests\adversarial\test_scientific_invariants.py -> aetherstatistics-0.1.0\tests\adversarial
+copying tests\e2e\test_browser.py -> aetherstatistics-0.1.0\tests\e2e
+copying tests\integration\test_accessibility_palette.py -> aetherstatistics-0.1.0\tests\integration
+copying tests\integration\test_api.py -> aetherstatistics-0.1.0\tests\integration
+copying tests\integration\test_data_recovery.py -> aetherstatistics-0.1.0\tests\integration
+copying tests\integration\test_exports.py -> aetherstatistics-0.1.0\tests\integration
+copying tests\integration\test_gallery.py -> aetherstatistics-0.1.0\tests\integration
+copying tests\integration\test_media_exchange.py -> aetherstatistics-0.1.0\tests\integration
+copying tests\integration\test_storage.py -> aetherstatistics-0.1.0\tests\integration
+copying tests\integration\test_workflow.py -> aetherstatistics-0.1.0\tests\integration
+copying tests\properties\test_scientific_properties.py -> aetherstatistics-0.1.0\tests\properties
+copying tests\reference\oracle.R -> aetherstatistics-0.1.0\tests\reference
+copying tests\reference\reference_oracles.py -> aetherstatistics-0.1.0\tests\reference
+copying tests\reference\rng-golden.json -> aetherstatistics-0.1.0\tests\reference
+copying tests\reference\test_additional_contracts.py -> aetherstatistics-0.1.0\tests\reference
+copying tests\reference\test_distribution_identities.py -> aetherstatistics-0.1.0\tests\reference
+copying tests\reference\test_references.py -> aetherstatistics-0.1.0\tests\reference
+Writing aetherstatistics-0.1.0\setup.cfg
+Creating tar archive
+removing 'aetherstatistics-0.1.0' (and everything under it)
+running egg_info
+writing src\aetherstatistics.egg-info\PKG-INFO
+writing dependency_links to src\aetherstatistics.egg-info\dependency_links.txt
+writing entry points to src\aetherstatistics.egg-info\entry_points.txt
+writing requirements to src\aetherstatistics.egg-info\requires.txt
+writing top-level names to src\aetherstatistics.egg-info\top_level.txt
+reading manifest file 'src\aetherstatistics.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE'
+writing manifest file 'src\aetherstatistics.egg-info\SOURCES.txt'
+running bdist_wheel
+running build
+running build_py
+creating build\lib\aetherstats
+copying src\aetherstats\canonical.py -> build\lib\aetherstats
+copying src\aetherstats\cli.py -> build\lib\aetherstats
+copying src\aetherstats\contracts.py -> build\lib\aetherstats
+copying src\aetherstats\errors.py -> build\lib\aetherstats
+copying src\aetherstats\gallery.py -> build\lib\aetherstats
+copying src\aetherstats\registry.py -> build\lib\aetherstats
+copying src\aetherstats\reports.py -> build\lib\aetherstats
+copying src\aetherstats\rng.py -> build\lib\aetherstats
+copying src\aetherstats\sdk.py -> build\lib\aetherstats
+copying src\aetherstats\__init__.py -> build\lib\aetherstats
+copying src\aetherstats\__main__.py -> build\lib\aetherstats
+creating build\lib\aetherstats\api
+copying src\aetherstats\api\app.py -> build\lib\aetherstats\api
+copying src\aetherstats\api\jobs.py -> build\lib\aetherstats\api
+copying src\aetherstats\api\models.py -> build\lib\aetherstats\api
+copying src\aetherstats\api\__init__.py -> build\lib\aetherstats\api
+creating build\lib\aetherstats\data
+copying src\aetherstats\data\tables.py -> build\lib\aetherstats\data
+copying src\aetherstats\data\__init__.py -> build\lib\aetherstats\data
+creating build\lib\aetherstats\exchange
+copying src\aetherstats\exchange\envelope.py -> build\lib\aetherstats\exchange
+copying src\aetherstats\exchange\__init__.py -> build\lib\aetherstats\exchange
+creating build\lib\aetherstats\experiments
+copying src\aetherstats\experiments\runner.py -> build\lib\aetherstats\experiments
+copying src\aetherstats\experiments\__init__.py -> build\lib\aetherstats\experiments
+creating build\lib\aetherstats\methods
+copying src\aetherstats\methods\common.py -> build\lib\aetherstats\methods
+copying src\aetherstats\methods\conjugate.py -> build\lib\aetherstats\methods
+copying src\aetherstats\methods\descriptive.py -> build\lib\aetherstats\methods
+copying src\aetherstats\methods\distributions.py -> build\lib\aetherstats\methods
+copying src\aetherstats\methods\regression.py -> build\lib\aetherstats\methods
+copying src\aetherstats\methods\resampling.py -> build\lib\aetherstats\methods
+copying src\aetherstats\methods\tests.py -> build\lib\aetherstats\methods
+copying src\aetherstats\methods\__init__.py -> build\lib\aetherstats\methods
+creating build\lib\aetherstats\project
+copying src\aetherstats\project\bundle.py -> build\lib\aetherstats\project
+copying src\aetherstats\project\store.py -> build\lib\aetherstats\project
+copying src\aetherstats\project\__init__.py -> build\lib\aetherstats\project
+creating build\lib\aetherstats\render
+copying src\aetherstats\render\frames.py -> build\lib\aetherstats\render
+copying src\aetherstats\render\plans.py -> build\lib\aetherstats\render
+copying src\aetherstats\render\spec.py -> build\lib\aetherstats\render
+copying src\aetherstats\render\static.py -> build\lib\aetherstats\render
+copying src\aetherstats\render\__init__.py -> build\lib\aetherstats\render
+running egg_info
+writing src\aetherstatistics.egg-info\PKG-INFO
+writing dependency_links to src\aetherstatistics.egg-info\dependency_links.txt
+writing entry points to src\aetherstatistics.egg-info\entry_points.txt
+writing requirements to src\aetherstatistics.egg-info\requires.txt
+writing top-level names to src\aetherstatistics.egg-info\top_level.txt
+reading manifest file 'src\aetherstatistics.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE'
+writing manifest file 'src\aetherstatistics.egg-info\SOURCES.txt'
+creating build\lib\aetherstats\web
+copying src\aetherstats\web\app.js -> build\lib\aetherstats\web
+copying src\aetherstats\web\charts.js -> build\lib\aetherstats\web
+copying src\aetherstats\web\favicon.svg -> build\lib\aetherstats\web
+copying src\aetherstats\web\index.html -> build\lib\aetherstats\web
+copying src\aetherstats\web\styles.css -> build\lib\aetherstats\web
+creating build\lib\aetherstats\examples
+copying src\aetherstats\examples\EX01.json -> build\lib\aetherstats\examples
+copying src\aetherstats\examples\EX02.json -> build\lib\aetherstats\examples
+copying src\aetherstats\examples\EX03.json -> build\lib\aetherstats\examples
+copying src\aetherstats\examples\EX04.json -> build\lib\aetherstats\examples
+copying src\aetherstats\examples\EX05.json -> build\lib\aetherstats\examples
+copying src\aetherstats\examples\EX06.json -> build\lib\aetherstats\examples
+copying src\aetherstats\examples\EX07.json -> build\lib\aetherstats\examples
+copying src\aetherstats\examples\EX08.json -> build\lib\aetherstats\examples
+copying src\aetherstats\examples\EX09.json -> build\lib\aetherstats\examples
+copying src\aetherstats\examples\EX10.json -> build\lib\aetherstats\examples
+copying src\aetherstats\examples\EX11.json -> build\lib\aetherstats\examples
+copying src\aetherstats\examples\EX12.json -> build\lib\aetherstats\examples
+copying src\aetherstats\examples\EX13.json -> build\lib\aetherstats\examples
+copying src\aetherstats\examples\EX14.json -> build\lib\aetherstats\examples
+copying src\aetherstats\examples\EX15.json -> build\lib\aetherstats\examples
+copying src\aetherstats\examples\EX16.json -> build\lib\aetherstats\examples
+creating build\lib\aetherstats\examples\animations
+copying src\aetherstats\examples\animations\AN01.json -> build\lib\aetherstats\examples\animations
+copying src\aetherstats\examples\animations\AN02.json -> build\lib\aetherstats\examples\animations
+copying src\aetherstats\examples\animations\AN03.json -> build\lib\aetherstats\examples\animations
+copying src\aetherstats\examples\animations\AN04.json -> build\lib\aetherstats\examples\animations
+copying src\aetherstats\examples\animations\AN05.json -> build\lib\aetherstats\examples\animations
+creating build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\AnalysisResult.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\AnalysisSpec.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\bayes.beta_binomial.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\bayes.gamma_poisson.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\bayes.normal_mean.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\ColumnSchema.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\descriptive.covariance.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\descriptive.frequencies.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\descriptive.grouped.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\descriptive.summary.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\distribution.bernoulli.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\distribution.beta.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\distribution.binomial.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\distribution.chi_square.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\distribution.exponential.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\distribution.f.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\distribution.fit.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\distribution.gamma.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\distribution.normal.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\distribution.poisson.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\distribution.student_t.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\distribution.uniform.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\experiment.monte_carlo.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\inference.anova.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\inference.binomial.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\inference.chi_square.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\inference.fisher.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\inference.multiplicity.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\inference.one_sample_t.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\inference.paired_t.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\inference.pearson.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\inference.pooled_t.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\inference.spearman.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\inference.welch_t.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\OpenAPI.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\PlotSpec.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\regression.ols.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\resampling.bootstrap.json -> build\lib\aetherstats\schemas
+copying src\aetherstats\schemas\resampling.permutation.json -> build\lib\aetherstats\schemas
+installing to build\bdist.win-amd64\wheel
+running install
+running install_lib
+creating build\bdist.win-amd64\wheel
+creating build\bdist.win-amd64\wheel\aetherstats
+creating build\bdist.win-amd64\wheel\aetherstats\api
+copying build\lib\aetherstats\api\app.py -> build\bdist.win-amd64\wheel\.\aetherstats\api
+copying build\lib\aetherstats\api\jobs.py -> build\bdist.win-amd64\wheel\.\aetherstats\api
+copying build\lib\aetherstats\api\models.py -> build\bdist.win-amd64\wheel\.\aetherstats\api
+copying build\lib\aetherstats\api\__init__.py -> build\bdist.win-amd64\wheel\.\aetherstats\api
+copying build\lib\aetherstats\canonical.py -> build\bdist.win-amd64\wheel\.\aetherstats
+copying build\lib\aetherstats\cli.py -> build\bdist.win-amd64\wheel\.\aetherstats
+copying build\lib\aetherstats\contracts.py -> build\bdist.win-amd64\wheel\.\aetherstats
+creating build\bdist.win-amd64\wheel\aetherstats\data
+copying build\lib\aetherstats\data\tables.py -> build\bdist.win-amd64\wheel\.\aetherstats\data
+copying build\lib\aetherstats\data\__init__.py -> build\bdist.win-amd64\wheel\.\aetherstats\data
+copying build\lib\aetherstats\errors.py -> build\bdist.win-amd64\wheel\.\aetherstats
+creating build\bdist.win-amd64\wheel\aetherstats\examples
+creating build\bdist.win-amd64\wheel\aetherstats\examples\animations
+copying build\lib\aetherstats\examples\animations\AN01.json -> build\bdist.win-amd64\wheel\.\aetherstats\examples\animations
+copying build\lib\aetherstats\examples\animations\AN02.json -> build\bdist.win-amd64\wheel\.\aetherstats\examples\animations
+copying build\lib\aetherstats\examples\animations\AN03.json -> build\bdist.win-amd64\wheel\.\aetherstats\examples\animations
+copying build\lib\aetherstats\examples\animations\AN04.json -> build\bdist.win-amd64\wheel\.\aetherstats\examples\animations
+copying build\lib\aetherstats\examples\animations\AN05.json -> build\bdist.win-amd64\wheel\.\aetherstats\examples\animations
+copying build\lib\aetherstats\examples\EX01.json -> build\bdist.win-amd64\wheel\.\aetherstats\examples
+copying build\lib\aetherstats\examples\EX02.json -> build\bdist.win-amd64\wheel\.\aetherstats\examples
+copying build\lib\aetherstats\examples\EX03.json -> build\bdist.win-amd64\wheel\.\aetherstats\examples
+copying build\lib\aetherstats\examples\EX04.json -> build\bdist.win-amd64\wheel\.\aetherstats\examples
+copying build\lib\aetherstats\examples\EX05.json -> build\bdist.win-amd64\wheel\.\aetherstats\examples
+copying build\lib\aetherstats\examples\EX06.json -> build\bdist.win-amd64\wheel\.\aetherstats\examples
+copying build\lib\aetherstats\examples\EX07.json -> build\bdist.win-amd64\wheel\.\aetherstats\examples
+copying build\lib\aetherstats\examples\EX08.json -> build\bdist.win-amd64\wheel\.\aetherstats\examples
+copying build\lib\aetherstats\examples\EX09.json -> build\bdist.win-amd64\wheel\.\aetherstats\examples
+copying build\lib\aetherstats\examples\EX10.json -> build\bdist.win-amd64\wheel\.\aetherstats\examples
+copying build\lib\aetherstats\examples\EX11.json -> build\bdist.win-amd64\wheel\.\aetherstats\examples
+copying build\lib\aetherstats\examples\EX12.json -> build\bdist.win-amd64\wheel\.\aetherstats\examples
+copying build\lib\aetherstats\examples\EX13.json -> build\bdist.win-amd64\wheel\.\aetherstats\examples
+copying build\lib\aetherstats\examples\EX14.json -> build\bdist.win-amd64\wheel\.\aetherstats\examples
+copying build\lib\aetherstats\examples\EX15.json -> build\bdist.win-amd64\wheel\.\aetherstats\examples
+copying build\lib\aetherstats\examples\EX16.json -> build\bdist.win-amd64\wheel\.\aetherstats\examples
+creating build\bdist.win-amd64\wheel\aetherstats\exchange
+copying build\lib\aetherstats\exchange\envelope.py -> build\bdist.win-amd64\wheel\.\aetherstats\exchange
+copying build\lib\aetherstats\exchange\__init__.py -> build\bdist.win-amd64\wheel\.\aetherstats\exchange
+creating build\bdist.win-amd64\wheel\aetherstats\experiments
+copying build\lib\aetherstats\experiments\runner.py -> build\bdist.win-amd64\wheel\.\aetherstats\experiments
+copying build\lib\aetherstats\experiments\__init__.py -> build\bdist.win-amd64\wheel\.\aetherstats\experiments
+copying build\lib\aetherstats\gallery.py -> build\bdist.win-amd64\wheel\.\aetherstats
+creating build\bdist.win-amd64\wheel\aetherstats\methods
+copying build\lib\aetherstats\methods\common.py -> build\bdist.win-amd64\wheel\.\aetherstats\methods
+copying build\lib\aetherstats\methods\conjugate.py -> build\bdist.win-amd64\wheel\.\aetherstats\methods
+copying build\lib\aetherstats\methods\descriptive.py -> build\bdist.win-amd64\wheel\.\aetherstats\methods
+copying build\lib\aetherstats\methods\distributions.py -> build\bdist.win-amd64\wheel\.\aetherstats\methods
+copying build\lib\aetherstats\methods\regression.py -> build\bdist.win-amd64\wheel\.\aetherstats\methods
+copying build\lib\aetherstats\methods\resampling.py -> build\bdist.win-amd64\wheel\.\aetherstats\methods
+copying build\lib\aetherstats\methods\tests.py -> build\bdist.win-amd64\wheel\.\aetherstats\methods
+copying build\lib\aetherstats\methods\__init__.py -> build\bdist.win-amd64\wheel\.\aetherstats\methods
+creating build\bdist.win-amd64\wheel\aetherstats\project
+copying build\lib\aetherstats\project\bundle.py -> build\bdist.win-amd64\wheel\.\aetherstats\project
+copying build\lib\aetherstats\project\store.py -> build\bdist.win-amd64\wheel\.\aetherstats\project
+copying build\lib\aetherstats\project\__init__.py -> build\bdist.win-amd64\wheel\.\aetherstats\project
+copying build\lib\aetherstats\registry.py -> build\bdist.win-amd64\wheel\.\aetherstats
+creating build\bdist.win-amd64\wheel\aetherstats\render
+copying build\lib\aetherstats\render\frames.py -> build\bdist.win-amd64\wheel\.\aetherstats\render
+copying build\lib\aetherstats\render\plans.py -> build\bdist.win-amd64\wheel\.\aetherstats\render
+copying build\lib\aetherstats\render\spec.py -> build\bdist.win-amd64\wheel\.\aetherstats\render
+copying build\lib\aetherstats\render\static.py -> build\bdist.win-amd64\wheel\.\aetherstats\render
+copying build\lib\aetherstats\render\__init__.py -> build\bdist.win-amd64\wheel\.\aetherstats\render
+copying build\lib\aetherstats\reports.py -> build\bdist.win-amd64\wheel\.\aetherstats
+copying build\lib\aetherstats\rng.py -> build\bdist.win-amd64\wheel\.\aetherstats
+creating build\bdist.win-amd64\wheel\aetherstats\schemas
+copying build\lib\aetherstats\schemas\AnalysisResult.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\AnalysisSpec.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\bayes.beta_binomial.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\bayes.gamma_poisson.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\bayes.normal_mean.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\ColumnSchema.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\descriptive.covariance.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\descriptive.frequencies.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\descriptive.grouped.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\descriptive.summary.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\distribution.bernoulli.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\distribution.beta.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\distribution.binomial.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\distribution.chi_square.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\distribution.exponential.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\distribution.f.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\distribution.fit.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\distribution.gamma.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\distribution.normal.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\distribution.poisson.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\distribution.student_t.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\distribution.uniform.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\experiment.monte_carlo.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\inference.anova.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\inference.binomial.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\inference.chi_square.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\inference.fisher.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\inference.multiplicity.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\inference.one_sample_t.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\inference.paired_t.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\inference.pearson.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\inference.pooled_t.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\inference.spearman.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\inference.welch_t.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\OpenAPI.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\PlotSpec.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\regression.ols.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\resampling.bootstrap.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\schemas\resampling.permutation.json -> build\bdist.win-amd64\wheel\.\aetherstats\schemas
+copying build\lib\aetherstats\sdk.py -> build\bdist.win-amd64\wheel\.\aetherstats
+creating build\bdist.win-amd64\wheel\aetherstats\web
+copying build\lib\aetherstats\web\app.js -> build\bdist.win-amd64\wheel\.\aetherstats\web
+copying build\lib\aetherstats\web\charts.js -> build\bdist.win-amd64\wheel\.\aetherstats\web
+copying build\lib\aetherstats\web\favicon.svg -> build\bdist.win-amd64\wheel\.\aetherstats\web
+copying build\lib\aetherstats\web\index.html -> build\bdist.win-amd64\wheel\.\aetherstats\web
+copying build\lib\aetherstats\web\styles.css -> build\bdist.win-amd64\wheel\.\aetherstats\web
+copying build\lib\aetherstats\__init__.py -> build\bdist.win-amd64\wheel\.\aetherstats
+copying build\lib\aetherstats\__main__.py -> build\bdist.win-amd64\wheel\.\aetherstats
+running install_egg_info
+Copying src\aetherstatistics.egg-info to build\bdist.win-amd64\wheel\.\aetherstatistics-0.1.0-py3.11.egg-info
+running install_scripts
+creating build\bdist.win-amd64\wheel\aetherstatistics-0.1.0.dist-info\WHEEL
+creating 'C:\\Users\\scsar\\Desktop\\aetherstatistics\\dist\\.tmp-wfy41b_k\\aetherstatistics-0.1.0-py3-none-any.whl' and adding 'build\\bdist.win-amd64\\wheel' to it
+adding 'aetherstatistics-0.1.0.dist-info/licenses/LICENSE'
+adding 'aetherstats/__init__.py'
+adding 'aetherstats/__main__.py'
+adding 'aetherstats/canonical.py'
+adding 'aetherstats/cli.py'
+adding 'aetherstats/contracts.py'
+adding 'aetherstats/errors.py'
+adding 'aetherstats/gallery.py'
+adding 'aetherstats/registry.py'
+adding 'aetherstats/reports.py'
+adding 'aetherstats/rng.py'
+adding 'aetherstats/sdk.py'
+adding 'aetherstats/api/__init__.py'
+adding 'aetherstats/api/app.py'
+adding 'aetherstats/api/jobs.py'
+adding 'aetherstats/api/models.py'
+adding 'aetherstats/data/__init__.py'
+adding 'aetherstats/data/tables.py'
+adding 'aetherstats/examples/EX01.json'
+adding 'aetherstats/examples/EX02.json'
+adding 'aetherstats/examples/EX03.json'
+adding 'aetherstats/examples/EX04.json'
+adding 'aetherstats/examples/EX05.json'
+adding 'aetherstats/examples/EX06.json'
+adding 'aetherstats/examples/EX07.json'
+adding 'aetherstats/examples/EX08.json'
+adding 'aetherstats/examples/EX09.json'
+adding 'aetherstats/examples/EX10.json'
+adding 'aetherstats/examples/EX11.json'
+adding 'aetherstats/examples/EX12.json'
+adding 'aetherstats/examples/EX13.json'
+adding 'aetherstats/examples/EX14.json'
+adding 'aetherstats/examples/EX15.json'
+adding 'aetherstats/examples/EX16.json'
+adding 'aetherstats/examples/animations/AN01.json'
+adding 'aetherstats/examples/animations/AN02.json'
+adding 'aetherstats/examples/animations/AN03.json'
+adding 'aetherstats/examples/animations/AN04.json'
+adding 'aetherstats/examples/animations/AN05.json'
+adding 'aetherstats/exchange/__init__.py'
+adding 'aetherstats/exchange/envelope.py'
+adding 'aetherstats/experiments/__init__.py'
+adding 'aetherstats/experiments/runner.py'
+adding 'aetherstats/methods/__init__.py'
+adding 'aetherstats/methods/common.py'
+adding 'aetherstats/methods/conjugate.py'
+adding 'aetherstats/methods/descriptive.py'
+adding 'aetherstats/methods/distributions.py'
+adding 'aetherstats/methods/regression.py'
+adding 'aetherstats/methods/resampling.py'
+adding 'aetherstats/methods/tests.py'
+adding 'aetherstats/project/__init__.py'
+adding 'aetherstats/project/bundle.py'
+adding 'aetherstats/project/store.py'
+adding 'aetherstats/render/__init__.py'
+adding 'aetherstats/render/frames.py'
+adding 'aetherstats/render/plans.py'
+adding 'aetherstats/render/spec.py'
+adding 'aetherstats/render/static.py'
+adding 'aetherstats/schemas/AnalysisResult.json'
+adding 'aetherstats/schemas/AnalysisSpec.json'
+adding 'aetherstats/schemas/ColumnSchema.json'
+adding 'aetherstats/schemas/OpenAPI.json'
+adding 'aetherstats/schemas/PlotSpec.json'
+adding 'aetherstats/schemas/bayes.beta_binomial.json'
+adding 'aetherstats/schemas/bayes.gamma_poisson.json'
+adding 'aetherstats/schemas/bayes.normal_mean.json'
+adding 'aetherstats/schemas/descriptive.covariance.json'
+adding 'aetherstats/schemas/descriptive.frequencies.json'
+adding 'aetherstats/schemas/descriptive.grouped.json'
+adding 'aetherstats/schemas/descriptive.summary.json'
+adding 'aetherstats/schemas/distribution.bernoulli.json'
+adding 'aetherstats/schemas/distribution.beta.json'
+adding 'aetherstats/schemas/distribution.binomial.json'
+adding 'aetherstats/schemas/distribution.chi_square.json'
+adding 'aetherstats/schemas/distribution.exponential.json'
+adding 'aetherstats/schemas/distribution.f.json'
+adding 'aetherstats/schemas/distribution.fit.json'
+adding 'aetherstats/schemas/distribution.gamma.json'
+adding 'aetherstats/schemas/distribution.normal.json'
+adding 'aetherstats/schemas/distribution.poisson.json'
+adding 'aetherstats/schemas/distribution.student_t.json'
+adding 'aetherstats/schemas/distribution.uniform.json'
+adding 'aetherstats/schemas/experiment.monte_carlo.json'
+adding 'aetherstats/schemas/inference.anova.json'
+adding 'aetherstats/schemas/inference.binomial.json'
+adding 'aetherstats/schemas/inference.chi_square.json'
+adding 'aetherstats/schemas/inference.fisher.json'
+adding 'aetherstats/schemas/inference.multiplicity.json'
+adding 'aetherstats/schemas/inference.one_sample_t.json'
+adding 'aetherstats/schemas/inference.paired_t.json'
+adding 'aetherstats/schemas/inference.pearson.json'
+adding 'aetherstats/schemas/inference.pooled_t.json'
+adding 'aetherstats/schemas/inference.spearman.json'
+adding 'aetherstats/schemas/inference.welch_t.json'
+adding 'aetherstats/schemas/regression.ols.json'
+adding 'aetherstats/schemas/resampling.bootstrap.json'
+adding 'aetherstats/schemas/resampling.permutation.json'
+adding 'aetherstats/web/app.js'
+adding 'aetherstats/web/charts.js'
+adding 'aetherstats/web/favicon.svg'
+adding 'aetherstats/web/index.html'
+adding 'aetherstats/web/styles.css'
+adding 'aetherstatistics-0.1.0.dist-info/METADATA'
+adding 'aetherstatistics-0.1.0.dist-info/WHEEL'
+adding 'aetherstatistics-0.1.0.dist-info/entry_points.txt'
+adding 'aetherstatistics-0.1.0.dist-info/top_level.txt'
+adding 'aetherstatistics-0.1.0.dist-info/RECORD'
+removing build\bdist.win-amd64\wheel
+Successfully built aetherstatistics-0.1.0.tar.gz and aetherstatistics-0.1.0-py3-none-any.whl

@@ -1,0 +1,20 @@
+{
+  "files.exclude": {
+    "**/.venv": true,
+    "**/__pycache__": true,
+    "**/*.egg-info": true,
+    "**/.pytest_cache": true,
+    "**/.mypy_cache": true,
+    "**/.ruff_cache": true,
+    "**/.hypothesis": true,
+    "**/build": true,
+    "**/dist": true,
+    "**/wheelhouse": true
+  },
+  "search.exclude": {
+    "**/.venv": true,
+    "**/wheelhouse": true,
+    "**/build": true,
+    "**/dist": true
+  }
+}

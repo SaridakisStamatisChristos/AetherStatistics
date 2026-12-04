@@ -1,0 +1,25 @@
+{
+  "id": "EX02",
+  "schema_version": "1.0",
+  "title": "Binomial and Poisson",
+  "source": "Synthetic demonstration; no measured observations",
+  "instructions": "Edit the specification, then run to create an immutable result revision. Inspect assumptions and diagnostics before export.",
+  "question": "How do data, parameters and assumptions change the estimate and its uncertainty?",
+  "reference_fixture": "R04",
+  "spec": {
+    "method": "distribution.binomial",
+    "parameters": {
+      "n": 3,
+      "p": 0.25,
+      "x": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sample_size": 1000
+    },
+    "roles": {},
+    "seed": 2026
+  }
+}
