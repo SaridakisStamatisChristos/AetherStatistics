@@ -17,3 +17,9 @@ Hosted qualification update, 2026-12-05: branch publishing is explicitly authori
 ## R7 takeover
 
 Run 47454233772 at d73bc7b42ba78569a32b93de6e6385e08d6c2342 passed all five hosted jobs, including native installer, wheel-backed browser gates and independent R. The subsequent R7 repair batch requires its own CI evidence. See evidence/r7-takeover.md for remaining qualification criteria. Historical evidence is preserved, not reattributed to changed source.
+
+## Consolidation checkpoint — 2026-12-05
+
+Exact source revision [`14233b5`](https://github.com/SaridakisStamatisChristos/AetherStatistics/commit/14233b5ef5e8030338c705051973a76cc19e5671); [hosted qualification run 47474811732](https://github.com/SaridakisStamatisChristos/AetherStatistics/actions/runs/47474811732) completed successfully in all five jobs. Each of the four Windows/Ubuntu × Python 3.11/3.12 jobs passed 163 tests (two dependency deprecation warnings), all five targeted mutations, static/schema checks, wheel/sdist, native installer and installed-wheel browser verification, offline/optional absence, FFmpeg and benchmarks. Each recorded 35 actual platform wheels and generated final manifests. Independent R passed. These are observed source-revision results; documentation-only consolidation does not change scientific code.
+
+Remaining: per-criterion 30-row acceptance reconciliation, detailed review of collected platform wheel notices/native libraries and physical accessibility/reference-host performance acceptance where applicable. Artifact ZIP contents were not independently inspected through the connector. Historical local soft timing misses remain disclosed; new raw timings are in the Actions artifacts. No v1.0 certification is claimed. Owner authorized history-preserving integration into main, but no tag or published release. G–L remain future scope.

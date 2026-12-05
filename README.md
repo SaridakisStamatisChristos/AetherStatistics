@@ -1,18 +1,122 @@
+<div align="center">
+
+<img src="docs/images/statistics-laboratory.svg" alt="AetherStatistics: normal probability density, linear regression, and Monte Carlo convergence" width="100%">
+
 # AetherStatistics
 
-A local scientific statistics workbench for Python 3.11/3.12. Computation stays on the CPU and uses NumPy, SciPy and statsmodels. The browser, CLI and Python SDK share one validated registry. No account, paid API, GPU, Node build or runtime download is required.
+**A local-first scientific workstation for statistics, inference and reproducible experiments.**
 
-**Development build 0.1.0; v1.0 is not qualified.** The [A–F requirement ledger](evidence/requirements.json) tracks all 30 subcampaigns. Cross-platform CI, independent R references and remaining acceptance checks must close before a release claim. G–L remain subsequent expansion work and are absent from the runnable registry.
+*Explore distributions · analyze data · quantify uncertainty · reproduce and publish evidence*
 
-![Actual workbench: imported observations and Welch result](evidence/screenshots/workbench-1366.png)
+[![Qualification](https://github.com/SaridakisStamatisChristos/AetherStatistics/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/SaridakisStamatisChristos/AetherStatistics/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB)
+![Execution](https://img.shields.io/badge/Execution-local%20CPU-147D82)
+![Version](https://img.shields.io/badge/Version-0.1.0-64748b)
+[![License](https://img.shields.io/badge/License-BSD--3--Clause-blue.svg)](LICENSE)
 
-The current implementation includes typed CSV snapshots with separate missing masks and stable row IDs; descriptive/grouped summaries; eleven distribution families and normal/exponential MLE; t procedures, exact binomial/Fisher, chi-square, ANOVA, correlations and multiplicity; full-rank OLS with influence and prediction intervals; three conjugate Bayesian updates; fixed-plan Monte Carlo, strict bootstrap and exact/random permutation. Results retain assumptions, exclusions, diagnostics, raw values, hashes, seeds and dependency versions.
+[Quick start](#quick-start) · [Scientific laboratories](#scientific-laboratories) · [Workbench](#workbench) · [Architecture](#architecture) · [Verification](#verification)
 
-The local UI supports schema review, analysis forms, immutable result history, stored checkpoint playback, figure settings, SVG/PNG and JSON/CSV/Markdown export, and project pack/open. Sixteen editable synthetic gallery examples and five scheduled animation plans are packaged. Neutral exchange is fixture-based; native sibling compatibility is not claimed.
+</div>
 
-## Install and launch
+> The banner and scientific plates below are original mathematical illustrations, not application screenshots or performance measurements.
 
-From a source checkout, use the development installer. It installs exact hashed dependencies into an isolated environment; acquisition needs internet. No global PATH or execution policy is changed.
+## Overview
+
+AetherStatistics brings probability, statistical inference, regression, Bayesian updating and reproducible simulation into one offline, CPU-first workbench. Its local browser interface, command line and Python SDK use the same validated scientific registry. It is intended for teaching, exploration and reproducible research workflows without an account, paid API, mandatory GPU or Node build.
+
+**Development candidate 0.1.0.** The consolidated source revision has passed the full hosted qualification matrix; the per-criterion acceptance ledger and platform-license reconciliation remain open. Integration into main is not a v1.0 certification, tag or published release.
+
+## Scientific laboratories
+
+| Laboratory | Explore |
+| --- | --- |
+| Probability | Normal, Uniform, Exponential, Student t, chi-square, F, Beta, Gamma, Bernoulli, Binomial and Poisson |
+| Descriptive statistics | Typed CSV, explicit missing-data policy, frequencies, grouped summaries, covariance, ECDF, histograms and violin views |
+| Classical inference | One-sample, paired, Welch and pooled t tests; binomial, Fisher, chi-square, ANOVA, Pearson/Spearman, Holm and BH |
+| Regression | Full-rank OLS, explicit categorical coding and interactions, residual diagnostics, leverage, confidence and prediction intervals |
+| Bayesian inference | Beta–Binomial, Gamma–Poisson and Normal mean with known observation variance |
+| Scientific experiments | Fixed-plan Monte Carlo, bootstrap, exact/random permutation, parameter sweeps and deterministic random streams |
+| Scientific publishing | SVG/PNG figures, JSON/CSV/Markdown reports, PNG timelines and optional FFmpeg MP4 |
+| Reproducible exchange | Immutable snapshots, stable row identities, content hashes, result history, project bundles and replay |
+
+<img src="docs/images/statistical-methods.svg" alt="Illustrative probability mass, posterior updating, and regression uncertainty" width="100%">
+
+### Editable experiment gallery
+
+Sixteen synthetic examples are included in the installed application. Every example can be inspected, edited, computed and exported.
+
+| Gallery | Scientific experiments |
+| --- | --- |
+| EX01–EX04 | Normal tails, discrete probability, exponential waiting time, descriptive statistics |
+| EX05–EX08 | Group differences, paired observations, proportions and contingency, ANOVA and multiplicity |
+| EX09–EX12 | Regression, correlation, Beta–Binomial and conjugate posterior updating |
+| EX13–EX16 | Monte Carlo integration, resampling, CLT and reproducible reporting |
+
+Five editable animation plans (AN01–AN05) cover distribution sweeps, CLT, posterior updating, permutation and regression noise. Frames come from stored or explicitly recomputed numerical results; seeking does not resample or interpolate p-values.
+
+## Workbench
+
+![Actual application screenshot: statistical analysis at 1366 pixels](evidence/screenshots/workbench-1366.png)
+
+*Actual application screenshot retained from the development evidence; not a mockup of the latest interface.*
+
+<details>
+<summary>Compact layout and dark theme screenshots</summary>
+
+![Actual compact workbench](evidence/screenshots/workbench-1024.png)
+
+![Actual dark workbench](evidence/screenshots/workbench-dark.png)
+
+</details>
+
+The interface supports explicit schema acceptance, editable analysis parameters, assumptions, included/excluded counts, result revisions, linked row selection, stored animation checkpoints and publication figure settings. Source results remain immutable. Display controls cannot replace computed series, diagnostics or provenance. See the [workbench guide](docs/ui.md).
+
+## Architecture
+
+```mermaid
+flowchart TD
+  UI[Local browser workbench] --> HTTP[Loopback FastAPI service]
+  HTTP --> JOB[Spawned scientific worker]
+  CLI[Command line] --> SDK[Shared SDK and validation]
+  PY[Python SDK] --> SDK
+  JOB --> SDK
+  DATA[Typed immutable data snapshots] --> SDK
+  SDK --> REG[Versioned method registry]
+  REG --> NUM[NumPy SciPy statsmodels]
+  NUM --> RES[Scientific result and diagnostics]
+  RES --> STORE[Content-addressed project store]
+  STORE --> PLOT[Authoritative PlotSpec]
+  PLOT --> FIG[SVG PNG and frame sequences]
+  STORE --> EXPORT[Reports bundles and replay]
+```
+
+The computation core does not depend on the browser, API or renderer. A local process boundary isolates scientific jobs; the parent validates and publishes completed results. The application uses established numerical libraries rather than reimplementing special functions. No arbitrary project code, pickle deserialization or remote references are executed.
+
+### From observation to reproducible evidence
+
+```mermaid
+flowchart LR
+  A[Import and review schema] --> B[Immutable snapshot]
+  B --> C[Declare method and assumptions]
+  C --> D[Validate and compute]
+  D --> E[Inspect result and diagnostics]
+  E --> F[Export or pack project]
+  F --> G[Verify and replay]
+  E --> C
+```
+
+Every result preserves input hashes, method version, parameter specification, sample inclusion, assumptions, seed policy and dependency provenance. Replays produce separate comparisons; they do not overwrite original results.
+
+## Quick start
+
+Clone the repository (main branch), then use the development installer.
+
+```bash
+git clone --branch main https://github.com/SaridakisStamatisChristos/AetherStatistics.git
+cd AetherStatistics
+```
+
+ It installs exact hashed dependencies into an isolated environment; acquisition needs internet. No global PATH or execution policy is changed.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -Dev -PythonExe C:\Python312\python.exe
@@ -66,22 +170,58 @@ print(verify_project(project))
 
 Examples create synthetic observations explicitly. Projects cannot execute Python formulas, scripts, pickle objects or remote references. Input snapshots and saved analyses are never overwritten by a parameter change. A replay is a separate attempt; original results remain intact. Exact random draws require the same NumPy/PCG64 environment; numerical portability uses declared tolerances.
 
+## Scientific scope and limitations
+
+- Distribution tails use stable survival functions; display mass is computed from actual evaluated bounds.
+- Missing observations are never silently imputed or dropped; complete-case exclusions are explicit.
+- OLS requires a bounded, full-rank design. Confidence intervals and new-observation prediction intervals have different meanings. Perfect fits preserve point estimates but omit unsupported inference.
+- Conjugate credible intervals are conditional on the declared prior and model, not frequentist confidence intervals.
+- Monte Carlo streams use SeedSequence/PCG64 with per-replicate identifiers. Exact replay depends on the locked numerical environment; cross-environment comparisons use declared tolerances.
+- No conclusion of causality, medical validity or financial suitability follows automatically from statistical significance. G–L advanced methods are not advertised as implemented.
+
+See [statistical conventions](docs/methods.md) and [architecture](docs/architecture.md).
+
 ## Verification
 
-```text
-python -m pytest tests/reference tests/properties tests/adversarial tests/integration
-python -m pytest tests/e2e
+The exact tested source revision [`14233b5`](https://github.com/SaridakisStamatisChristos/AetherStatistics/commit/14233b5ef5e8030338c705051973a76cc19e5671) passed [hosted qualification run 47474811732](https://github.com/SaridakisStamatisChristos/AetherStatistics/actions/runs/47474811732) on 2026-12-05.
+
+| Environment | Complete suite | Mutation gate | Native installer / installed-wheel browser |
+| --- | ---: | ---: | --- |
+| Ubuntu 24.04 · Python 3.11 | 163 passed | 5/5 killed | Pass |
+| Ubuntu 24.04 · Python 3.12 | 163 passed | 5/5 killed | Pass |
+| Windows · Python 3.11 | 163 passed | 5/5 killed | Pass |
+| Windows · Python 3.12 | 163 passed | 5/5 killed | Pass |
+| Independent base-R reference | Pass | — | — |
+
+The four qualification jobs additionally passed lint, type checking, schema drift, package builds, offline and optional-absence smoke tests, native installation, browser tests, FFmpeg and benchmark execution. Each produced a platform inventory of 35 dependency wheels, notice texts and native component paths, with final manifests. Collection does not itself constitute legal review.
+
+```bash
+python -m pytest
 python -m ruff check src tests scripts benchmarks
 python -m mypy src/aetherstats
 python scripts/schemas.py --check
 python scripts/mutation.py
 python scripts/offline_smoke.py
-python scripts/wheel_smoke.py --wheelhouse PATH
 python benchmarks/run.py
 ```
 
-The full CI workflow includes Windows/Ubuntu × Python 3.11/3.12, real browser and spawned-worker tests, FFmpeg, wheel/sdist and offline installation. It also defines a dedicated base-R reference job. Workflow presence is not a successful CI run. Actual observations and open gates are in [evidence/status.md](evidence/status.md).
+### Evidence and performance
 
-[Numerical contracts](docs/methods.md) · [UI guide](docs/ui.md) · [Architecture](docs/architecture.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Master handoff](docs/Master-Implementation-Handoff.md)
+| Historical local workload | Observed | Soft target |
+| --- | ---: | ---: |
+| Import and profile 100k × 10 | ~6.9 s | 5 s |
+| Descriptive analysis with chart arrays | ~5.3 s | 2 s |
+| 100k Monte Carlo replicates | ~4.3 s | 2 s |
 
-BSD-3-Clause, selected by the repository owner. Dependency license texts and a versioned inventory are retained separately. No scientific, medical, financial or causal conclusion is certified by this application.
+These are earlier local measurements, not timings of the R7 optimized source. New hosted raw benchmark samples are in the qualification artifacts; no new speedup or reference-host performance claim is made. Automated palette/keyboard checks are not independent assistive-technology certification.
+
+Read the [evidence status](evidence/status.md), [R7 takeover report](evidence/r7-takeover.md), [acceptance ledger](evidence/requirements.json) and [decision log](evidence/decisions.md). Green CI is not equivalent to 30/30 individually reconciled acceptance criteria.
+
+## Roadmap
+
+A–F provide the initial scientific workstation scope. G–L remain documented future work, including expanded regression and statistical design, advanced Bayesian models, multivariate and dependent-data methods, survival analysis and additional scientific interoperability. Read the complete [master implementation handoff](docs/Master-Implementation-Handoff.md) and [continuation checkpoint](docs/CONTINUE.md). No future capability is advertised in the runnable registry.
+
+## License and dependencies
+
+AetherStatistics is released under the [BSD 3-Clause License](LICENSE), with the original copyright notice retained. Third-party dependencies retain their respective licenses; see [third-party notices](THIRD_PARTY_NOTICES.md), [license review](docs/license-review.md) and [dependency inventory](evidence/sbom.json). No FFmpeg, R or browser binaries are redistributed in the application wheel.
+
