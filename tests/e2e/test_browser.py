@@ -42,6 +42,12 @@ def test_import_analysis_export_replay(tmp_path):
                 page.on('request', lambda r: external.append(r.url) if not r.url.startswith(base) else None)
                 page.goto(base)
                 expect(page.locator('#project option')).to_have_count(1)
+                # Native button names, keyboard activation, and current section state.
+                expect(page.get_by_role('button', name='Open bundle')).to_have_count(1)
+                expect(page.get_by_role('button', name='Analysis', exact=True)).to_have_attribute('aria-pressed', 'true')
+                page.locator('#pack').focus()
+                page.keyboard.press('Tab')
+                expect(page.locator('#open-bundle')).to_be_focused()
                 page.locator('#new-project').focus()
                 page.keyboard.press('Enter')
                 expect(page.locator('#new-dialog')).to_be_visible()
@@ -49,7 +55,11 @@ def test_import_analysis_export_replay(tmp_path):
                 expect(page.locator('#new-dialog')).not_to_be_visible()
                 data = tmp_path/'observations Ω.csv'
                 data.write_text('value,group\n1,A\n2,A\n3,A\n2,B\n4,B\n6,B\n', encoding='utf-8')
-                page.locator('[data-tab=data]').click()
+                page.get_by_role('button', name='Data', exact=True).focus()
+                page.keyboard.press('Enter')
+                expect(page.locator('[data-tab=data]')).to_have_attribute('aria-pressed', 'true')
+                expect(page.locator('[data-tab=analysis]')).to_have_attribute('aria-pressed', 'false')
+                expect(page.locator('#data-panel')).to_be_visible()
                 page.locator('#csv').set_input_files(data)
                 page.locator('#preview').click()
                 expect(page.locator('#schema')).to_have_value(re.compile('float64'))
@@ -112,7 +122,10 @@ def test_import_analysis_export_replay(tmp_path):
                     page.locator('#pack').click()
                 archive = tmp_path/'portable.zip'
                 packed.value.save_as(archive)
-                page.locator('#bundle').set_input_files(archive)
+                page.locator('#open-bundle').focus()
+                with page.expect_file_chooser() as chooser:
+                    page.keyboard.press('Enter')
+                chooser.value.set_files(archive)
                 expect(page.locator('#project option')).to_have_count(2)
                 page.reload()
                 expect(page.locator('#project option')).to_have_count(2)

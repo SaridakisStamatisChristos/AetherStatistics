@@ -24,7 +24,7 @@
 
 AetherStatistics brings probability, statistical inference, regression, Bayesian updating and reproducible simulation into one offline, CPU-first workbench. Its local browser interface, command line and Python SDK use the same validated scientific registry. It is intended for teaching, exploration and reproducible research workflows without an account, paid API, mandatory GPU or Node build.
 
-**Development candidate 0.1.0.** The consolidated source revision has passed the full hosted qualification matrix; the per-criterion acceptance ledger and platform-license reconciliation remain open. Integration into main is not a v1.0 certification, tag or published release.
+**Development candidate 0.1.0.** The consolidated source revision has passed the full hosted qualification matrix; the recovered four-platform artifacts have now been reviewed for integrity; exact remaining acceptance, distribution-license and accessibility work is tracked in the [release reconciliation](evidence/release-reconciliation-2026-12-05.md). Integration into main is not a v1.0 certification, tag or published release.
 
 ## Scientific laboratories
 
@@ -213,7 +213,7 @@ python benchmarks/run.py
 | Descriptive analysis with chart arrays | ~5.3 s | 2 s |
 | 100k Monte Carlo replicates | ~4.3 s | 2 s |
 
-These are earlier local measurements, not timings of the R7 optimized source. New hosted raw benchmark samples are in the qualification artifacts; no new speedup or reference-host performance claim is made. Automated palette/keyboard checks are not independent assistive-technology certification.
+These are earlier local measurements, not timings of the R7 optimized source. The [recovered hosted benchmark samples](evidence/release-reconciliation-2026-12-05.md#actual-measured-soft-target-results-median-seconds-ui-p95) disclose actual platform-specific soft misses. No speedup or reference-host performance claim is made. Automated palette/keyboard checks are not independent assistive-technology certification.
 
 Read the [evidence status](evidence/status.md), [R7 takeover report](evidence/r7-takeover.md), [acceptance ledger](evidence/requirements.json) and [decision log](evidence/decisions.md). Green CI is not equivalent to 30/30 individually reconciled acceptance criteria.
 
