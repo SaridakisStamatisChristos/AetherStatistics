@@ -88,11 +88,12 @@ def build_plot(result, kind="default", **settings):
     annotation = settings.pop("user_annotation", "")
     require(isinstance(annotation, str) and len(annotation) <= 256, "User annotation must be at most 256 characters")
     series, notes = [], list(dict.fromkeys(d["message"] for d in r["diagnostics"]))
-    if annotation:
-        notes.append("User annotation: " + annotation)
     if r['status']=='not_estimable':
+        notes.append("No estimable chart; inspect the explicit scientific state.")
+        if annotation:
+            notes.append("User annotation: " + annotation)
         empty={'result_id':r['semantic_id'],'title':method,'series':[],
-               'annotations':notes+['No estimable chart; inspect the explicit scientific state.']}
+               'annotations':notes}
         empty.update(settings)
         return PlotSpec(**empty)
     allowed={'default'}
@@ -194,7 +195,8 @@ def build_plot(result, kind="default", **settings):
         elif kind == "coefficients":
             coefficients = v["coefficients"]
             add("Coefficient estimates", range(len(coefficients)), [c["estimate"] for c in coefficients], "points")
-            xs, ys = [], []
+            xs: list[int | None] = []
+            ys: list[Any] = []
             for i, c in enumerate(coefficients):
                 if c["interval"]:
                     xs.extend([i, i, None])
@@ -285,6 +287,8 @@ def build_plot(result, kind="default", **settings):
         notes.append("Ordered categories: " + ", ".join(str(x["level"]) for x in freq))
     else:
         notes.append("This result has no estimable scalar chart; inspect the evidence table.")
+    if annotation:
+        notes.append("User annotation: " + annotation)
     options = {"result_id": r["semantic_id"], "title": method, "x_label": x_label, "y_label": y_label,
                "series": series, "annotations": notes}
     options.update(defaults)
