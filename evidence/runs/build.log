@@ -124,6 +124,7 @@ copying install.sh -> aetherstatistics-0.1.0
 copying pyproject.toml -> aetherstatistics-0.1.0
 copying requirements-dev.lock -> aetherstatistics-0.1.0
 copying requirements.lock -> aetherstatistics-0.1.0
+copying docs\CONTINUE.md -> aetherstatistics-0.1.0\docs
 copying docs\Master-Implementation-Handoff.md -> aetherstatistics-0.1.0\docs
 copying docs\architecture.md -> aetherstatistics-0.1.0\docs
 copying docs\installation.md -> aetherstatistics-0.1.0\docs
@@ -205,10 +206,12 @@ copying evidence\screenshots\workbench-1024.png -> aetherstatistics-0.1.0\eviden
 copying evidence\screenshots\workbench-1366.png -> aetherstatistics-0.1.0\evidence\screenshots
 copying evidence\screenshots\workbench-dark.png -> aetherstatistics-0.1.0\evidence\screenshots
 copying scripts\check_r_oracle.py -> aetherstatistics-0.1.0\scripts
+copying scripts\check_workflow.py -> aetherstatistics-0.1.0\scripts
 copying scripts\evidence_manifest.py -> aetherstatistics-0.1.0\scripts
 copying scripts\licenses.py -> aetherstatistics-0.1.0\scripts
 copying scripts\lock.py -> aetherstatistics-0.1.0\scripts
 copying scripts\mutation.py -> aetherstatistics-0.1.0\scripts
+copying scripts\native_install_smoke.py -> aetherstatistics-0.1.0\scripts
 copying scripts\offline_smoke.py -> aetherstatistics-0.1.0\scripts
 copying scripts\schemas.py -> aetherstatistics-0.1.0\scripts
 copying scripts\ui_benchmark.py -> aetherstatistics-0.1.0\scripts
@@ -613,7 +616,7 @@ running install_egg_info
 Copying src\aetherstatistics.egg-info to build\bdist.win-amd64\wheel\.\aetherstatistics-0.1.0-py3.11.egg-info
 running install_scripts
 creating build\bdist.win-amd64\wheel\aetherstatistics-0.1.0.dist-info\WHEEL
-creating 'C:\\Users\\scsar\\Desktop\\aetherstatistics\\dist\\.tmp-nc9_dafl\\aetherstatistics-0.1.0-py3-none-any.whl' and adding 'build\\bdist.win-amd64\\wheel' to it
+creating 'C:\\Users\\scsar\\Desktop\\aetherstatistics\\dist\\.tmp-touw9har\\aetherstatistics-0.1.0-py3-none-any.whl' and adding 'build\\bdist.win-amd64\\wheel' to it
 adding 'aetherstatistics-0.1.0.dist-info/licenses/LICENSE'
 adding 'aetherstats/__init__.py'
 adding 'aetherstats/__main__.py'

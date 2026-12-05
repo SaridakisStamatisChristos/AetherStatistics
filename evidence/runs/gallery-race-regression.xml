@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="12.859" timestamp="2026-12-05T02:21:18.664778+02:00" hostname="LAPTOP-7TCKL5LV"><testcase classname="tests.e2e.test_browser" name="test_import_analysis_export_replay" time="12.735" /></testsuite></testsuites>

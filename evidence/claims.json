@@ -6,8 +6,8 @@
     "ubuntu-py311": "UNVERIFIED",
     "ubuntu-py312": "UNVERIFIED"
   },
-  "hosted_ci": "FAILED pre-job workflow parse at 810bf2f (run 47452292889); repair being verified and pushed",
-  "independent_R": "UNVERIFIED: local acquisition rejected; CI lane pending",
+  "hosted_ci": "Run 47452642579: Ubuntu 3.11/3.12 and R passed; Windows 3.11/3.12 failed gallery loading race. Repair verified locally; final matrix pending.",
+  "independent_R": "VERIFIED: base R 4.3.3, run 47452642579, job 145458073600; frozen output and provenance retained in tests/fixtures",
   "mutation_tests": "5/5 killed",
   "software_version": "0.1.0",
   "branch": "implementation/initial-af",

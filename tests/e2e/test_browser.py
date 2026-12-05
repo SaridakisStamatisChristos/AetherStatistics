@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import socket
 import subprocess
@@ -19,7 +20,8 @@ def test_import_analysis_export_replay(tmp_path):
         port = sock.getsockname()[1]
     log_path = tmp_path/'server.log'
     with log_path.open('w') as log:
-        server = subprocess.Popen([sys.executable, '-m', 'aetherstats', 'serve', '--port', str(port),
+        backend_python=os.environ.get('AETHERSTATS_TEST_PYTHON',sys.executable)
+        server = subprocess.Popen([backend_python, '-m', 'aetherstats', 'serve', '--port', str(port),
                                    '--workspace', str(tmp_path/'workspace')], stdout=log, stderr=log)
         try:
             base = f'http://127.0.0.1:{port}'
@@ -78,7 +80,14 @@ def test_import_analysis_export_replay(tmp_path):
                 dest = tmp_path/'result.json'
                 downloaded.value.save_as(dest)
                 assert json.loads(dest.read_bytes())['values']['estimate'] == -2
-                page.locator('#gallery button').filter(has_text='EX09').click()
+                pending=[]
+                page.route('**/api/v1/gallery/EX09/prepare',lambda route:pending.append(route))
+                with page.expect_request('**/api/v1/gallery/EX09/prepare'):
+                    page.locator('#gallery button').filter(has_text='EX09').click()
+                expect(page.locator('#run')).to_be_disabled()
+                assert len(pending)==1
+                pending[0].continue_()
+                expect(page.locator('#method')).to_have_value('regression.ols')
                 page.locator('#run').click()
                 expect(page.locator('#result-json')).to_contain_text('regression.ols', timeout=20000)
                 expect(page.locator('#run-state')).to_contain_text('succeeded', timeout=20000)

@@ -1,0 +1,13 @@
+{
+  "oracle": "Base R 4.3.3 (2024-02-29)",
+  "platform": "GitHub Ubuntu 24.04 runner",
+  "run_id": 47452642579,
+  "job_id": 145458073600,
+  "commit": "e3103d0edd96e6bdbca8173dc2114e23cfe323e7",
+  "command": "Rscript --vanilla tests/reference/oracle.R evidence/runs/r-oracle.csv",
+  "source_script_sha256": "6b969d02a876875a0632d0d92933e64df7fd50c4e564abd754ec4a2f5a7279f0",
+  "data_sha256": "065237ebddcc62e8599da181ea35756f7bde90454515e599f3bdfde574e98237",
+  "artifact_id": 15902304384,
+  "artifact_sha256": "c1bd35f221de29364a452a24dad6c01bbc4f76312ef0f2ce288f1dee47e0cd2b",
+  "provenance": "Generated numeric reference outputs; no R implementation source is copied or linked into the product."
+}
