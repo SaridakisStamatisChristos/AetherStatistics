@@ -6,10 +6,11 @@
     "ubuntu-py311": "UNVERIFIED",
     "ubuntu-py312": "UNVERIFIED"
   },
-  "hosted_ci": "UNVERIFIED: public branch push awaits user approval",
+  "hosted_ci": "FAILED pre-job workflow parse at 810bf2f (run 47452292889); repair being verified and pushed",
   "independent_R": "UNVERIFIED: local acquisition rejected; CI lane pending",
   "mutation_tests": "5/5 killed",
   "software_version": "0.1.0",
   "branch": "implementation/initial-af",
-  "scientific_revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe"
+  "scientific_revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
+  "push_authority": "Explicitly granted by user on 2026-12-05"
 }

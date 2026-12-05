@@ -9,7 +9,7 @@ from packaging.requirements import Requirement
 RUNTIME = ['numpy', 'scipy', 'pandas', 'statsmodels', 'matplotlib', 'pydantic', 'fastapi',
            'uvicorn', 'python-multipart', 'threadpoolctl']
 DEV = ['pytest', 'hypothesis', 'httpx', 'ruff', 'mypy', 'build', 'playwright', 'psutil',
-       'pip-licenses', 'mpmath', 'setuptools', 'wheel']
+       'pip-licenses', 'mpmath', 'setuptools', 'wheel', 'pyyaml']
 
 
 def closure(roots):

@@ -1,5 +1,5 @@
 name: A-F qualification
-on: [push, pull_request, workflow_dispatch]
+'on': [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -22,7 +22,8 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: Locked development environment
-        run: python -m pip install --only-binary=:all: --require-hashes -r requirements-dev.lock
+        run: >-
+          python -m pip install --only-binary=:all: --require-hashes -r requirements-dev.lock
       - name: Install source without dependency resolution
         run: python -m pip install --no-deps --no-build-isolation -e .
       - name: Install browser during online provisioning
@@ -37,6 +38,7 @@ jobs:
         run: |
           python -m ruff check src tests scripts benchmarks
           python -m mypy src/aetherstats
+          python scripts/check_workflow.py
           python scripts/schemas.py --check
       - name: Complete numerical, adversarial, process, browser and FFmpeg suite
         run: python -m pytest --junitxml=evidence/runs/qualification.xml
@@ -45,7 +47,8 @@ jobs:
       - name: Wheel and source distribution
         run: python -m build --no-isolation
       - name: Acquire platform wheelhouse
-        run: python -m pip download --only-binary=:all: --require-hashes -r requirements.lock --dest wheelhouse
+        run: >-
+          python -m pip download --only-binary=:all: --require-hashes -r requirements.lock --dest wheelhouse
       - name: Clean wheel, offline and optional absence smoke
         run: python scripts/wheel_smoke.py --wheelhouse wheelhouse
       - name: Record actual environment
@@ -75,7 +78,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: sudo apt-get update && sudo apt-get install -y r-base-core
-      - run: python -m pip install --only-binary=:all: --require-hashes -r requirements-dev.lock
+      - run: >-
+          python -m pip install --only-binary=:all: --require-hashes -r requirements-dev.lock
       - run: python -m pip install --no-deps --no-build-isolation -e .
       - run: Rscript --vanilla tests/reference/oracle.R evidence/runs/r-oracle.csv
       - run: python scripts/check_r_oracle.py evidence/runs/r-oracle.csv
