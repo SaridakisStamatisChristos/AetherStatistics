@@ -221,6 +221,8 @@ Read the [evidence status](evidence/status.md), [R7 takeover report](evidence/r7
 
 A–F provide the initial scientific workstation scope. G–L remain documented future work, including expanded regression and statistical design, advanced Bayesian models, multivariate and dependent-data methods, survival analysis and additional scientific interoperability. Read the complete [master implementation handoff](docs/Master-Implementation-Handoff.md) and [continuation checkpoint](docs/CONTINUE.md). No future capability is advertised in the runnable registry.
 
+**G-a — Performance refinement:** the owner deferred soft-target optimization to the early G expansion. See [G-a](docs/Master-Implementation-Handoff.md#g-a--performance-refinement-of-the-af-baseline-supplemental) for measured baselines, profiling and scientific-preservation gates. This is planned work, not an initial integration blocker.
+
 ## License and dependencies
 
 AetherStatistics is released under the [BSD 3-Clause License](LICENSE), with the original copyright notice retained. Third-party dependencies retain their respective licenses; see [third-party notices](THIRD_PARTY_NOTICES.md), [license review](docs/license-review.md) and [dependency inventory](evidence/sbom.json). No FFmpeg, R or browser binaries are redistributed in the application wheel.

@@ -546,6 +546,20 @@ Advanced campaigns begin only from a reconciled A–F baseline. They are not man
 
 ### Campaign G — Generalized, robust and predictive regression
 
+#### G-a — Performance refinement of the A–F baseline (supplemental)
+
+**Status:** Planned; owner deferred soft-target optimization to the G expansion on 2026-12-05. This is a supplemental work package, not a renumbering of G1–G5 or a change to the original 60-subcampaign structure. Run early in G, without changing the existing hard F5 acceptance gate or treating performance misses as a reason to interrupt the initial integration sprint.
+
+**Dependencies:** Qualified A–F baseline and preserved benchmark artifacts; respect existing F5 dependencies for advanced scientific methods.
+
+**Requirements:** Profile the actual end-to-end import/profile, descriptive analysis with chart arrays, and Monte Carlo workloads before optimizing. Prioritize avoidable allocations, repeated parsing/scans, vectorized reductions and bounded batching. Preserve exact row identities, missingness, immutable snapshot semantics, full eligible-data statistical computation, declared tolerances, RNG stream/replicate identity and deterministic replay. Chart decimation may affect presentation only. Do not trade scientific integrity, offline CPU operation or Windows/Ubuntu compatibility for speed.
+
+**Baseline:** Historical hosted run [47474811732](https://github.com/SaridakisStamatisChristos/AetherStatistics/actions/runs/47474811732), Windows Python 3.12: import/profile 100k × 10 = 5.4861 s (soft target 5 s); descriptive 100k × 10 including chart arrays = 6.2480 s (2 s); Monte Carlo 100k = 4.5528 s (2 s). OLS 50k × 10 = 0.1320 s (3 s); 48-frame 1080p animation = 10.7042 s (90 s). These are historical observations, not the current branch's measured performance or a controlled reference-host result. See the [reconciliation](../evidence/release-reconciliation-2026-12-05.md) for all four lanes. Remeasure exact pre/post revisions on the same host and pinned environment before claiming improvements.
+
+**Deliverables:** Profiling evidence, narrowly scoped optimization patches where justified, numerical and replay regression tests, raw benchmark samples, per-workload memory telemetry and a before/after report.
+
+**Acceptance:** Accuracy gates pass before timings; preserve numerical and provenance semantics and existing mutation/reference tests. Compare repeated samples under identical workloads, disclose median and variability, memory and any remaining soft-target misses. Aim for the existing soft targets without making them hard release gates or claiming unsupported speedups. No new dependency or mandatory accelerator without separate justification. Use scoped tests during development; full Windows/Ubuntu matrix at the next release boundary.
+
 #### G1 — Design specification and robust linear inference
 **Dependencies:** F5.
 
