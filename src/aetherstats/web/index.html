@@ -7,13 +7,13 @@
 <header><div class="brand"><span class="mark">A</span><div><strong>AetherStatistics</strong><small>SCIENTIFIC WORKBENCH</small></div></div>
 <label class="project-label">Project <select id="project" aria-label="Current project"></select></label>
 <button id="new-project">New project</button><button id="pack">Pack project</button>
-<label class="button">Open bundle<input id="bundle" type="file" accept=".zip" hidden></label>
+<button id="open-bundle" type="button">Open bundle</button><input id="bundle" type="file" accept=".zip" hidden>
 <button id="theme" aria-label="Toggle light or dark theme">Light / dark</button></header>
 <div class="shell"><aside class="sidebar" aria-label="Gallery navigation"><div class="eyebrow">LOCAL · OFFLINE · CPU</div>
 <h2>Explore the evidence.</h2><p class="muted">Editable synthetic experiments. Real computation, recorded assumptions.</p>
 <h3>Experiment gallery</h3><nav id="gallery"></nav><div class="sidebar-note">A–F development build<br><strong>Release qualification open</strong><p>No statistical result establishes causation by itself.</p></div></aside>
-<main id="main"><div class="work-heading"><div><div class="eyebrow">REPRODUCIBLE ANALYSIS</div><h1 id="work-title">Your statistical workspace</h1></div><span id="revision" class="badge">No project</span></div>
-<nav class="tabs" aria-label="Workbench sections"><button data-tab="analysis" aria-selected="true">Analysis</button><button data-tab="data">Data</button><button data-tab="experiment">Experiment</button><button data-tab="figure">Figure</button></nav>
+<main id="main" tabindex="-1"><div class="work-heading"><div><div class="eyebrow">REPRODUCIBLE ANALYSIS</div><h1 id="work-title">Your statistical workspace</h1></div><span id="revision" class="badge">No project</span></div>
+<nav class="tabs" aria-label="Workbench sections"><button data-tab="analysis" aria-pressed="true" aria-controls="analysis-panel">Analysis</button><button data-tab="data" aria-pressed="false" aria-controls="data-panel">Data</button><button data-tab="experiment" aria-pressed="false" aria-controls="experiment-panel">Experiment</button><button data-tab="figure" aria-pressed="false" aria-controls="figure-panel">Figure</button></nav>
 <div id="error" role="alert" hidden></div>
 <section id="data-panel" class="panel" hidden>
 <div class="section-heading"><h2>Import observations</h2><span class="muted">Explicit schema · immutable snapshot</span></div>

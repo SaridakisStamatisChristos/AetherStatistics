@@ -31,7 +31,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+      "New explicit unsupported-version/CLI parity test passed locally; run it in locked hosted matrix."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -45,6 +45,17 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "test_every_registered_schema_has_explicit_boundary; test_registry_duplicate; test_invalid_requests; wheel_smoke.py; native_install_smoke.py",
+      "residual": "New explicit unsupported-version/CLI parity test passed locally; run it in locked hosted matrix.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -77,7 +88,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+      "New one-cell identity/filter test passed locally; reconcile it against the locked matrix."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -91,6 +102,17 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "test_csv_mask_and_transform; test_stale_writer_recovery; test_archive_roundtrip; test_archive_rejects_unsafe; test_zip_case_and_symlink; test_atomic_crash_preserves_manifest; test_corrupt_hash_and_future_version",
+      "residual": "New one-cell identity/filter test passed locally; reconcile it against the locked matrix.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -122,7 +144,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+      "New invalid float/int and oversized-file tests pass locally; declared shape before allocation and locked matrix need explicit evidence."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -136,6 +158,17 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "test_csv_mask_and_transform; test_10k_explicit_population; test_large_integer_rejected; test_api_duplicate_json_and_resource_bound",
+      "residual": "New invalid float/int and oversized-file tests pass locally; declared shape before allocation and locked matrix need explicit evidence.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -167,7 +200,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+      "Need complete constant/ties/negative affine and finite serialization acceptance mapping."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -181,6 +214,17 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "test_R01; test_shifted_empty_single_and_all_missing; test_summary_translation_permutation; test_grouped_empty_level_and_covariance",
+      "residual": "Need complete constant/ties/negative affine and finite serialization acceptance mapping.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -214,7 +258,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+      "New reordered stream, invalid stream/seed/replicate and CLI/SDK parity passed locally. Running-summary independent comparison and locked matrix remain."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -228,6 +272,17 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "test_rng_identity; test_rng_golden_locked_version; test_mc_batch_invariance; test_rng_no_global_mutation_and_event_boundary",
+      "residual": "New reordered stream, invalid stream/seed/replicate and CLI/SDK parity passed locally. Running-summary independent comparison and locked matrix remain.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -259,7 +314,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+      "New far-tail, uniform density integral and singular/undefined moment tests passed locally; all-family normalization and locked matrix remain."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -273,6 +328,17 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "test_R02_R03_R04; test_all_continuous_cdf_quantile_monotonic; test_density_against_independent_formulas; test_moment_identities; test_actual_continuous_domain_mass",
+      "residual": "New far-tail, uniform density integral and singular/undefined moment tests passed locally; all-family normalization and locked matrix remain.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -304,7 +370,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+      "New quantile inequality, support and sample type checks pass locally; explicit discrete plot semantics and locked matrix remain."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -318,6 +384,17 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "test_R02_R03_R04; test_degenerate_discrete_and_floor; test_discrete_inclusivity_and_underflow",
+      "residual": "New quantile inequality, support and sample type checks pass locally; explicit discrete plot semantics and locked matrix remain.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -350,7 +427,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+      "New closed/empty interval and tail tests pass locally; explicit ECDF continuity and locked matrix remain."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -364,6 +441,17 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "test_R01; test_histogram_unequal_widths_and_manifest; test_discrete_inclusivity_and_underflow; test_heatmap_box_and_fit_views",
+      "residual": "New closed/empty interval and tail tests pass locally; explicit ECDF continuity and locked matrix remain.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -395,7 +483,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+      "Need an independent full running-summary reduction check and cancellation at chunk boundaries, not only job cancellation."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -409,6 +497,17 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "test_R12; test_mc_batch_invariance; test_rng_no_global_mutation_and_event_boundary; test_fast_mc_matches_locked_scipy_stream; test_cancel_before_publication; test_invalid_requests",
+      "residual": "Need an independent full running-summary reduction check and cancellation at chunk boundaries, not only job cancellation.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -441,7 +540,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+      "Need explicit analytic sample-mean variance and edited-invalid gallery preservation assertions."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -455,6 +554,17 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "test_all_gallery_compute_and_render; test_animation_plans_use_production; test_scheduled_animation_is_stored_and_seekable",
+      "residual": "Need explicit analytic sample-mean variance and edited-invalid gallery preservation assertions.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -487,7 +597,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+      "Need reverse/reordered paired cases, duplicate-key and one-sided interval assertions."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -501,6 +611,17 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "test_R06; test_paired_long_alignment_and_losses; test_constant_and_missing; independent R lane",
+      "residual": "Need reverse/reordered paired cases, duplicate-key and one-sided interval assertions.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -532,7 +653,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+      "Need explicit unequal sample sizes, scale/translation, one/both-zero variances and CLI effect labels."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -546,6 +667,17 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "test_R05; test_R09_R10; test_welch_sign_scale_and_constant; independent R lane",
+      "residual": "Need explicit unequal sample sizes, scale/translation, one/both-zero variances and CLI effect labels.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -577,7 +709,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+      "Need boundary CI endpoints, fractional contingency rejection and expected-count warning assertion."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -591,6 +723,17 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "test_R07_R08; test_invalid_requests; test_registry_duplicate; independent R lane",
+      "residual": "Need boundary CI endpoints, fractional contingency rejection and expected-count warning assertion.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -622,7 +765,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+      "Need multiplicity permutation invariance, nonlinear zero Pearson and zero-within-variance/metadata tests."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -636,6 +779,17 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "test_R09_R10; test_anova_report_uses_selected_alpha; test_grouped_empty_level_and_covariance",
+      "residual": "Need multiplicity permutation invariance, nonlinear zero Pearson and zero-within-variance/metadata tests.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -667,7 +821,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+      "Need undefined interval and adjusted/unadjusted report golden assertions."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -681,6 +835,17 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "test_report_never_claims_no_effect_or_cause; test_anova_report_uses_selected_alpha; test_import_analysis_export_replay",
+      "residual": "Need undefined interval and adjusted/unadjusted report golden assertions.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -712,7 +877,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+      "Need independent rational design solution, permutation, n<=p and high-condition/constant response assertions."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -726,6 +891,17 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "test_R11; test_rank_deficiency_and_unseen_category; test_ols_response_units_do_not_suppress_inference; test_prediction_numeric_types",
+      "residual": "Need independent rational design solution, permutation, n<=p and high-condition/constant response assertions.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -758,7 +934,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+      "Need leverage bounds, extrapolation, perfect-fit interval policy and row-ID mapping after sorting."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -772,6 +948,17 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "test_R11; test_rank_deficiency_and_unseen_category; test_heatmap_box_and_fit_views; test_prediction_numeric_types",
+      "residual": "Need leverage bounds, extrapolation, perfect-fit interval policy and row-ID mapping after sorting.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -803,7 +990,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+      "New predictive normalization and credible label tests pass locally; normal prior-only/variance and report distinction coverage plus locked matrix remain."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -817,6 +1004,17 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "test_R13_R14_R15; test_bayes_sufficient_statistic_likelihood; test_invalid_requests",
+      "residual": "New predictive normalization and credible label tests pass locally; normal prior-only/variance and report distinction coverage plus locked matrix remain.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -848,7 +1046,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+      "Need explicit nonexchangeable rejection, tie counts, bootstrap warning, resampling-specific seed/chunk parity."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -862,6 +1060,17 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "test_R16; test_bootstrap_invalid_strict_and_random_permutation; test_exact_permutation_is_unit_invariant",
+      "residual": "Need explicit nonexchangeable rejection, tie counts, bootstrap warning, resampling-specific seed/chunk parity.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -894,7 +1103,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+      "Need comparison labels/assumptions and cancellation with a prior completed result preserved."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -908,6 +1117,17 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "test_import_to_replay_without_ui; test_sweep_cap_and_replay; test_cancel_before_publication; test_worker_death_and_restart",
+      "residual": "Need comparison labels/assumptions and cancellation with a prior completed result preserved.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -939,7 +1159,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+      "Need explicit occupied-port and upload/traversal negative checks, rather than only source inspection."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -953,6 +1173,17 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "test_real_process_http_sdk_parity; test_cancel_before_publication; test_worker_death_and_restart; test_api_duplicate_json_and_resource_bound; native_install_smoke.py",
+      "residual": "Need explicit occupied-port and upload/traversal negative checks, rather than only source inspection.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -984,7 +1215,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+      "Found hidden file input keyboard defect; repair and keyboard regression included. Hosted browser rerun required; local browser blocked by administrator. All-primary-control focus/clipping coverage remains."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -998,6 +1229,17 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "test_import_analysis_export_replay; real Chromium screenshots; native-wheel-browser.xml",
+      "residual": "Found hidden file input keyboard defect; repair and keyboard regression included. Hosted browser rerun required; local browser blocked by administrator. All-primary-control focus/clipping coverage remains.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -1029,7 +1271,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+      "Need complete semantic labels, omitted-mass and grayscale/dark figure review, not just valid SVG/PNG."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -1043,6 +1285,17 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "test_all_gallery_compute_and_render; test_histogram_unequal_widths_and_manifest; test_heatmap_box_and_fit_views; test_presentation_options_preserve_series",
+      "residual": "Need complete semantic labels, omitted-mass and grayscale/dark figure review, not just valid SVG/PNG.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -1076,7 +1329,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+      "Need FFmpeg-absent export fallback and cancellation/no-orphan encoder assertions."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -1090,6 +1343,17 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "test_48_frames_and_ffprobe; test_scheduled_animation_is_stored_and_seekable; test_animation_plans_use_production; wheel_smoke.py",
+      "residual": "Need FFmpeg-absent export fallback and cancellation/no-orphan encoder assertions.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -1123,8 +1387,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed.",
-      "Automated keyboard/palette checks are not an independent assistive-technology audit. Neutral fixtures do not establish native sibling compatibility (L4 deferred)."
+      "Keyboard bundle defect repaired, hosted regression pending. Physical screen-reader audit and report warning/hash assertions remain."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -1138,6 +1401,18 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed.",
+      "Automated keyboard/palette checks are not an independent assistive-technology audit. Neutral fixtures do not establish native sibling compatibility (L4 deferred)."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "test_archive_roundtrip; test_neutral_roundtrip; test_text_palette_wcag_45; test_import_analysis_export_replay; wheel_smoke.py",
+      "residual": "Keyboard bundle defect repaired, hosted regression pending. Physical screen-reader audit and report warning/hash assertions remain.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -1148,7 +1423,7 @@
     "acceptance": "all applicable R01–R16 fixtures pass via actual registry, independent oracle coverage documented for each initial method family; mutation tests change rate/scale, df, group sign, ddof and paired alignment and each mutant is killed; stochastic thresholds and seeds fixed before run. If optional R unavailable, label cross-tool verification unexecuted, not pass.",
     "source": "USER-adopted handoff",
     "criticality": "HARD",
-    "status": "PARTIAL",
+    "status": "VERIFIED",
     "code": [
       "tests/reference",
       "tests/properties",
@@ -1171,8 +1446,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed.",
-      "R oracle execution unobserved: local installer command rejected by automatic approval review (blocked by policy); dedicated hosted reference lane prepared."
+      "Original 14233b5 reference and mutation gate verified; branch final qualification still required."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -1186,6 +1460,18 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed.",
+      "R oracle execution unobserved: local installer command rejected by automatic approval review (blocked by policy); dedicated hosted reference lane prepared."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "R01-R16 via production registry; independent R 4.3.3 CSV (eight reference quantities); four mutation reports, five killed per lane",
+      "residual": "Original 14233b5 reference and mutation gate verified; branch final qualification still required.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -1218,7 +1504,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+      "No failed original hosted cases; new E2 defect repair needs independent hosted regression and residual assertions."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -1232,6 +1518,17 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "test_invalid_requests (20 cases); deterministic Hypothesis properties; test_worker_death_and_restart; test_import_to_replay_without_ui; 163 tests, zero skips per lane",
+      "residual": "No failed original hosted cases; new E2 defect repair needs independent hosted regression and residual assertions.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -1266,7 +1563,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+      "Positive install/reinstall/preservation/wrapper gates observed. Explicit bad-installer nonzero/actionable error test remains."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -1280,6 +1577,17 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "wheel_smoke.py and native_install_smoke.py passed all four lanes; native-wheel-browser.xml; offline and absent optional tools",
+      "residual": "Positive install/reinstall/preservation/wrapper gates observed. Explicit bad-installer nonzero/actionable error test remains.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -1313,8 +1621,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed.",
-      "Three soft performance target misses disclosed in evidence/benchmark.json. Per-platform bundled license inventory requires Ubuntu evidence. Process RSS is global harness peak, not per-workload incremental measurement."
+      "Soft performance misses recorded; bundled GCC runtime/Windows MSVC runtime/Pillow native obligations require distribution-scope review, not blanket license certification."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -1328,6 +1635,18 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed.",
+      "Three soft performance target misses disclosed in evidence/benchmark.json. Per-platform bundled license inventory requires Ubuntu evidence. Process RSS is global harness peak, not per-workload incremental measurement."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "Four complete manifests, 140/140 artifact files verified per lane, 35 wheels per lane, 88 notice references per lane verified, benchmarks and actual screenshots",
+      "residual": "Soft performance misses recorded; bundled GCC runtime/Windows MSVC runtime/Pillow native obligations require distribution-scope review, not blanket license certification.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   },
   {
@@ -1360,7 +1679,7 @@
       "evidence/runs/final-head-windows-312.xml"
     ],
     "issues": [
-      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+      "Strict 30/30 not established; remaining row-level gaps and new exact-branch qualification block v1.0."
     ],
     "revision": "82513f8b25e449f1dab017df498e02d8b4dc31fe",
     "environment": "Windows Python 3.11.9 / 3.12.8; NumPy 2.4.6; SciPy 1.17.1; exact dependency inventory in evidence/sbom.json",
@@ -1374,6 +1693,17 @@
       "evidence/runs/provenance-closure.xml": "b9afd7db0bb62da91a87e928fa8c5aabfb3abf8360e4f3bd25fe8a043556db74",
       "evidence/runs/final-head-windows-311.xml": "5223457830189c80f870a3333d2784727c18e18be210d7a6b9b74cdb1d4d1804",
       "evidence/runs/final-head-windows-312.xml": "bd27412ecfcb59772598159e2ea9b3642b37055f73c3470709b7a392a91d7470"
+    },
+    "historical_issues": [
+      "Hosted Windows/Ubuntu x Python 3.11/3.12 qualification and per-criterion evidence closure remain open. Local Windows evidence is observed; no hosted CI is claimed."
+    ],
+    "reconciliation": {
+      "audited_source": "14233b5ef5e8030338c705051973a76cc19e5671",
+      "run_id": 47474811732,
+      "observed": "Original hosted five jobs successful; original run artifacts inspected; branch-specific 30-row reconciliation",
+      "residual": "Strict 30/30 not established; remaining row-level gaps and new exact-branch qualification block v1.0.",
+      "audit_date": "2026-12-05",
+      "branch_qualification": "pending; original observed evidence is not relabelled as evidence for this change"
     }
   }
 ]

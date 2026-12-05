@@ -19,7 +19,7 @@ function markDirty(){state.dirty=true;$('freshness').textContent=state.result?'P
 function currentMethod(){return state.methods.find(m=>m.id===$('method').value);}
 function syncControls(){
  const loading=!!state.configurationLoads,busy=!!(state.job||state.submitting);
- for(const id of ['run','export-animation','project','new-project','bundle','import','transform','apply-spec','method','table','prepare-animation','create-project'])$(id).disabled=loading||busy;
+ for(const id of ['run','export-animation','project','new-project','open-bundle','bundle','import','transform','apply-spec','method','table','prepare-animation','create-project'])$(id).disabled=loading||busy;
  document.querySelector('.configuration').inert=loading;$('gallery').inert=loading||busy;
  $('cancel').disabled=!state.job||!!state.completing;
 }
@@ -86,7 +86,7 @@ async function applySpec(spec){
  $('method').value=spec.method;renderParameters(spec.parameters||{});$('missing').value=spec.missing_policy||'error';$('seed').value=spec.seed??2026;$('unit').value=spec.observation_unit||'independent observation';state.selected=spec.row_ids||[];
  await loadProject(state.project.id);$('table').value=spec.table_id||'';await loadTable(spec.table_id);renderRoles(spec.roles||{});$('spec-json').value=pretty(spec);saveDraft();
 }
-function tab(name){for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-selected',b.dataset.tab===name?'true':'false');for(const n of ['analysis','data','experiment','figure'])$(n+'-panel').hidden=n!==name;}
+function tab(name){for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',b.dataset.tab===name?'true':'false');for(const n of ['analysis','data','experiment','figure'])$(n+'-panel').hidden=n!==name;}
 function display(value){if(value===null)return'Unavailable';if(typeof value==='object')return value?.state||JSON.stringify(value);return typeof value==='number'?value.toPrecision(6):String(value);}
 async function showResult(rid){
  state.animationJob=null;state.resultId=rid;state.result=await api(`/results/${rid}?project_id=${state.project.id}`);state.dirty=false;$('freshness').textContent='Saved result · '+state.result.status;$('export').disabled=false;$('result-json').textContent=pretty(state.result);$('cards').replaceChildren();
@@ -137,7 +137,8 @@ bind('history','change',async()=>{if($('history').value){await showResult($('his
 bind('export','click',async()=>{const r=await post('/exports',{project_id:state.project.id,result_id:state.resultId,format:$('export-format').value,kind:$('plot-kind').value,settings:plotSettings()});await download(r.download);state.evidenceDownload=r.evidence_bundles?.[0];$('evidence-download').hidden=!state.evidenceDownload;});
 bind('evidence-download','click',async()=>{if(state.evidenceDownload)await download(state.evidenceDownload);});
 bind('pack','click',async()=>{const r=await post('/exports',{project_id:state.project.id,format:'zip'});await download(r.download);});
-bind('bundle','change',async()=>{const f=$('bundle').files[0];if(!f)return;const data=new FormData();data.append('file',f);const p=await api('/projects/unpack',{method:'POST',body:data});await refreshProjects(p.id);});
+bind('open-bundle','click',()=>{$('bundle').click();});
+bind('bundle','change',async()=>{const f=$('bundle').files[0];if(!f)return;$('bundle').value='';await loadingConfiguration(async()=>{const data=new FormData();data.append('file',f);const p=await api('/projects/unpack',{method:'POST',body:data});await refreshProjects(p.id);});});
 bind('theme','click',()=>{document.body.classList.toggle('dark');localStorage.setItem('aether-theme',document.body.classList.contains('dark')?'dark':'light');});
 bind('prepare-animation','click',async()=>{if($('animation-source').value==='stored'){state.animationJob=null;$('animation-specs').value='';return;}const r=await post('/animation-plans/'+$('animation-source').value+'/prepare',{project_id:state.project.id,duration:Number($('duration').value),fps:Number($('fps').value)});$('animation-specs').value=pretty(r.specs);$('animation-format').value='png';});
 bind('export-animation','click',async()=>startJob(async()=>{const settings={format:$('animation-format').value,duration:Number($('duration').value),fps:Number($('fps').value),width:Number($('plot-width').value),height:Number($('plot-height').value)};if($('animation-source').value==='stored')settings.result_id=state.resultId;else settings.specs=JSON.parse($('animation-specs').value);return post('/animations/run',{project_id:state.project.id,settings});}));
