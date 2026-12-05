@@ -49,6 +49,7 @@ class PlotSpec(Contract):
     height: int = Field(default=700, ge=240, le=2160)
     font_size: float = Field(default=11., ge=8, le=32)
     palette: Literal["color", "grayscale"] = "color"
+    show_legend: bool = True
 
     @model_validator(mode="after")
     def axes(self):
@@ -58,6 +59,16 @@ class PlotSpec(Contract):
                 raise ValueError("Axis bounds must increase")
             if getattr(self, axis+"_scale") == "log":
                 vals = [v for s in self.series for v in getattr(s, axis) if v is not None]
+                if axis == "y":
+                    vals.extend(v for s in self.series for v in (s.upper or []) if v is not None)
+                    if any(s.kind in {"bars", "sticks"} for s in self.series):
+                        raise ValueError("Zero-baseline bars and sticks require a linear y axis")
+                elif any(s.kind == "bars" and s.widths is not None and
+                         any(x is not None and x-w/2 <= 0 for x, w in zip(s.x, s.widths))
+                         for s in self.series):
+                    raise ValueError("Log x axis requires positive bar edges")
+                if any(s.kind == "heatmap" for s in self.series):
+                    raise ValueError("Heatmaps require linear axes")
                 if any(v <= 0 for v in vals) or (limits is not None and limits[0] <= 0):
                     raise ValueError("Log axis requires strictly positive values; no silent zero omission")
         return self
@@ -70,7 +81,15 @@ def finite_series(values):
 def build_plot(result, kind="default", **settings):
     r = result.to_dict() if hasattr(result, "to_dict") else result
     v, method = r["values"], r["method"]
-    series, notes = [], [d["message"] for d in r["diagnostics"]]
+    allowed_settings = {"title", "x_label", "y_label", "x_scale", "y_scale", "x_limits",
+                        "y_limits", "width", "height", "font_size", "palette", "show_legend",
+                        "user_annotation"}
+    require(set(settings) <= allowed_settings, "Figure settings cannot replace scientific data or provenance")
+    annotation = settings.pop("user_annotation", "")
+    require(isinstance(annotation, str) and len(annotation) <= 256, "User annotation must be at most 256 characters")
+    series, notes = [], list(dict.fromkeys(d["message"] for d in r["diagnostics"]))
+    if annotation:
+        notes.append("User annotation: " + annotation)
     if r['status']=='not_estimable':
         empty={'result_id':r['semantic_id'],'title':method,'series':[],
                'annotations':notes+['No estimable chart; inspect the explicit scientific state.']}
@@ -173,10 +192,17 @@ def build_plot(result, kind="default", **settings):
         elif kind == "leverage":
             add("Leverage", range(len(v["leverage"])), v["leverage"], "points", row_ids=v["row_ids"])
         elif kind == "coefficients":
-            for i, c in enumerate(v["coefficients"]):
-                add(c["term"], [i], [c["estimate"]], "points")
+            coefficients = v["coefficients"]
+            add("Coefficient estimates", range(len(coefficients)), [c["estimate"] for c in coefficients], "points")
+            xs, ys = [], []
+            for i, c in enumerate(coefficients):
                 if c["interval"]:
-                    add(c["term"]+" confidence interval", [i, i], c["interval"]["bounds"])
+                    xs.extend([i, i, None])
+                    ys.extend([*c["interval"]["bounds"], None])
+            if xs:
+                add("Coefficient confidence intervals", xs, ys)
+            x_label, y_label = "Coefficient index (source result order)", "Estimate"
+            notes.append("Coefficient index follows the ordered coefficient table in the source result.")
         else:
             add("Residual vs fitted", v["fitted"], v["residuals"], "points", row_ids=v["row_ids"])
             add("Zero residual", [min(v["fitted"]), max(v["fitted"])], [0, 0])

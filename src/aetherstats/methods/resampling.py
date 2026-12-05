@@ -86,14 +86,17 @@ def bootstrap(data, p, seed):
 def permutation(data, p, seed):
     a, b = array(data, "x", 1), array(data, "y", 1)
     x, n = np.concatenate([a, b]), len(a)
-    observed = float(a.mean()-b.mean())
+    # Work in centered units: translation must not affect randomization ties.
+    x = x - x[0]
+    require(np.isfinite(x).all(), "Permutation range exceeds float64", "NUMERICAL_FAILURE")
+    observed = float(x[:n].mean()-x[n:].mean())
     total = bounded_combinations(len(x),n,100000) if p.exact else p.repetitions
     require(not p.exact or total <= 100000, "Exact permutation assignment budget exceeded", "RESOURCE_LIMIT")
     count = total if p.exact else p.repetitions
     require(len(x)*count<=100_000_000,'Permutation work budget exceeded','RESOURCE_LIMIT')
     values, exceed = [], 0
     assignments = itertools.combinations(range(len(x)), n) if p.exact else range(count)
-    tolerance = 100*np.finfo(float).eps*max(1.0, abs(observed))
+    tolerance = 100*np.finfo(float).eps*max(abs(observed), float(np.max(np.abs(x))))
     for i, ids in enumerate(assignments):
         if i % p.batch_size == 0:
             check_cancel(data, i, count)

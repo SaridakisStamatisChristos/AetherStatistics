@@ -35,7 +35,15 @@ def monte_carlo(data, p, seed):
     for i in range(p.repetitions):
         if i % p.batch_size == 0:
             check_cancel(data, i, p.repetitions)
-        draws = dist.rvs(size=p.observations, random_state=generator(seed, "monte_carlo", i))
+        rng = generator(seed, "monte_carlo", i)
+        # Match SciPy's locked-provider sampling transformations without
+        # reconstructing its distribution argument machinery per replicate.
+        if p.generator == "uniform":
+            draws = rng.uniform(size=p.observations)
+        elif p.generator == "normal":
+            draws = rng.standard_normal(p.observations)*p.sigma+p.mu
+        else:
+            draws = rng.standard_exponential(p.observations)*(1/p.rate)
         value = float(np.mean(draws**2) if p.estimator == "u_squared" else
                       np.mean(draws <= p.threshold) if p.estimator == "event_probability" else
                       np.var(draws, ddof=1) if p.estimator == "variance" else np.mean(draws))

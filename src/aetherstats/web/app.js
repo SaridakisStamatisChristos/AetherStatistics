@@ -17,7 +17,23 @@ function option(value,text){const n=document.createElement('option');n.value=val
 function text(tag,value,cls){const n=document.createElement(tag);n.textContent=value;if(cls)n.className=cls;return n;}
 function markDirty(){state.dirty=true;$('freshness').textContent=state.result?'Prior result · specification edited':'Specification edited';saveDraft();}
 function currentMethod(){return state.methods.find(m=>m.id===$('method').value);}
-async function loadingConfiguration(action){state.configurationLoads=(state.configurationLoads||0)+1;$('run').disabled=true;document.querySelector('.configuration').inert=true;$('gallery').inert=true;$('project').disabled=true;$('run-state').textContent='Loading experiment…';try{return await action();}finally{state.configurationLoads--;if(!state.configurationLoads){document.querySelector('.configuration').inert=false;$('gallery').inert=false;$('project').disabled=false;$('run').disabled=!!state.job;if(!state.job)$('run-state').textContent='Ready';}}}
+function syncControls(){
+ const loading=!!state.configurationLoads,busy=!!(state.job||state.submitting);
+ for(const id of ['run','export-animation','project','new-project','bundle','import','transform','apply-spec','method','table','prepare-animation','create-project'])$(id).disabled=loading||busy;
+ document.querySelector('.configuration').inert=loading;$('gallery').inert=loading||busy;
+ $('cancel').disabled=!state.job||!!state.completing;
+}
+async function loadingConfiguration(action){
+ if(state.job||state.submitting||state.configurationLoads)throw new Error('Another operation is active.');
+ state.configurationLoads=1;syncControls();$('run-state').textContent='Loading experiment…';
+ try{return await action();}finally{state.configurationLoads=0;syncControls();$('run-state').textContent='Ready';}
+}
+async function startJob(action){
+ if(state.job||state.submitting||state.configurationLoads)throw new Error('Another operation is active.');
+ state.submitting=true;syncControls();
+ try{const job=await action();state.job=job.id;}finally{state.submitting=false;syncControls();}
+ if(state.job)await poll();
+}
 function saveDraft(){try{const spec=readSpec();$('spec-json').value=pretty(spec);localStorage.setItem('aether-draft-'+state.project?.id,pretty(spec));}catch{/* Incomplete edits remain in their controls. */}}
 function readSpec(){
  const p={};for(const input of $('parameters').querySelectorAll('[data-parameter]')){
@@ -56,6 +72,7 @@ async function refreshProjects(selected){
  if($('project').value)await loadProject($('project').value);
 }
 async function loadProject(id){
+ if(state.project&&state.project.id!==id){state.table=null;state.selected=[];state.result=null;state.resultId=null;state.plot=null;state.animationJob=null;state.animationDownload=null;state.evidenceDownload=null;$('table').value='';$('data-table').replaceChildren();$('profile').textContent='';for(const name of ['cards','chart','figure-chart','timeline-chart','diagnostics'])$(name).replaceChildren();$('result-json').textContent='';$('freshness').textContent='No result yet';$('export').disabled=true;$('evidence-download').hidden=true;$('download-animation').hidden=true;renderRoles();}
  state.project=await api('/projects/'+id);localStorage.setItem('aether-current-project',id);$('revision').textContent='Saved revision '+state.project.revision;$('status').textContent=`Project ${state.project.title} · ${id.slice(0,8)} · local CPU`;
  const old=$('table').value;$('table').replaceChildren(option('','Declarative model (no table)'),...state.project.tables.map(t=>option(t,t.slice(0,16)+'…')));if(state.project.tables.includes(old))$('table').value=old;
  $('history').replaceChildren(option('','Choose a saved result'),...state.project.results.slice().reverse().map((r,i)=>option(r,`Result revision ${state.project.results.length-i} · ${r.slice(0,12)}…`)));
@@ -80,9 +97,27 @@ async function showResult(rid){
  await refreshPlot();$('seek').value=100;renderTimeline();
  try{const current=await post('/analyses/validate',readSpec());state.dirty=current.spec_hash!==state.result.spec_hash;}catch{state.dirty=true;}$('freshness').textContent=state.dirty?'Prior result · specification edited':'Saved result · '+state.result.status;
 }
-function plotSettings(){const s={width:Number($('plot-width').value),height:Number($('plot-height').value),palette:$('palette').value};if($('plot-title').value)s.title=$('plot-title').value;return s;}
+function plotSettings(){
+ const s={width:Number($('plot-width').value),height:Number($('plot-height').value),palette:$('palette').value,
+ font_size:Number($('plot-font').value),show_legend:$('plot-legend').checked,x_scale:$('plot-x-scale').value,y_scale:$('plot-y-scale').value};
+ for(const [id,key] of [['plot-title','title'],['plot-x-label','x_label'],['plot-y-label','y_label'],['plot-note','user_annotation']])if($(id).value)s[key]=$(id).value;
+ for(const axis of ['x','y']){const lo=$('plot-'+axis+'-min').value,hi=$('plot-'+axis+'-max').value;if(lo!==''||hi!==''){if(lo===''||hi==='')throw new Error('Provide both axis bounds or neither.');s[axis+'_limits']=[Number(lo),Number(hi)];}}
+ return s;
+}
 async function refreshPlot(){if(!state.resultId)return;state.plot=await post('/plots',{project_id:state.project.id,result_id:state.resultId,kind:$('plot-kind').value,settings:plotSettings()});const selected=rid=>{state.selected=state.selected.includes(rid)?state.selected.filter(x=>x!==rid):[...state.selected,rid];$('status').textContent=`Selected ${state.selected.length} row IDs for the next explicit analysis run.`;markDirty();};draw($('chart'),state.plot,selected);draw($('figure-chart'),state.plot,selected);$('chart-notes').textContent=state.plot.annotations.join(' ');$('figure-hash').textContent=`Exact source result ${state.plot.result_id}. Settings are recorded with every static export.`;}
-async function poll(){if(!state.job)return;const job=await api('/jobs/'+state.job);$('run-state').textContent=`${job.state} · ${job.completed}/${job.planned}`;if(['succeeded','failed','cancelled','interrupted'].includes(job.state)){$('run').disabled=false;$('cancel').disabled=true;state.job=null;if(job.state==='succeeded'){if(job.operation==='animation'){state.animationJob=job.id;state.animationFrames=job.planned;state.animationDownload=job.download;$('download-animation').hidden=false;$('seek').value=0;await renderTimeline();}else{await loadProject(state.project.id);await showResult(job.result_id);}}else if(job.error)throw new Error(job.error.code+': '+job.error.message);return;}setTimeout(()=>poll().catch(showError),250);}
+async function poll(){
+ const id=state.job;if(!id)return;let job;
+ try{job=await api('/jobs/'+id);}catch(err){if(state.job===id){showError(err);setTimeout(()=>poll().catch(showError),1000);}return;}
+ if(state.job!==id)return;
+ $('run-state').textContent=`${job.state} · ${job.completed}/${job.planned}`;
+ if(['succeeded','failed','cancelled','interrupted'].includes(job.state)){
+  state.completing=true;syncControls();
+  try{if(job.state==='succeeded'){if(job.operation==='animation'){state.animationJob=job.id;state.animationFrames=job.planned;state.animationDownload=job.download;$('download-animation').hidden=false;$('seek').value=0;await renderTimeline();}else{await loadProject(job.project_id);await showResult(job.result_id);}}else if(job.error)throw new Error(job.error.code+': '+job.error.message);}
+  finally{state.job=null;state.completing=false;syncControls();}
+  return;
+ }
+ setTimeout(()=>poll().catch(showError),250);
+}
 async function download(path){const r=await fetch(path,{headers:{'X-Aether-Token':state.token}});if(!r.ok)throw new Error('Download failed');const url=URL.createObjectURL(await r.blob()),a=document.createElement('a');a.href=url;a.download='aetherstats-export.'+path.split('.').pop();a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);}
 async function renderTimeline(){const fraction=Number($('seek').value)/100;if(state.animationJob){const index=Math.min(state.animationFrames-1,Math.floor(fraction*state.animationFrames));const plot=await api(`/jobs/${state.animationJob}/frames/${index}`);draw($('timeline-chart'),plot);$('frame-label').textContent=`Stored scheduled frame ${index+1}/${state.animationFrames}`;return;}if(!state.result||!state.plot)return;const plot=structuredClone(state.plot);let count=0;if(state.result.values.checkpoints){count=Math.max(1,Math.ceil(fraction*state.result.values.checkpoints.length));for(const s of plot.series){if(s.label==='Analytic target')continue;s.x=s.x.slice(0,count);s.y=s.y.slice(0,count);if(s.upper)s.upper=s.upper.slice(0,count);}$('frame-label').textContent=`Stored checkpoint ${count}/${state.result.values.checkpoints.length}`;}else{$('frame-label').textContent='No running checkpoints in this result';}draw($('timeline-chart'),plot);}
 bind('new-project','click',()=>{$('new-dialog').showModal();});
@@ -95,7 +130,7 @@ bind('preview','click',async()=>{const f=$('csv').files[0];if(!f)throw new Error
 bind('import','click',async()=>{if(!$('accept-schema').checked)throw new Error('Review the schema, then check explicit acceptance.');const f=$('csv').files[0];if(!f)throw new Error('Select a CSV first.');const data=new FormData();for(const[k,v]of Object.entries({project_id:state.project.id,schema:$('schema').value,delimiter:$('delimiter').value,decimal:$('decimal').value,missing_tokens:$('missing-tokens').value}))data.append(k,v);data.append('file',f);const r=await api('/tables/import',{method:'POST',body:data});await loadProject(state.project.id);$('table').value=r.table_id;await loadTable(r.table_id);markDirty();});
 bind('transform','click',async()=>{if(!$('table').value)throw new Error('Choose a snapshot first.');const r=await post('/tables/'+$('table').value+'/transform',{project_id:state.project.id,operation:JSON.parse($('transform-spec').value)});await loadProject(state.project.id);$('table').value=r.table_id;await loadTable(r.table_id);state.selected=[];markDirty();});
 for(const [id,safe]of [['raw-table-export',false],['safe-table-export',true]])bind(id,'click',async()=>{if(!$('table').value)throw new Error('Choose a snapshot first.');const r=await post('/tables/'+$('table').value+'/export',{project_id:state.project.id,spreadsheet_safe:safe});await download(r.download);});
-bind('run','click',async()=>{if(state.configurationLoads)throw new Error('Wait for the selected experiment to finish loading.');const spec=readSpec();await post('/analyses/validate',spec);const job=await post('/analyses/run',{project_id:state.project.id,spec});state.job=job.id;$('run').disabled=true;$('cancel').disabled=false;saveDraft();await poll();});
+bind('run','click',async()=>startJob(async()=>{const spec=readSpec(),project_id=state.project.id;await post('/analyses/validate',spec);const job=await post('/analyses/run',{project_id,spec});saveDraft();return job;}));
 bind('cancel','click',async()=>{if(state.job)await post('/jobs/'+state.job+'/cancel',{});});
 bind('apply-spec','click',async()=>loadingConfiguration(async()=>{const s=JSON.parse($('spec-json').value);await post('/analyses/validate',s);await applySpec(s);markDirty();}));
 bind('history','change',async()=>{if($('history').value){await showResult($('history').value);$('freshness').textContent='Prior saved revision · inspect its specification';}});
@@ -105,7 +140,7 @@ bind('pack','click',async()=>{const r=await post('/exports',{project_id:state.pr
 bind('bundle','change',async()=>{const f=$('bundle').files[0];if(!f)return;const data=new FormData();data.append('file',f);const p=await api('/projects/unpack',{method:'POST',body:data});await refreshProjects(p.id);});
 bind('theme','click',()=>{document.body.classList.toggle('dark');localStorage.setItem('aether-theme',document.body.classList.contains('dark')?'dark':'light');});
 bind('prepare-animation','click',async()=>{if($('animation-source').value==='stored'){state.animationJob=null;$('animation-specs').value='';return;}const r=await post('/animation-plans/'+$('animation-source').value+'/prepare',{project_id:state.project.id,duration:Number($('duration').value),fps:Number($('fps').value)});$('animation-specs').value=pretty(r.specs);$('animation-format').value='png';});
-bind('export-animation','click',async()=>{const settings={format:$('animation-format').value,duration:Number($('duration').value),fps:Number($('fps').value),width:Number($('plot-width').value),height:Number($('plot-height').value)};if($('animation-source').value==='stored')settings.result_id=state.resultId;else settings.specs=JSON.parse($('animation-specs').value);const j=await post('/animations/run',{project_id:state.project.id,settings});state.job=j.id;$('cancel').disabled=false;await poll();});
+bind('export-animation','click',async()=>startJob(async()=>{const settings={format:$('animation-format').value,duration:Number($('duration').value),fps:Number($('fps').value),width:Number($('plot-width').value),height:Number($('plot-height').value)};if($('animation-source').value==='stored')settings.result_id=state.resultId;else settings.specs=JSON.parse($('animation-specs').value);return post('/animations/run',{project_id:state.project.id,settings});}));
 bind('download-animation','click',async()=>{if(state.animationDownload)await download(state.animationDownload);});
 bind('update-figure','click',refreshPlot);bind('seek','input',renderTimeline);bind('play','click',()=>{if(state.timer){clearInterval(state.timer);state.timer=null;return;}if(Number($('seek').value)>=100)$('seek').value=0;state.timer=setInterval(()=>{$('seek').value=Math.min(100,Number($('seek').value)+2);renderTimeline();if(Number($('seek').value)>=100){clearInterval(state.timer);state.timer=null;}},150);});
 async function init(){

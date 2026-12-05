@@ -51,7 +51,7 @@ def render(plot, output, format=None):
     if plot.y_limits:
         ax.set_ylim(*plot.y_limits)
     ax.grid(alpha=.2)
-    if ax.get_legend_handles_labels()[1]:
+    if plot.show_legend and ax.get_legend_handles_labels()[1]:
         ax.legend(fontsize=plot.font_size, loc="best")
     if plot.annotations:
         fig.text(.01, .005, "\n".join(plot.annotations[:3]), fontsize=max(8, plot.font_size-2))

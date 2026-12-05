@@ -1,6 +1,6 @@
 import numpy as np
 from pydantic import Field
-from scipy import stats
+from scipy import special, stats
 
 from ..errors import require
 from .common import Confidence, Count, Finite, Positive, array, outcome
@@ -67,8 +67,19 @@ def gamma_poisson(data, p, seed):
     posterior = stats.gamma(shape, scale=1/rate)
     prior = stats.gamma(p.shape, scale=1/p.rate)
     pred = stats.nbinom(shape, rate/(rate+p.future_exposure))
-    grid = np.linspace(max(1e-12, posterior.ppf(.001)), posterior.ppf(.999), 201)
-    log_y = np.sum([stats.poisson.logpmf(y, grid*t) for y, t in zip(p.counts, p.exposures)], axis=0) if p.counts else np.zeros(201)
+    lo, hi = posterior.ppf([.001, .999])
+    require(np.isfinite([lo, hi]).all() and 0 < lo < hi,
+            "Posterior likelihood domain exceeds supported range", "NUMERICAL_FAILURE")
+    grid = np.linspace(lo, hi, 201)
+    # Sufficient statistics eliminate an observations-by-grid allocation.
+    if p.counts:
+        counts = np.asarray(p.counts, dtype=float)
+        exposures = np.asarray(p.exposures, dtype=float)
+        constant = float(np.dot(counts, np.log(exposures)) - np.sum(special.gammaln(counts+1)))
+        log_y = constant + float(counts.sum())*np.log(grid) - float(exposures.sum())*grid
+    else:
+        log_y = np.zeros(201)
+    require(np.isfinite(log_y).all(), "Likelihood exceeds supported range", "NUMERICAL_FAILURE")
     return bayes_result(prior, posterior, pred, {"shape": shape, "rate": rate}, p,
                         {"x": grid, "log_y": log_y, "label": "Poisson likelihood with declared exposures"})
 
@@ -81,7 +92,14 @@ def normal_mean(data, p, seed):
     prior, posterior = stats.norm(p.prior_mean, np.sqrt(p.prior_variance)), stats.norm(mean, np.sqrt(variance))
     predictive = stats.norm(mean, np.sqrt(variance+p.observation_variance))
     grid = np.linspace(posterior.ppf(.001), posterior.ppf(.999), 201)
-    log_y = (-len(x)/2*np.log(2*np.pi*p.observation_variance)
-             - np.sum((x[:, None]-grid)**2, axis=0)/(2*p.observation_variance)) if len(x) else np.zeros(201)
+    if len(x):
+        sample_mean = float(x.mean())
+        centered = x-sample_mean
+        ss = float(np.dot(centered, centered))
+        log_y = (-len(x)/2*(np.log(2*np.pi)+np.log(p.observation_variance))
+                 - (ss+len(x)*(sample_mean-grid)**2)/(2*p.observation_variance))
+    else:
+        log_y = np.zeros(201)
+    require(np.isfinite(log_y).all(), "Likelihood exceeds supported range", "NUMERICAL_FAILURE")
     return bayes_result(prior, posterior, predictive, {"mean": mean, "variance": variance}, p,
                         {"x": grid, "log_y": log_y, "label": "Normal likelihood; known observation variance"})

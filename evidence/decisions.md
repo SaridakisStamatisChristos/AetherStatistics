@@ -51,3 +51,12 @@ F-011: Hosted run 47452642579 passed both Ubuntu jobs and the independent R lane
 - F-016: table load materialized all raw rows before verifying declared count. Bound row parsing by declared dimensions and reject mismatched validity/row metadata.
 
 These are pre-release correctness repairs, not changes to estimands. Saved results are immutable; replay of affected older results can show a difference and must not overwrite the original. No new method or G–L scope introduced. Verification pending on repaired revision.
+
+- F-017: hosted run 47473979240 (9f5d365) passed 151 tests and 5/5 mutants on Ubuntu, but platform license collection raised TypeError for an email Header. Decode metadata with email policy.default and serialize all metadata strings explicitly. Retain the failed run.
+- F-018: absolute permutation tie floor misclassified tiny-unit datasets. Center before comparisons and use data-relative tolerance; check exact assignment count across scales and translations.
+- F-019: Bayesian likelihood evaluation allocated observation-by-grid arrays. Use sufficient statistics and compare with independent direct log densities; reject unrepresentable domains.
+- F-020: figure settings could replace computed series, diagnostics or result identity. Allowlist presentation-only settings, preserve diagnostics, validate log geometry, and consolidate coefficient-series output; expose existing axes/font controls and optional legend/user annotation. Generated schemas include the new backward-compatible legend flag.
+- F-021: multiple async submissions and project switches could redirect a running result. Lock conflicting controls before the first await and through terminal presentation; clear prior-project display. No cancellation semantics changed.
+- F-022: repeated SciPy distribution dispatch dominated short Monte Carlo replicates. Use equivalent NumPy generator transformations while retaining SeedSequence/PCG64 identities; require bitwise provider parity for representative locked-provider draws. Comparative local microtest is not a release benchmark.
+
+Each repaired surface requires exact-revision hosted requalification. No prior result is overwritten.
