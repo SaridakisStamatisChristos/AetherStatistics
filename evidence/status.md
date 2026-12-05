@@ -13,3 +13,7 @@ Open: exact committed-revision hosted Windows/Ubuntu x Python 3.11/3.12 CI; inde
 The optional local R installer command was rejected by automatic approval review, reason reported as “blocked by policy.” No installation was claimed. No remote push, merge, tag, release or sibling writes performed.
 
 Hosted qualification update, 2026-12-05: branch publishing is explicitly authorized. Run 47452292889 failed workflow YAML before jobs; repaired with block scalars and parser validation. Run 47452642579 passed both Ubuntu jobs and the independent R lane; both Windows jobs exposed a gallery-loading/Run race (F-011). The product loading state and delayed-response browser regression are repaired locally. Native-installer/idempotence/wheel-backed browser checks have been added to the final matrix. R 4.3.3 output is frozen with source/data/artifact hashes and rechecked through production adapters. No all-platform pass or v1.0 qualification is asserted yet.
+
+## R7 takeover
+
+Run 47454233772 at d73bc7b42ba78569a32b93de6e6385e08d6c2342 passed all five hosted jobs, including native installer, wheel-backed browser gates and independent R. The subsequent R7 repair batch requires its own CI evidence. See evidence/r7-takeover.md for remaining qualification criteria. Historical evidence is preserved, not reattributed to changed source.

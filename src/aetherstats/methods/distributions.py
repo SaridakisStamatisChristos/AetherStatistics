@@ -103,7 +103,8 @@ def adapter(family):
                   "q": p.q, "quantiles": quantiles, "mean": float(mean), "variance": float(variance),
                   "support": list(dist.support()), "samples": samples,
                   "sample_dtype": str(samples.dtype), "density_unit": "dimensionless" if discrete else "inverse x",
-                  "omitted_mass": float(dist.cdf(float(x.min())-1) + dist.sf(float(x.max()))) if discrete else .002}
+                  "omitted_mass": float(dist.cdf(float(x.min())-1) + dist.sf(float(x.max()))) if discrete else
+                                        float(dist.cdf(float(x.min())) + dist.sf(float(x.max())))}
         if p.interval is not None:
             values["interval_probability"] = interval_probability(dist, p.interval[0], p.interval[1], discrete,
                                                                   p.lower_inclusive, p.upper_inclusive)

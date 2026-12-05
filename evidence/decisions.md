@@ -41,3 +41,13 @@ F-010: First hosted run 47452292889 failed before jobs started: GitHub reported 
 F3/F5 closure review: existing hosted wheel smoke directly used venv/pip and did not invoke the native installer. Added a required native-installer lane within each matrix job: two offline installer invocations, preservation of a real project, wrapper doctor, socket-denied SDK smoke, and the actual browser workflow served by that freshly installed wheel. This adds verification rather than weakening the existing tests. The browser test can select a backend interpreter through AETHERSTATS_TEST_PYTHON; its default path is unchanged.
 
 F-011: Hosted run 47452642579 passed both Ubuntu jobs and the independent R lane, but both Windows jobs failed the real browser flow: a gallery click followed immediately by Run submitted the previous Welch specification while OLS was still loading. This is a product race, not a reason to lengthen a timeout. Disable Run and conflicting configuration/navigation controls during asynchronous gallery/table/project/spec loading, restore them after the specification is complete, and guard submission. The browser reproducer deliberately holds the gallery response and asserts Run is disabled before releasing it, then verifies the actual OLS result. Existing assertion and timeout remain intact.
+
+## R7 independent review follow-up
+
+- F-012: explicit continuous evaluation domains reported constant omitted mass. Calculate actual tails; analytic normal CDF fixture tests the correction.
+- F-013: an absolute SSE tolerance floor classified nonperfect small-unit OLS responses as perfect. Use normalized residual norm, reject unrepresentable nonzero SSE, and test positive response rescaling. Precompute training bounds; reject untyped prediction values.
+- F-014: one explicitly declared descriptive group indexed a nonexistent second group; retain one-group contract. Use linear frequency counting without changing declared ordering.
+- F-015: journal I/O failure could terminate the worker monitor or cause successful publication to be repeated during cleanup. Retry journal writes, isolate spawn/cleanup failures, and fault-test a transient write failure.
+- F-016: table load materialized all raw rows before verifying declared count. Bound row parsing by declared dimensions and reject mismatched validity/row metadata.
+
+These are pre-release correctness repairs, not changes to estimands. Saved results are immutable; replay of affected older results can show a difference and must not overwrite the original. No new method or G–L scope introduced. Verification pending on repaired revision.

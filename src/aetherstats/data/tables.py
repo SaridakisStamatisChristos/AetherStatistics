@@ -1,6 +1,7 @@
 import csv
 import io
 import math
+from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -141,12 +142,16 @@ def load_table(project, table_id):
     mask = project.get(table["validity"])
     reader = csv.reader(io.StringIO(project.get_bytes(table["payload"]).decode("utf-8"), newline=""))
     require(next(reader) == [c.id for c in cols], "Table header mismatch", "INVALID_DATA")
-    raw = list(reader)
     ids = table["row_ids"]
-    require(len(raw) == len(mask) == len(ids) == table["row_count"] and len(set(ids)) == len(ids)
-            and all(isinstance(x, str) and 0 < len(x) <= 128 for x in ids), "Row metadata mismatch")
+    require(isinstance(mask, list) and isinstance(ids, list)
+            and len(mask) == len(ids) == table["row_count"]
+            and all(isinstance(x, str) and 0 < len(x) <= 128 for x in ids)
+            and len(set(ids)) == len(ids), "Row metadata mismatch")
     rows = []
-    for row, valid in zip(raw, mask):
+    for i, row in enumerate(reader):
+        require(i < table["row_count"], "Table contains extra rows", "INVALID_DATA")
+        valid = mask[i]
+        require(isinstance(valid, list), "Validity row must be an array", "INVALID_DATA")
         require(len(row) == len(cols) == len(valid) and all(type(x) is bool for x in valid),
                 "Validity shape mismatch")
         values = []
@@ -154,6 +159,7 @@ def load_table(project, table_id):
             require(ok or col.nullable, "Invalid null in required column")
             values.append(parse_cell(text, col) if ok else None)
         rows.append(values)
+    require(len(rows) == table["row_count"], "Table contains missing rows", "INVALID_DATA")
     return table, cols, rows
 
 
@@ -167,7 +173,8 @@ def profile_table(project, table_id):
             item.update(min=min(vals), max=max(vals))
         if col.type in {"category", "bool"}:
             levels = col.levels if col.type == "category" else [False, True]
-            item["counts"] = [{"level": x, "count": vals.count(x)} for x in levels]
+            counts = Counter(vals)
+            item["counts"] = [{"level": x, "count": counts[x]} for x in levels]
         result.append(item)
     return {"table_id": table_id, "row_count": t["row_count"], "columns": result}
 

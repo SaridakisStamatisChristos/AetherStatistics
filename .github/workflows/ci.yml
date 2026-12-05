@@ -49,6 +49,8 @@ jobs:
       - name: Acquire platform wheelhouse
         run: >-
           python -m pip download --only-binary=:all: --require-hashes -r requirements.lock --dest wheelhouse
+      - name: Collect exact platform wheel notices and native component inventory
+        run: python scripts/platform_license_inventory.py --wheelhouse wheelhouse
       - name: Clean wheel, offline and optional absence smoke
         run: python scripts/wheel_smoke.py --wheelhouse wheelhouse
       - name: Native installer, idempotence and wheel-backed browser
@@ -63,6 +65,8 @@ jobs:
         run: |
           python benchmarks/run.py
           python scripts/ui_benchmark.py
+      - name: Hash final evidence and package artifacts
+        run: python scripts/evidence_manifest.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
@@ -71,6 +75,7 @@ jobs:
             evidence/runs/
             evidence/screenshots/
             evidence/benchmark.json
+            evidence/file-manifest.json
             dist/
   r-reference:
     runs-on: ubuntu-24.04

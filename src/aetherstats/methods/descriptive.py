@@ -1,3 +1,5 @@
+from collections import Counter
+
 import numpy as np
 from pydantic import Field
 from scipy import stats
@@ -54,8 +56,9 @@ def summary(data, p, seed):
 def frequencies(data, p, seed):
     values = data["x"]
     levels = data.get("levels", list(dict.fromkeys(values)))
+    counts = Counter(values)
     return outcome({"denominator": len(values), "frequencies":
-                    [{"level": v, "count": values.count(v)} for v in levels]})
+                    [{"level": v, "count": counts[v]} for v in levels]})
 
 
 def covariance(data, p, seed):

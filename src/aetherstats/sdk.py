@@ -141,7 +141,9 @@ def scientific_data(project, spec, method, params):
         require(len(groups) >= (1 if spec.method == "descriptive.grouped" else 2), "Not enough declared groups")
         if spec.method not in {"inference.anova", "descriptive.grouped"}:
             require(len(groups) == 2, "This method requires exactly two groups")
-        result.update(groups=groups, x=groups[0], y=groups[1])
+        result.update(groups=groups, x=groups[0])
+        if len(groups) > 1:
+            result["y"] = groups[1]
     elif "predictors" in roles:
         predictors = roles["predictors"]
         require(isinstance(predictors, list) and 0 < len(predictors) <= 64 and len(set(predictors)) == len(predictors),

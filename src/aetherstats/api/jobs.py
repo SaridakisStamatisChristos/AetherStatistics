@@ -1,3 +1,4 @@
+import logging
 import math
 import multiprocessing as mp
 import os
@@ -12,6 +13,8 @@ from ..canonical import canonical, digest, read_json, sha256
 from ..contracts import AnalysisResult
 from ..errors import AetherStatsError, require
 from ..project.store import Project, atomic_write
+
+logger = logging.getLogger(__name__)
 
 
 def worker(project_path, spec, output, event, progress, operation="analysis"):
@@ -61,6 +64,7 @@ class Jobs:
         self.records = {}
         self.runtime = {}
         self.stopping = threading.Event()
+        self.pending_journals: set[str] = set()
         for path in self.root.glob("*.json"):
             if path.name.endswith(".output.json"):
                 continue
@@ -76,6 +80,17 @@ class Jobs:
     def save(self, r):
         atomic_write(self.root / (r["id"]+".json"), canonical(r))
 
+    def journal(self, r):
+        """Keep transient disk failures from killing the monitor; retry latest state."""
+        try:
+            self.save(r)
+        except OSError:
+            if r["id"] not in self.pending_journals:
+                logger.exception("Job journal temporarily unavailable: %s", r["id"])
+            self.pending_journals.add(r["id"])
+        else:
+            self.pending_journals.discard(r["id"])
+
     def submit(self, project, project_id, spec):
         from ..sdk import scientific_data, validate_spec
         s, method, params = validate_spec(spec)
@@ -86,9 +101,14 @@ class Jobs:
             job_id = uuid.uuid4().hex
             r = {"id": job_id, "project_id": project_id, "spec": s.to_dict(), "state": "queued",
                  "completed": 0, "planned": params.repetitions if hasattr(params, "repetitions") else 1}
+            runtime = {"project": project, "event": self.context.Event(), "queue": self.context.Queue(16)}
+            try:
+                self.save(r)
+            except OSError:
+                runtime["queue"].close()
+                raise
             self.records[job_id] = r
-            self.runtime[job_id] = {"project": project, "event": self.context.Event(), "queue": self.context.Queue(16)}
-            self.save(r)
+            self.runtime[job_id] = runtime
             return dict(r)
 
     def submit_animation(self,project,project_id,settings):
@@ -117,9 +137,14 @@ class Jobs:
             jid=uuid.uuid4().hex
             r={'id':jid,'project_id':project_id,'spec':settings,'operation':'animation','state':'queued',
                'completed':0,'planned':math.ceil(duration*fps)}
+            runtime={'project':project,'event':self.context.Event(),'queue':self.context.Queue(16)}
+            try:
+                self.save(r)
+            except OSError:
+                runtime['queue'].close()
+                raise
             self.records[jid]=r
-            self.runtime[jid]={'project':project,'event':self.context.Event(),'queue':self.context.Queue(16)}
-            self.save(r)
+            self.runtime[jid]=runtime
             return dict(r)
 
     def get(self, job_id):
@@ -135,26 +160,31 @@ class Jobs:
             require(r["state"] in {"queued", "running", "cancelling"}, "Job already terminal", "CONFLICT")
             self.runtime[job_id]["event"].set()
             self.records[job_id]["state"] = "cancelling"
-            self.save(self.records[job_id])
+            self.journal(self.records[job_id])
             return self.get(job_id)
 
     def monitor(self):
         while not self.stopping.wait(.05):
             with self.lock:
+                for jid in list(self.pending_journals):
+                    self.journal(self.records[jid])
                 active = False
                 for jid, runtime in list(self.runtime.items()):
                     r = self.records[jid]
                     process = runtime.get("process")
                     if process is not None:
                         active = True
+                        progress_changed = False
                         while True:
                             try:
                                 done, planned = runtime["queue"].get_nowait()
+                                progress_changed = True
                                 r["completed"] = max(r["completed"], done)
                                 r["planned"] = planned
-                            except queue.Empty:
+                            except (queue.Empty, EOFError, OSError):
                                 break
-                        self.save(r)
+                        if progress_changed:
+                            self.journal(r)
                         if process.is_alive():
                             continue
                         process.join(timeout=0)
@@ -187,21 +217,27 @@ class Jobs:
                                     r.update(state="succeeded", result_id=result_id, completed=r["planned"])
                             except Exception:  # noqa: BLE001 -- parent must not publish invalid worker output
                                 r.update(state="failed", error={"code": "PUBLICATION_FAILURE", "message": "Result validation/publication failed"})
-                        out.unlink(missing_ok=True)
-                        archive=Path(str(out)+'.zip')
-                        archive.unlink(missing_ok=True)
-                        stage=Path(str(out)+'.stage')
-                        if stage.exists():
-                            require(stage.resolve().is_relative_to(self.root.resolve()),'Unexpected job temporary path')
-                            shutil.rmtree(stage)
-                        runtime["queue"].close()
+                        # Publication is terminal before cleanup. A cleanup error
+                        # must not repeat publication or change a successful result.
                         del self.runtime[jid]
-                        self.save(r)
+                        self.journal(r)
+                        try:
+                            out.unlink(missing_ok=True)
+                            Path(str(out)+'.zip').unlink(missing_ok=True)
+                            stage=Path(str(out)+'.stage')
+                            if stage.exists():
+                                require(stage.resolve().is_relative_to(self.root.resolve()),'Unexpected job temporary path')
+                                shutil.rmtree(stage)
+                        except (OSError, AetherStatsError):
+                            logger.exception("Job staging cleanup failed: %s", jid)
+                        finally:
+                            runtime["queue"].close()
                         active = False
                     elif r["state"] == "cancelling":
                         r["state"] = "cancelled"
+                        runtime["queue"].close()
                         del self.runtime[jid]
-                        self.save(r)
+                        self.journal(r)
                 if not active and not any("process" in v for v in self.runtime.values()):
                     for jid, runtime in self.runtime.items():
                         r = self.records[jid]
@@ -209,10 +245,18 @@ class Jobs:
                             output = str(self.root / (jid+".output.json"))
                             process = self.context.Process(target=worker, args=(str(runtime["project"].path), r["spec"], output,
                                                                                runtime["event"], runtime["queue"],r.get('operation','analysis')))
+                            try:
+                                process.start()
+                            except (OSError, RuntimeError):
+                                logger.exception("Scientific worker could not start: %s", jid)
+                                r.update(state="failed", error={"code": "WORKER_FAILURE", "message": "Worker could not start"})
+                                runtime["queue"].close()
+                                del self.runtime[jid]
+                                self.journal(r)
+                                break
                             runtime["process"] = process
                             r["state"] = "running"
-                            process.start()
-                            self.save(r)
+                            self.journal(r)
                             break
 
     def close(self):
@@ -227,4 +271,5 @@ class Jobs:
                     p.terminate()
                     p.join(timeout=2)
             self.records[jid]["state"] = "interrupted"
-            self.save(self.records[jid])
+            runtime["queue"].close()
+            self.journal(self.records[jid])

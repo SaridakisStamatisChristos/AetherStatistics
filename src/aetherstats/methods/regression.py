@@ -78,7 +78,14 @@ def ols(data, p, seed):
     require(np.isfinite(model.params).all() and np.isfinite(model.cov_params()).all(),
             "Nonfinite fit or covariance", "NUMERICAL_FAILURE")
     sse = float(np.dot(model.resid, model.resid))
-    perfect = sse <= np.finfo(float).eps**2 * max(1.0, float(np.dot(y, y))) * n * 100
+    # Relative residual tolerance: response units must not determine fit status.
+    response_scale = float(np.max(np.abs(y)))
+    perfect = response_scale == 0 or (
+        np.linalg.norm(model.resid / response_scale)
+        <= np.finfo(float).eps * np.sqrt(100 * n) * np.linalg.norm(y / response_scale)
+    )
+    require(np.isfinite(sse) and (perfect or sse > 0),
+            "Residual sum of squares outside supported floating range", "NUMERICAL_FAILURE")
     variance = sse/(n-k)
     influence = model.get_influence()
     diag = []
@@ -95,13 +102,21 @@ def ols(data, p, seed):
         names = [c.id for c in columns]
         require(all(set(r) == set(names) for r in p.predictions), "Prediction columns must match fitted predictors")
         rows = [[r[name] for name in names] for r in p.predictions]
+        for row in rows:
+            require(all(col.type == "category" or
+                        (type(row[j]) in {int, float} and np.isfinite(float(row[j])))
+                        for j, col in enumerate(columns)),
+                    "Prediction requires finite typed numeric values")
         xp, plabels, _ = design(rows, columns, p, coding)
         require(labels == plabels, "Prediction coding changed")
         pred = model.get_prediction(xp).summary_frame(alpha=1-p.confidence)
+        numeric_bounds = {}
+        for j, col in enumerate(columns):
+            if col.type != "category":
+                training = [r[j] for r in data["predictor_rows"]]
+                numeric_bounds[j] = (min(training), max(training))
         for i, row in enumerate(rows):
-            extrapolation = any(col.type != "category" and
-                                (row[j] < min(r[j] for r in data["predictor_rows"]) or
-                                 row[j] > max(r[j] for r in data["predictor_rows"])) for j, col in enumerate(columns))
+            extrapolation = any(row[j] < lo or row[j] > hi for j, (lo, hi) in numeric_bounds.items())
             if extrapolation:
                 diag.append(warning("EXTRAPOLATION", "Prediction outside numeric training range.", prediction=i))
             predictions.append({"input": p.predictions[i], "mean": float(pred.iloc[i]["mean"]),
